@@ -22,6 +22,29 @@ export { default as RouteLoading } from "@/components/custom/route-loading";
 
 // Custom High-Level Components
 export {
+  ActionIconButton,
+  ActionTooltip,
+  actionIconButtonClass,
+  type ActionIconButtonProps,
+  type ActionTooltipProps,
+} from "@/components/custom/action-icon-button";
+export {
+  AccountHubGroup,
+  AccountHubRow,
+  type AccountHubGroupProps,
+  type AccountHubRowProps,
+} from "@/components/custom/account-hub";
+export {
+  AccountMenu,
+  type AccountMenuItem,
+  type AccountMenuProps,
+  type AccountMenuUser,
+} from "@/components/custom/account-menu";
+export {
+  AuthErrorBanner,
+  type AuthErrorBannerProps,
+} from "@/components/custom/auth-error-banner";
+export {
   BackButton,
   getBackButtonClassName,
   type BackButtonProps,
@@ -31,6 +54,22 @@ export {
   DateTimeDisplay,
   type DateTimeDisplayProps,
 } from "@/components/custom/date-time-display";
+export {
+  DisplayPreferencesForm,
+  type DisplayPreferencesFormProps,
+  type DisplayPreferencesPayload,
+  type DisplayPreferencesUser,
+  type DisplayTimeFormat,
+  type TimezoneOptionItem,
+} from "@/components/custom/display-preferences-form";
+export {
+  PageHeader,
+  type PageHeaderProps,
+} from "@/components/custom/page-header";
+export {
+  ThemeAppearancePicker,
+  type ThemeAppearancePickerProps,
+} from "@/components/custom/theme-appearance-picker";
 export {
   ConfirmDialog,
   type ConfirmDialogProps,

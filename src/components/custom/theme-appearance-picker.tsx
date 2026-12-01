@@ -1,0 +1,132 @@
+import type { ReactNode } from "react";
+import { CheckCircleBold } from "solar-icon-set";
+import { useTheme, type Theme } from "@/components/theme-provider";
+import { cn } from "@/lib/utils";
+
+export interface ThemeAppearancePickerProps {
+  title?: string;
+  description?: string;
+  className?: string;
+}
+
+const THEME_OPTIONS: Array<{
+  value: Theme;
+  label: string;
+  renderMockup: () => ReactNode;
+}> = [
+  {
+    value: "dark",
+    label: "Dark",
+    renderMockup: () => (
+      <div className="w-full space-y-1.5 rounded-lg bg-slate-950 p-1 sm:space-y-2 sm:p-1.5 md:p-2">
+        <div className="space-y-1.5 rounded-md bg-slate-800/90 p-1 shadow-xs sm:space-y-2 sm:p-1.5 md:p-2">
+          <div className="h-1.5 w-3/5 rounded-full bg-slate-400 sm:h-2" />
+          <div className="h-1.5 w-4/5 rounded-full bg-slate-400 sm:h-2" />
+        </div>
+        <div className="flex items-center space-x-1.5 rounded-md bg-slate-800/90 p-1 shadow-xs sm:space-x-2 sm:p-1.5 md:p-2">
+          <div className="h-3 w-3 shrink-0 rounded-full bg-slate-400 sm:h-4 sm:w-4" />
+          <div className="h-1.5 w-4/5 rounded-full bg-slate-400 sm:h-2" />
+        </div>
+      </div>
+    ),
+  },
+  {
+    value: "light",
+    label: "Light",
+    renderMockup: () => (
+      <div className="w-full space-y-1.5 rounded-lg bg-[#ecedef] p-1 sm:space-y-2 sm:p-1.5 md:p-2">
+        <div className="space-y-1.5 rounded-md bg-white p-1 shadow-xs sm:space-y-2 sm:p-1.5 md:p-2">
+          <div className="h-1.5 w-3/5 rounded-full bg-[#ecedef] sm:h-2" />
+          <div className="h-1.5 w-4/5 rounded-full bg-[#ecedef] sm:h-2" />
+        </div>
+        <div className="flex items-center space-x-1.5 rounded-md bg-white p-1 shadow-xs sm:space-x-2 sm:p-1.5 md:p-2">
+          <div className="h-3 w-3 shrink-0 rounded-full bg-[#ecedef] sm:h-4 sm:w-4" />
+          <div className="h-1.5 w-4/5 rounded-full bg-[#ecedef] sm:h-2" />
+        </div>
+      </div>
+    ),
+  },
+  {
+    value: "system",
+    label: "System",
+    renderMockup: () => (
+      <div className="relative w-full space-y-1.5 overflow-hidden rounded-lg p-1 sm:space-y-2 sm:p-1.5 md:p-2">
+        <div className="absolute inset-0 bg-[#ecedef]" />
+        <div
+          className="absolute inset-0 bg-slate-950"
+          style={{ clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}
+        />
+        <div className="relative space-y-1.5 sm:space-y-2">
+          <div className="space-y-1.5 rounded-md bg-white/90 p-1 shadow-xs sm:space-y-2 sm:p-1.5 md:p-2 dark:bg-slate-800/90">
+            <div className="h-1.5 w-3/5 rounded-full bg-gray-200 sm:h-2 dark:bg-slate-400" />
+            <div className="h-1.5 w-4/5 rounded-full bg-gray-200 sm:h-2 dark:bg-slate-400" />
+          </div>
+          <div className="flex items-center space-x-1.5 rounded-md bg-slate-800/90 p-1 shadow-xs sm:space-x-2 sm:p-1.5 md:p-2">
+            <div className="h-3 w-3 shrink-0 rounded-full bg-slate-400 sm:h-4 sm:w-4" />
+            <div className="h-1.5 w-4/5 rounded-full bg-slate-400 sm:h-2" />
+          </div>
+        </div>
+      </div>
+    ),
+  },
+];
+
+export function ThemeAppearancePicker({
+  title = "Theme",
+  description = "Select the theme for the console.",
+  className,
+}: ThemeAppearancePickerProps) {
+  const { theme, setTheme } = useTheme();
+
+  return (
+    <div className={cn("space-y-2", className)}>
+      {title && <div className="text-sm font-semibold text-foreground">{title}</div>}
+      {description && <p className="text-xs text-muted-foreground">{description}</p>}
+      <div className="grid max-w-lg grid-cols-3 gap-2.5 pt-2 sm:gap-4 md:gap-6">
+        {THEME_OPTIONS.map((option) => {
+          const isSelected = theme === option.value;
+          return (
+            <button
+              key={option.value}
+              type="button"
+              onClick={() => setTheme(option.value)}
+              aria-pressed={isSelected}
+              className="group flex w-full cursor-pointer flex-col items-center text-left focus:outline-none"
+            >
+              <div
+                className={cn(
+                  "relative flex w-full items-center justify-center rounded-xl border p-1 transition-all duration-200 group-hover:scale-[1.02] group-active:scale-95",
+                  isSelected
+                    ? "border-foreground/70 bg-foreground/[0.04] shadow-xs ring-1 ring-foreground/40 dark:bg-foreground/[0.08]"
+                    : "border-border/40 bg-card/40 hover:border-border/70 hover:bg-muted/20",
+                )}
+              >
+                <div
+                  className={cn(
+                    "absolute -top-1.5 -right-1.5 z-10 flex size-5 items-center justify-center rounded-full transition-all duration-200",
+                    isSelected
+                      ? "ring-background bg-background scale-100 text-foreground opacity-100 shadow-xs ring-2"
+                      : "pointer-events-none scale-0 opacity-0",
+                  )}
+                >
+                  <CheckCircleBold size={18} />
+                </div>
+                {option.renderMockup()}
+              </div>
+              <span
+                className={cn(
+                  "mt-2.5 block text-center text-xs font-semibold tracking-tight transition-colors",
+                  isSelected
+                    ? "font-black text-foreground"
+                    : "text-muted-foreground group-hover:text-foreground",
+                )}
+              >
+                {option.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
