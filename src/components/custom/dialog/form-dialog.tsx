@@ -36,6 +36,10 @@ export interface FormDialogProps<T extends FieldValues> {
   customError?: FieldErrors;
   submitDisabled?: boolean;
   showCloseButton?: boolean;
+  /** Whether clicking outside closes the dialog. Defaults to `false` when editable (`!readonly`). */
+  closeOnOutsideClick?: boolean;
+  /** Whether pressing Escape closes the dialog. Defaults to `true` (disabled while saving). */
+  closeOnEscape?: boolean;
 }
 
 const FormDialog = <T extends FieldValues>({
@@ -62,6 +66,8 @@ const FormDialog = <T extends FieldValues>({
   customError,
   submitDisabled = false,
   showCloseButton = true,
+  closeOnOutsideClick,
+  closeOnEscape = true,
 }: FormDialogProps<T>) => {
   const [saving, setSaving] = useState(false);
   const formId = useId();
@@ -105,6 +111,8 @@ const FormDialog = <T extends FieldValues>({
       contentClassName="px-6 py-4 flex flex-col gap-4"
       footerClassName="px-6 py-3"
       showCloseButton={showCloseButton}
+      closeOnOutsideClick={closeOnOutsideClick ?? readonly}
+      closeOnEscape={closeOnEscape && !saving}
       footer={
         <>
           <DialogClose asChild>

@@ -25,6 +25,10 @@ export interface BaseDialogProps {
   footerClassName?: string;
   footer?: React.ReactNode;
   showCloseButton?: boolean;
+  /** Whether clicking outside the dialog closes it. Defaults to `true`. */
+  closeOnOutsideClick?: boolean;
+  /** Whether pressing Escape closes the dialog. Defaults to `true`. */
+  closeOnEscape?: boolean;
 }
 
 const sizeClasses: Record<BaseDialogSize, string> = {
@@ -50,6 +54,8 @@ export const BaseDialog = React.forwardRef<HTMLDivElement, BaseDialogProps>(
       footerClassName,
       footer,
       showCloseButton = true,
+      closeOnOutsideClick = true,
+      closeOnEscape = true,
     },
     ref,
   ) => {
@@ -59,6 +65,21 @@ export const BaseDialog = React.forwardRef<HTMLDivElement, BaseDialogProps>(
         <DialogPrimitive.Content
           ref={ref}
           aria-describedby={description ? undefined : undefined}
+          onPointerDownOutside={(event) => {
+            if (!closeOnOutsideClick) {
+              event.preventDefault();
+            }
+          }}
+          onInteractOutside={(event) => {
+            if (!closeOnOutsideClick) {
+              event.preventDefault();
+            }
+          }}
+          onEscapeKeyDown={(event) => {
+            if (!closeOnEscape) {
+              event.preventDefault();
+            }
+          }}
           className={cn(
             "fixed top-[50%] left-[50%] z-50 flex flex-col w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-0 rounded-xl border border-muted/30 bg-background p-0 shadow-2xl duration-200 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:max-w-lg",
             "max-h-[90vh] overflow-hidden font-sans",
