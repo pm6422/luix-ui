@@ -4,6 +4,7 @@ import {
   CheckCircleBoldDuotone,
   DangerTriangleBoldDuotone,
   InfoCircleBoldDuotone,
+  RefreshLinear,
 } from "solar-icon-set";
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
@@ -18,21 +19,46 @@ function Toaster({ ...props }: ToasterProps) {
       position="top-left"
       offset={16}
       icons={{
-        success: <CheckCircleBoldDuotone size={19} className="shrink-0 text-emerald-500 dark:text-emerald-400" />,
-        error: <DangerTriangleBoldDuotone size={19} className="shrink-0 text-rose-500 dark:text-rose-400" />,
-        info: <InfoCircleBoldDuotone size={19} className="shrink-0 text-blue-500 dark:text-blue-400" />,
-        warning: <DangerTriangleBoldDuotone size={19} className="shrink-0 text-amber-500 dark:text-amber-400" />,
+        success: (
+          <CheckCircleBoldDuotone
+            size={19}
+            className="shrink-0 text-emerald-500 dark:text-emerald-400"
+          />
+        ),
+        error: (
+          <DangerTriangleBoldDuotone
+            size={19}
+            className="shrink-0 text-rose-500 dark:text-rose-400"
+          />
+        ),
+        info: (
+          <InfoCircleBoldDuotone
+            size={19}
+            className="shrink-0 text-blue-500 dark:text-blue-400"
+          />
+        ),
+        warning: (
+          <DangerTriangleBoldDuotone
+            size={19}
+            className="shrink-0 text-amber-500 dark:text-amber-400"
+          />
+        ),
+        loading: (
+          <RefreshLinear
+            size={18}
+            className="shrink-0 animate-spin text-blue-500 dark:text-blue-400"
+          />
+        ),
       }}
       toastOptions={{
         classNames: {
-          toast:
-            "group toast ios-glass-toast group-[.toaster]:rounded-full group-[.toaster]:px-4 group-[.toaster]:py-2 font-sans",
-          title: "text-xs font-semibold tracking-tight",
-          description: "text-[11px] font-normal tracking-tight",
+          toast: "group toast luix-toast font-sans",
+          title: "text-[13px] font-semibold tracking-tight",
+          description: "text-xs font-normal tracking-tight",
           actionButton:
-            "rounded-full text-[11px] font-medium px-3 py-1 border border-border/40 bg-muted/40 text-foreground hover:bg-muted/70 transition-all",
+            "rounded-lg text-[11px] font-semibold px-2.5 py-1 whitespace-nowrap transition-colors",
           cancelButton:
-            "rounded-full text-[11px] font-medium px-3 py-1 text-muted-foreground hover:text-foreground transition-all",
+            "rounded-lg text-[11px] font-medium px-2.5 py-1 whitespace-nowrap transition-colors",
         },
       }}
       {...props}
