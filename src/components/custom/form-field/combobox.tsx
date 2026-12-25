@@ -8,7 +8,12 @@ import {
 } from "@/components/ui/form";
 import { RequiredFormLabel } from "../required-form-label";
 import * as React from "react";
-import { AltArrowDownLinear, CheckCircleBoldDuotone } from "solar-icon-set";
+import {
+  CheckCircleIcon as CheckCircleBoldDuotone,
+} from "@solar-icons/react/bold-duotone";
+import {
+  AltArrowDownIcon as AltArrowDownLinear,
+} from "@solar-icons/react/linear";
 import { Key } from "react";
 import { cn } from "@/lib/utils";
 import { formControlClassName } from "./control-styles";
@@ -89,7 +94,7 @@ const ComboboxFormField = <TFieldValues extends FieldValues>({
                       ? options.find((option) => option.value === field.value)
                           ?.label
                       : placeholder || "Select..."}
-                    <AltArrowDownLinear className="size-4 opacity-50 stroke-[2]" />
+                    <AltArrowDownLinear className="size-4 opacity-50" />
                   </Button>
                 </PopoverTrigger>
               </FormControl>

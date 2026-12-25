@@ -20,12 +20,12 @@ import {
 import { DataTable } from "@/components/custom/data-table/data-table";
 import { CrudTableToolbar } from "./crud-table-toolbar";
 import {
-  CheckCircleBoldDuotone,
-  CloseCircleBoldDuotone,
-  MenuDotsBoldDuotone,
-  RefreshLinear,
-  TrashBin2BoldDuotone,
-} from "solar-icon-set";
+  CheckCircleIcon as CheckCircleBoldDuotone,
+  CloseCircleIcon as CloseCircleBoldDuotone,
+  MenuDotsIcon as MenuDotsBoldDuotone,
+  TrashBin2Icon as TrashBin2BoldDuotone,
+} from "@solar-icons/react/bold-duotone";
+import { RefreshIcon as RefreshLinear } from "@solar-icons/react/linear";
 
 export interface CrudPageLayoutProps<TData> {
   title: string;

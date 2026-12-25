@@ -1,10 +1,10 @@
 import type { ColumnSort } from "@tanstack/react-table";
 import { type CrudTable } from "@/lib/table-features";
 import {
-  MenuDotsBoldDuotone,
-  SortFromTopToBottomBoldDuotone,
-  TrashBin2BoldDuotone,
-} from "solar-icon-set";
+  MenuDotsIcon as MenuDotsBoldDuotone,
+  SortFromTopToBottomIcon as SortFromTopToBottomBoldDuotone,
+  TrashBin2Icon as TrashBin2BoldDuotone,
+} from "@solar-icons/react/bold-duotone";
 import * as React from "react";
 
 import { Badge } from "@/components/ui/badge";

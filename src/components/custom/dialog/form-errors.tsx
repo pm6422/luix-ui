@@ -4,7 +4,9 @@ import {
   FieldValues,
   UseFormReturn,
 } from "react-hook-form";
-import { DangerTriangleBoldDuotone } from "solar-icon-set";
+import {
+  DangerTriangleIcon as DangerTriangleBoldDuotone,
+} from "@solar-icons/react/bold-duotone";
 import { cn } from "@/lib/utils";
 
 export interface FormErrorsProps<T extends FieldValues> {

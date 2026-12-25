@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
-import { AltArrowRightLinear } from "solar-icon-set";
+import {
+  AltArrowRightIcon as AltArrowRightLinear,
+} from "@solar-icons/react/linear";
 import { cn } from "@/lib/utils";
 
 export interface AccountHubGroupProps {

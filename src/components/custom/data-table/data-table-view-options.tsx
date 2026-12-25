@@ -1,4 +1,6 @@
-import { Tuning2BoldDuotone } from "solar-icon-set";
+import {
+  Tuning2Icon as Tuning2BoldDuotone,
+} from "@solar-icons/react/bold-duotone";
 import { type CrudColumn } from "@/lib/table-features";
 import { Button } from "@/components/ui/button";
 import {

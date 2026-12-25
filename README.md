@@ -33,6 +33,26 @@ export function App() {
 }
 ```
 
+## Icons
+
+Components use [`@solar-icons/react`](https://www.npmjs.com/package/@solar-icons/react), which npm installs as a peer dependency. Import only the style you need, and keep the style in the name so it stays visible in JSX:
+
+```tsx
+import { UserIcon as UserBoldDuotone } from "@solar-icons/react/bold-duotone";
+```
+
+The library code is MIT; the artwork is **Solar Icons by [480 Design](https://www.figma.com/community/file/1166831539721848736), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**. Applications must include this credit, for example in their README.
+
+### Upgrading from 0.3.x
+
+`solar-icon-set` (GPL-3.0) is no longer used. After moving your own imports, check these differences:
+
+- `size` now takes precedence over `size-*`, `w-*` and `h-*` classes, including the 16px default inside buttons and menus.
+- Colour classes such as `text-emerald-500` on the icon now take effect.
+- `stroke-*` classes now change the line width of Linear icons.
+- Icons are `display: block` under Tailwind's base styles instead of `inline-block`.
+- Some names differ: `Magnifer` → `Magnifier`, `CPU` → `Cpu`, `Plain` → `Plane`, `BellBing` → `BellRing`.
+
 ## Included Modules
 
 - **Theme & Feedback**: `ThemeProvider`, `useTheme`, `Toaster`, `InlineLoading`, `RouteLoading`

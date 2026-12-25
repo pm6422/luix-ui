@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
-import { ShieldCheckBoldDuotone, UserBoldDuotone } from "solar-icon-set";
+import {
+  ShieldCheckIcon as ShieldCheckBoldDuotone,
+  UserIcon as UserBoldDuotone,
+} from "@solar-icons/react/bold-duotone";
 import { toast } from "sonner";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";

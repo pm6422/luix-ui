@@ -1,9 +1,9 @@
 import {
-  AltArrowLeftLinear,
-  AltArrowRightLinear,
-  DoubleAltArrowLeftLinear,
-  DoubleAltArrowRightLinear,
-} from "solar-icon-set";
+  AltArrowLeftIcon as AltArrowLeftLinear,
+  AltArrowRightIcon as AltArrowRightLinear,
+  DoubleAltArrowLeftIcon as DoubleAltArrowLeftLinear,
+  DoubleAltArrowRightIcon as DoubleAltArrowRightLinear,
+} from "@solar-icons/react/linear";
 import { type CrudTable } from "@/lib/table-features";
 
 import { Button } from "@/components/ui/button";
@@ -85,7 +85,7 @@ export function DataTablePagination<TData>({
             onClick={() => table.setPageIndex(0)}
             disabled={!table.getCanPreviousPage()}
           >
-            <DoubleAltArrowLeftLinear size={15} className="stroke-[2]" />
+            <DoubleAltArrowLeftLinear size={15} />
           </Button>
           <Button
             aria-label="Go to previous page"
@@ -95,7 +95,7 @@ export function DataTablePagination<TData>({
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            <AltArrowLeftLinear size={15} className="stroke-[2]" />
+            <AltArrowLeftLinear size={15} />
           </Button>
           <Button
             aria-label="Go to next page"
@@ -105,7 +105,7 @@ export function DataTablePagination<TData>({
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
-            <AltArrowRightLinear size={15} className="stroke-[2]" />
+            <AltArrowRightLinear size={15} />
           </Button>
           <Button
             aria-label="Go to last page"
@@ -115,7 +115,7 @@ export function DataTablePagination<TData>({
             onClick={() => table.setPageIndex(table.getPageCount() - 1)}
             disabled={!table.getCanNextPage()}
           >
-            <DoubleAltArrowRightLinear size={15} className="stroke-[2]" />
+            <DoubleAltArrowRightLinear size={15} />
           </Button>
         </div>
       </div>

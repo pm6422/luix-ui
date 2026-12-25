@@ -3,9 +3,9 @@ import { type CrudTable } from "@/lib/table-features";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
-  CloseCircleBoldDuotone,
-  MinimalisticMagniferBoldDuotone,
-} from "solar-icon-set";
+  CloseCircleIcon as CloseCircleBoldDuotone,
+  MinimalisticMagnifierIcon as MinimalisticMagniferBoldDuotone,
+} from "@solar-icons/react/bold-duotone";
 import { DataTableSortList } from "@/components/custom/data-table/data-table-sort-list";
 import { DataTableViewOptions } from "@/components/custom/data-table/data-table-view-options";
 

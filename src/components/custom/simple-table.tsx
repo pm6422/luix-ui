@@ -3,15 +3,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
+import { CloseCircleIcon as CloseCircleBold } from "@solar-icons/react/bold";
 import {
-  AltArrowDownLinear,
-  AltArrowLeftLinear,
-  AltArrowRightLinear,
-  AltArrowUpLinear,
-  CloseCircleBold,
-  MagniferLinear,
-  RefreshLinear,
-} from "solar-icon-set";
+  AltArrowDownIcon as AltArrowDownLinear,
+  AltArrowLeftIcon as AltArrowLeftLinear,
+  AltArrowRightIcon as AltArrowRightLinear,
+  AltArrowUpIcon as AltArrowUpLinear,
+  MagnifierIcon as MagniferLinear,
+  RefreshIcon as RefreshLinear,
+} from "@solar-icons/react/linear";
 
 export interface SimpleColumn<T> {
   key: string;

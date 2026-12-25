@@ -1,5 +1,7 @@
 import * as React from "react";
-import { AltArrowLeftLinear } from "solar-icon-set";
+import {
+  AltArrowLeftIcon as AltArrowLeftLinear,
+} from "@solar-icons/react/linear";
 import { cn } from "@/lib/utils";
 
 export type BackButtonVariant = "capsule" | "icon" | "ghost";

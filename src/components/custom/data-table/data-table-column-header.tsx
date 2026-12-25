@@ -1,8 +1,10 @@
 import {
-  AltArrowDownLinear,
-  AltArrowUpLinear,
-  EyeClosedBoldDuotone,
-} from "solar-icon-set";
+  EyeClosedIcon as EyeClosedBoldDuotone,
+} from "@solar-icons/react/bold-duotone";
+import {
+  AltArrowDownIcon as AltArrowDownLinear,
+  AltArrowUpIcon as AltArrowUpLinear,
+} from "@solar-icons/react/linear";
 import { type CrudColumn } from "@/lib/table-features";
 import { Button } from "@/components/ui/button";
 import {
@@ -43,21 +45,21 @@ export function DataTableColumnHeader<TData, TValue>({
           >
             <span>{title}</span>
             {column.getIsSorted() === "desc" ? (
-              <AltArrowDownLinear size={13} className="ml-1.5 stroke-[2.5]" />
+              <AltArrowDownLinear size={13} className="ml-1.5" />
             ) : column.getIsSorted() === "asc" ? (
-              <AltArrowUpLinear size={13} className="ml-1.5 stroke-[2.5]" />
+              <AltArrowUpLinear size={13} className="ml-1.5" />
             ) : (
-              <AltArrowDownLinear size={13} className="ml-1.5 opacity-30 stroke-[2]" />
+              <AltArrowDownLinear size={13} className="ml-1.5 opacity-30" />
             )}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start">
           <DropdownMenuItem onClick={() => column.toggleSorting(false)} className="text-xs font-semibold">
-            <AltArrowUpLinear size={14} className="mr-2 text-primary stroke-[2.5]" />
+            <AltArrowUpLinear size={14} className="mr-2 text-primary" />
             Asc
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => column.toggleSorting(true)} className="text-xs font-semibold">
-            <AltArrowDownLinear size={14} className="mr-2 text-primary stroke-[2.5]" />
+            <AltArrowDownLinear size={14} className="mr-2 text-primary" />
             Desc
           </DropdownMenuItem>
           {column.getCanHide() && <DropdownMenuSeparator />}

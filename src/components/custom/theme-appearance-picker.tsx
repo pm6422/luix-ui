@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CheckCircleBold } from "solar-icon-set";
+import { CheckCircleIcon as CheckCircleBold } from "@solar-icons/react/bold";
 import { useTheme, type Theme } from "@/components/theme-provider";
 import { cn } from "@/lib/utils";
 

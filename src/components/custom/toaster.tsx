@@ -1,11 +1,11 @@
 import { useTheme } from "@/components/theme-provider";
 import { Toaster as Sonner } from "sonner";
 import {
-  CheckCircleBoldDuotone,
-  DangerTriangleBoldDuotone,
-  InfoCircleBoldDuotone,
-  RefreshLinear,
-} from "solar-icon-set";
+  CheckCircleIcon as CheckCircleBoldDuotone,
+  DangerTriangleIcon as DangerTriangleBoldDuotone,
+  InfoCircleIcon as InfoCircleBoldDuotone,
+} from "@solar-icons/react/bold-duotone";
+import { RefreshIcon as RefreshLinear } from "@solar-icons/react/linear";
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 

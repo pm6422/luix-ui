@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
-import { Logout2BoldDuotone, UserBoldDuotone } from "solar-icon-set";
+import {
+  Logout2Icon as Logout2BoldDuotone,
+  UserIcon as UserBoldDuotone,
+} from "@solar-icons/react/bold-duotone";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {

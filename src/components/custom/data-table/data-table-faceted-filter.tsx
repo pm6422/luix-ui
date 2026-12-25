@@ -1,9 +1,9 @@
 import { type CrudColumn } from "@/lib/table-features";
 import {
-  AddCircleLinear,
-  CheckSquareBoldDuotone,
-  CloseCircleBoldDuotone,
-} from "solar-icon-set";
+  CheckSquareIcon as CheckSquareBoldDuotone,
+  CloseCircleIcon as CloseCircleBoldDuotone,
+} from "@solar-icons/react/bold-duotone";
+import { AddCircleIcon as AddCircleLinear } from "@solar-icons/react/linear";
 import * as React from "react";
 
 import { Badge } from "@/components/ui/badge";

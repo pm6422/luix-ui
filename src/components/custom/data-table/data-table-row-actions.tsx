@@ -1,5 +1,7 @@
 import React, { useState } from "react";
-import { TrashBin2BoldDuotone } from "solar-icon-set";
+import {
+  TrashBin2Icon as TrashBin2BoldDuotone,
+} from "@solar-icons/react/bold-duotone";
 import { type CrudRow } from "@/lib/table-features";
 import { Button } from "@/components/ui/button";
 import { ConfirmPopover } from "@/components/custom/confirm-popover";

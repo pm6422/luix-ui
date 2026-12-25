@@ -1,4 +1,6 @@
-import { DangerTriangleBoldDuotone } from "solar-icon-set";
+import {
+  DangerTriangleIcon as DangerTriangleBoldDuotone,
+} from "@solar-icons/react/bold-duotone";
 import { cn } from "@/lib/utils";
 
 const DEFAULT_ERROR_MESSAGES: Record<string, string> = {

@@ -9,10 +9,10 @@ import {
 import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 import {
-  CheckCircleBoldDuotone,
-  DangerTriangleBoldDuotone,
-  InfoCircleBoldDuotone,
-} from "solar-icon-set";
+  CheckCircleIcon as CheckCircleBoldDuotone,
+  DangerTriangleIcon as DangerTriangleBoldDuotone,
+  InfoCircleIcon as InfoCircleBoldDuotone,
+} from "@solar-icons/react/bold-duotone";
 
 export type ConfirmVariant = "destructive" | "warning" | "info" | "success";
 
