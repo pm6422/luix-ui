@@ -22,6 +22,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
+import { useUILocale } from "@/components/ui-locale-provider";
 
 interface DataTableSortListProps<TData> {
   table: CrudTable<TData>;
@@ -30,11 +31,12 @@ interface DataTableSortListProps<TData> {
 export function DataTableSortList<TData>({
   table,
 }: DataTableSortListProps<TData>) {
+  const locale = useUILocale().dataTable;
   const [open, setOpen] = React.useState(false);
   const sorting = table.state.sorting;
   const setSorting = table.setSorting;
 
-  // 找出所有可排序的列
+  // Collect all sortable columns.
   const sortableColumns = React.useMemo(() => {
     return table.getAllColumns().filter((col) => col.getCanSort());
   }, [table]);
@@ -82,7 +84,7 @@ export function DataTableSortList<TData>({
           }
         >
           <SortFromTopToBottomBoldDuotone size={16} className="text-muted-foreground" />
-          <span>Sort</span>
+          <span>{locale.sort}</span>
           {sorting.length > 0 && (
             <>
               <Separator orientation="vertical" className="mx-1 h-4" />
@@ -96,7 +98,7 @@ export function DataTableSortList<TData>({
       <PopoverContent className="w-[340px] p-3" align="start">
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-foreground">Sort by</span>
+            <span className="text-xs font-semibold text-foreground">{locale.sortBy}</span>
           </div>
           
           {sorting.length > 0 && (
@@ -133,8 +135,8 @@ export function DataTableSortList<TData>({
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="asc" className="text-[11px]">Asc</SelectItem>
-                        <SelectItem value="desc" className="text-[11px]">Desc</SelectItem>
+                        <SelectItem value="asc" className="text-[11px]">{locale.asc}</SelectItem>
+                        <SelectItem value="desc" className="text-[11px]">{locale.desc}</SelectItem>
                       </SelectContent>
                     </Select>
 
@@ -164,7 +166,7 @@ export function DataTableSortList<TData>({
                 onClick={onAddSort}
                 className="h-8 text-xs font-medium px-3 bg-secondary text-secondary-foreground hover:bg-secondary/80"
               >
-                Add sort
+                {locale.addSort}
               </Button>
             )}
             
@@ -175,7 +177,7 @@ export function DataTableSortList<TData>({
                 onClick={() => setSorting([])}
                 className="h-8 text-xs font-medium px-3"
               >
-                Reset sorting
+                {locale.resetSorting}
               </Button>
             )}
           </div>

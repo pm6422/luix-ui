@@ -1,0 +1,469 @@
+import { createContext, useContext, useMemo, type ReactNode } from "react";
+
+export type UILocaleTag = "en" | "zh-CN";
+
+export interface UILocale {
+  loading: {
+    text: string;
+  };
+  backButton: {
+    label: string;
+  };
+  dialog: {
+    close: string;
+  };
+  themeAppearancePicker: {
+    title: string;
+    description: string;
+    dark: string;
+    light: string;
+    system: string;
+  };
+  accountMenu: {
+    menuAriaLabel: string;
+    profileAlt: string;
+    signOutLabel: string;
+    signOutTitle: string;
+    signOutMessage: string;
+    cancelText: string;
+  };
+  confirmDialog: {
+    title: string;
+    confirmText: string;
+    cancelText: string;
+  };
+  confirmPopover: {
+    confirmText: string;
+    cancelText: string;
+  };
+  authErrorBanner: {
+    accountDisabled: string;
+    authenticationFailed: string;
+  };
+  formErrors: {
+    title: string;
+    required: (field: string) => string;
+  };
+  formDialog: {
+    cancelText: string;
+    saveText: string;
+    savingText: string;
+    viewTitle: (entity: string) => string;
+    editTitle: (entity: string) => string;
+    addTitle: (entity: string) => string;
+    savingToast: (entity: string) => string;
+    savedToast: (entity: string) => string;
+  };
+  simpleTable: {
+    searchPlaceholder: string;
+    emptyText: string;
+    refreshLabel: string;
+    clearSearchLabel: string;
+    previousPageLabel: string;
+    nextPageLabel: string;
+    formatRange: (start: number, end: number, total: number) => string;
+  };
+  combobox: {
+    placeholder: string;
+    emptyText: string;
+  };
+  multiSelect: {
+    placeholder: string;
+    searchPlaceholder: string;
+    emptyText: string;
+    clearText: string;
+    closeText: string;
+  };
+  displayPreferences: {
+    saveLabel: string;
+    savingLabel: string;
+    successMessage: string;
+    timeZoneLabel: string;
+    timeFormatLabel: string;
+    autoTimezone: (timeZone: string) => string;
+    format24H: string;
+    format12H: string;
+    formatISO: string;
+    adminRole: string;
+    userRole: string;
+    profileAlt: string;
+  };
+  dataTable: {
+    noResults: string;
+    noRecords: string;
+    showingRange: (start: number, end: number, total: number) => string;
+    rowsPerPage: string;
+    pageOf: (page: number, totalPages: number) => string;
+    firstPage: string;
+    previousPage: string;
+    nextPage: string;
+    lastPage: string;
+    asc: string;
+    desc: string;
+    hide: string;
+    view: string;
+    toggleColumns: string;
+    sort: string;
+    sortBy: string;
+    addSort: string;
+    resetSorting: string;
+    selectedCount: (count: number) => string;
+    clearFilters: string;
+    clearFilterAria: (title: string) => string;
+    deleteConfirm: string;
+    checkingUsage: string;
+    deleting: (entity: string) => string;
+    deleted: (entity: string) => string;
+    deleteLabel: string;
+  };
+  crudTable: {
+    searchPlaceholder: string;
+    searchEntity: (entity: string) => string;
+    resetLabel: string;
+    clearSearchLabel: string;
+    refreshLabel: string;
+    moreLabel: string;
+    updateStatus: (count: number) => string;
+    enable: string;
+    disable: string;
+    deleteCount: (count: number) => string;
+    batchDeleteTitle: string;
+    batchDeleteMessage: (count: number, entity: string) => string;
+    deleteConfirmText: string;
+  };
+}
+
+export type DeepPartial<T> = {
+  [K in keyof T]?: T[K] extends (...args: never[]) => unknown
+    ? T[K]
+    : T[K] extends object
+      ? DeepPartial<T[K]>
+      : T[K];
+};
+
+export type UILocaleOverrides = DeepPartial<UILocale>;
+
+export const enLocale: UILocale = {
+  loading: {
+    text: "Loading...",
+  },
+  backButton: {
+    label: "Back",
+  },
+  dialog: {
+    close: "Close",
+  },
+  themeAppearancePicker: {
+    title: "Theme",
+    description: "Select the theme for the console.",
+    dark: "Dark",
+    light: "Light",
+    system: "System",
+  },
+  accountMenu: {
+    menuAriaLabel: "Account menu",
+    profileAlt: "Profile",
+    signOutLabel: "Sign Out",
+    signOutTitle: "Sign Out?",
+    signOutMessage: "Are you sure you want to log out from this account?",
+    cancelText: "Cancel",
+  },
+  confirmDialog: {
+    title: "Confirm Action",
+    confirmText: "Confirm",
+    cancelText: "Cancel",
+  },
+  confirmPopover: {
+    confirmText: "Yes",
+    cancelText: "No",
+  },
+  authErrorBanner: {
+    accountDisabled:
+      "Your account is pending administrator approval or has been disabled.",
+    authenticationFailed:
+      "Sign-in failed. Please try again or contact an administrator.",
+  },
+  formErrors: {
+    title: "Validation Errors",
+    required: (field) => `${field} is required`,
+  },
+  formDialog: {
+    cancelText: "Cancel",
+    saveText: "Save",
+    savingText: "Saving",
+    viewTitle: (entity) => `View ${entity}`,
+    editTitle: (entity) => `Edit ${entity}`,
+    addTitle: (entity) => `Add ${entity}`,
+    savingToast: (entity) => `Saving ${entity}...`,
+    savedToast: (entity) => `Successfully saved ${entity}`,
+  },
+  simpleTable: {
+    searchPlaceholder: "Search...",
+    emptyText: "No records found.",
+    refreshLabel: "Refresh",
+    clearSearchLabel: "Clear search",
+    previousPageLabel: "Previous page",
+    nextPageLabel: "Next page",
+    formatRange: (start, end, total) => `${start}–${end} of ${total}`,
+  },
+  combobox: {
+    placeholder: "Select...",
+    emptyText: "No option found.",
+  },
+  multiSelect: {
+    placeholder: "Select...",
+    searchPlaceholder: "Search...",
+    emptyText: "No results found.",
+    clearText: "Clear",
+    closeText: "Close",
+  },
+  displayPreferences: {
+    saveLabel: "Save",
+    savingLabel: "Saving...",
+    successMessage: "Preferences saved",
+    timeZoneLabel: "Time Zone",
+    timeFormatLabel: "Time Format",
+    autoTimezone: (timeZone) => `Auto (Browser · ${timeZone})`,
+    format24H: "24-hour (14:05:30)",
+    format12H: "12-hour (02:05:30 PM)",
+    formatISO: "ISO 8601 (UTC)",
+    adminRole: "ADMIN",
+    userRole: "USER",
+    profileAlt: "Profile",
+  },
+  dataTable: {
+    noResults: "No results.",
+    noRecords: "No records found",
+    showingRange: (start, end, total) =>
+      `Showing ${start} to ${end} of ${total} row(s)`,
+    rowsPerPage: "Rows per page",
+    pageOf: (page, totalPages) => `Page ${page} of ${totalPages}`,
+    firstPage: "Go to first page",
+    previousPage: "Go to previous page",
+    nextPage: "Go to next page",
+    lastPage: "Go to last page",
+    asc: "Asc",
+    desc: "Desc",
+    hide: "Hide",
+    view: "View",
+    toggleColumns: "Toggle columns",
+    sort: "Sort",
+    sortBy: "Sort by",
+    addSort: "Add sort",
+    resetSorting: "Reset sorting",
+    selectedCount: (count) => `${count} selected`,
+    clearFilters: "Clear filters",
+    clearFilterAria: (title) => `Clear ${title} filter`,
+    deleteConfirm: "Are you sure to delete it?",
+    checkingUsage: "Checking usage...",
+    deleting: (entity) => `Deleting ${entity}...`,
+    deleted: (entity) => `Deleted ${entity}`,
+    deleteLabel: "Delete",
+  },
+  crudTable: {
+    searchPlaceholder: "Search...",
+    searchEntity: (entity) => `Search ${entity.toLowerCase()}s...`,
+    resetLabel: "Reset",
+    clearSearchLabel: "Clear search",
+    refreshLabel: "Refresh",
+    moreLabel: "More",
+    updateStatus: (count) => `Update Status (${count})`,
+    enable: "Enable",
+    disable: "Disable",
+    deleteCount: (count) => `Delete (${count})`,
+    batchDeleteTitle: "Delete Selected Items",
+    batchDeleteMessage: (count, entity) =>
+      `Are you sure you want to delete ${count} selected ${entity.toLowerCase()}(s)? This action cannot be undone.`,
+    deleteConfirmText: "Delete",
+  },
+};
+
+export const zhCNLocale: UILocale = {
+  loading: {
+    text: "加载中...",
+  },
+  backButton: {
+    label: "返回",
+  },
+  dialog: {
+    close: "关闭",
+  },
+  themeAppearancePicker: {
+    title: "外观主题",
+    description: "选择控制台的显示主题。",
+    dark: "深色",
+    light: "浅色",
+    system: "跟随系统",
+  },
+  accountMenu: {
+    menuAriaLabel: "账号菜单",
+    profileAlt: "头像",
+    signOutLabel: "退出登录",
+    signOutTitle: "确认退出登录？",
+    signOutMessage: "确定要退出当前账号吗？",
+    cancelText: "取消",
+  },
+  confirmDialog: {
+    title: "确认操作",
+    confirmText: "确认",
+    cancelText: "取消",
+  },
+  confirmPopover: {
+    confirmText: "确定",
+    cancelText: "取消",
+  },
+  authErrorBanner: {
+    accountDisabled: "您的账号正在等待管理员审批或已被停用。",
+    authenticationFailed: "登录失败，请重试或联系管理员。",
+  },
+  formErrors: {
+    title: "校验错误",
+    required: (field) => `${field}为必填项`,
+  },
+  formDialog: {
+    cancelText: "取消",
+    saveText: "保存",
+    savingText: "保存中",
+    viewTitle: (entity) => `查看${entity}`,
+    editTitle: (entity) => `编辑${entity}`,
+    addTitle: (entity) => `新增${entity}`,
+    savingToast: (entity) => `正在保存${entity}...`,
+    savedToast: (entity) => `已保存${entity}`,
+  },
+  simpleTable: {
+    searchPlaceholder: "搜索...",
+    emptyText: "暂无数据",
+    refreshLabel: "刷新",
+    clearSearchLabel: "清空搜索",
+    previousPageLabel: "上一页",
+    nextPageLabel: "下一页",
+    formatRange: (start, end, total) => `第 ${start}–${end} 条，共 ${total} 条`,
+  },
+  combobox: {
+    placeholder: "请选择...",
+    emptyText: "未找到匹配选项。",
+  },
+  multiSelect: {
+    placeholder: "请选择...",
+    searchPlaceholder: "搜索...",
+    emptyText: "暂无匹配结果。",
+    clearText: "清空",
+    closeText: "关闭",
+  },
+  displayPreferences: {
+    saveLabel: "保存",
+    savingLabel: "保存中...",
+    successMessage: "偏好设置已保存",
+    timeZoneLabel: "时区",
+    timeFormatLabel: "时间格式",
+    autoTimezone: (timeZone) => `自动（浏览器 · ${timeZone}）`,
+    format24H: "24 小时制（14:05:30）",
+    format12H: "12 小时制（02:05:30 PM）",
+    formatISO: "ISO 8601（UTC）",
+    adminRole: "管理员",
+    userRole: "用户",
+    profileAlt: "头像",
+  },
+  dataTable: {
+    noResults: "暂无结果。",
+    noRecords: "暂无数据",
+    showingRange: (start, end, total) =>
+      `第 ${start}–${end} 条，共 ${total} 条`,
+    rowsPerPage: "每页条数",
+    pageOf: (page, totalPages) => `第 ${page} / ${totalPages} 页`,
+    firstPage: "首页",
+    previousPage: "上一页",
+    nextPage: "下一页",
+    lastPage: "末页",
+    asc: "升序",
+    desc: "降序",
+    hide: "隐藏列",
+    view: "视图",
+    toggleColumns: "显示列",
+    sort: "排序",
+    sortBy: "排序规则",
+    addSort: "添加排序",
+    resetSorting: "重置排序",
+    selectedCount: (count) => `已选 ${count} 项`,
+    clearFilters: "清空筛选",
+    clearFilterAria: (title) => `清除${title}筛选`,
+    deleteConfirm: "确定要删除吗？",
+    checkingUsage: "正在检查引用...",
+    deleting: (entity) => `正在删除${entity}...`,
+    deleted: (entity) => `已删除${entity}`,
+    deleteLabel: "删除",
+  },
+  crudTable: {
+    searchPlaceholder: "搜索...",
+    searchEntity: (entity) => `搜索${entity}...`,
+    resetLabel: "重置",
+    clearSearchLabel: "清空搜索",
+    refreshLabel: "刷新",
+    moreLabel: "更多",
+    updateStatus: (count) => `更新状态（${count}）`,
+    enable: "启用",
+    disable: "禁用",
+    deleteCount: (count) => `删除（${count}）`,
+    batchDeleteTitle: "删除所选项",
+    batchDeleteMessage: (count, entity) =>
+      `确定要删除所选的 ${count} 项${entity}吗？此操作无法撤销。`,
+    deleteConfirmText: "删除",
+  },
+};
+
+/**
+ * Resolves a BCP 47 tag to a built-in UI locale bundle (defaults to English).
+ */
+export function resolveUILocale(tag?: string | null): UILocale {
+  if (!tag) return enLocale;
+  const normalized = tag.trim().toLowerCase().replace(/_/g, "-");
+  if (normalized === "zh" || normalized.startsWith("zh-")) {
+    return zhCNLocale;
+  }
+  return enLocale;
+}
+
+function mergeLocale(base: UILocale, overrides?: UILocaleOverrides): UILocale {
+  if (!overrides) return base;
+  const result: Record<string, Record<string, unknown>> = {};
+  for (const key of Object.keys(base) as Array<keyof UILocale>) {
+    const baseSection = base[key] as unknown as Record<string, unknown>;
+    const overrideSection = overrides[key] as unknown as
+      | Record<string, unknown>
+      | undefined;
+    result[key] = overrideSection
+      ? { ...baseSection, ...overrideSection }
+      : baseSection;
+  }
+  return result as unknown as UILocale;
+}
+
+const UILocaleContext = createContext<UILocale>(enLocale);
+
+export interface UILocaleProviderProps {
+  /** Built-in locale tag ("en" | "zh-CN"), full UILocale, or partial overrides merged onto English defaults. */
+  locale?: UILocaleTag | UILocaleOverrides;
+  children: ReactNode;
+}
+
+export function UILocaleProvider({
+  locale = "en",
+  children,
+}: UILocaleProviderProps) {
+  const value = useMemo<UILocale>(() => {
+    if (typeof locale === "string") {
+      return resolveUILocale(locale);
+    }
+    return mergeLocale(enLocale, locale);
+  }, [locale]);
+
+  return (
+    <UILocaleContext.Provider value={value}>
+      {children}
+    </UILocaleContext.Provider>
+  );
+}
+
+export function useUILocale(): UILocale {
+  return useContext(UILocaleContext);
+}

@@ -2,6 +2,7 @@ import * as React from "react";
 import {
   AltArrowLeftIcon as AltArrowLeftLinear,
 } from "@solar-icons/react/linear";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
 export type BackButtonVariant = "capsule" | "icon" | "ghost";
@@ -38,7 +39,7 @@ export const BackButton = React.forwardRef<HTMLButtonElement, BackButtonProps>(
   (
     {
       href,
-      label = "Back",
+      label,
       variant = "capsule",
       iconSize = 15,
       className,
@@ -47,15 +48,17 @@ export const BackButton = React.forwardRef<HTMLButtonElement, BackButtonProps>(
     },
     ref,
   ) => {
+    const locale = useUILocale().backButton;
+    const resolvedLabel = label ?? locale.label;
     const content = (
       <>
         <AltArrowLeftLinear
           size={iconSize}
           className="shrink-0 transition-transform group-hover:-translate-x-0.5"
         />
-        {variant !== "icon" && label && (
+        {variant !== "icon" && resolvedLabel && (
           <span className="text-xs font-bold tracking-tight truncate">
-            {label}
+            {resolvedLabel}
           </span>
         )}
       </>

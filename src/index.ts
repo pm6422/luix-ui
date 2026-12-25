@@ -9,13 +9,25 @@ export {
   DEFAULT_DATE_TIME_FORMAT,
 } from "@/lib/date-time";
 
-// Theme & Feedback
+// Theme, Locale & Feedback
 export {
   ThemeProvider,
   useTheme,
   type Theme,
   type ThemeProviderProps,
 } from "@/components/theme-provider";
+export {
+  UILocaleProvider,
+  useUILocale,
+  enLocale,
+  zhCNLocale,
+  resolveUILocale,
+  type UILocale,
+  type UILocaleTag,
+  type UILocaleOverrides,
+  type UILocaleProviderProps,
+  type DeepPartial,
+} from "@/components/ui-locale-provider";
 export { Toaster } from "@/components/custom/toaster";
 export { InlineLoading } from "@/components/custom/inline-loading";
 export { default as RouteLoading } from "@/components/custom/route-loading";

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, forwardRef, useCallback } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Check, ChevronsUpDown, PlusCircle, X, XCircle } from "lucide-react";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 import { formControlClassName } from "@/components/custom/form-field/control-styles";
 import { Separator } from "@/components/ui/separator";
@@ -59,6 +60,10 @@ interface MultiSelectProps
   defaultValue?: string | string[];
   disabled?: boolean;
   placeholder?: string;
+  searchPlaceholder?: string;
+  emptyText?: string;
+  clearText?: string;
+  closeText?: string;
   onValueChange: (value: string | string[]) => void;
   creatable?: boolean;
   multiple?: boolean;
@@ -75,13 +80,19 @@ const MultiSelect: React.ForwardRefRenderFunction<
     defaultValue,
     onValueChange,
     disabled,
-    placeholder = "Select...",
+    placeholder,
+    searchPlaceholder,
+    emptyText,
+    clearText,
+    closeText,
     creatable,
     multiple,
     ...props
   },
   ref,
 ) => {
+  const locale = useUILocale().multiSelect;
+  const resolvedPlaceholder = placeholder ?? locale.placeholder;
   const initialValues = Array.isArray(defaultValue)
     ? defaultValue
     : defaultValue
@@ -232,7 +243,7 @@ const MultiSelect: React.ForwardRefRenderFunction<
           ) : (
             <div className="flex items-center justify-between w-full mx-auto">
               <span className="text-sm text-muted-foreground px-2">
-                {placeholder}
+                {resolvedPlaceholder}
               </span>
               <ChevronsUpDown className="size-4 mr-3 text-muted-foreground" />
             </div>
@@ -251,7 +262,7 @@ const MultiSelect: React.ForwardRefRenderFunction<
       >
         <Command>
           <CommandInput
-            placeholder="Search..."
+            placeholder={searchPlaceholder ?? locale.searchPlaceholder}
             onKeyDown={handleInputKeyDown}
             value={query}
             onValueChange={setQuery}
@@ -269,7 +280,9 @@ const MultiSelect: React.ForwardRefRenderFunction<
               </CommandEmpty>
             )}
 
-            {!creatable && <CommandEmpty>No results found.</CommandEmpty>}
+            {!creatable && (
+              <CommandEmpty>{emptyText ?? locale.emptyText}</CommandEmpty>
+            )}
 
             <CommandGroup>
               {options.map((option) => {
@@ -316,7 +329,7 @@ const MultiSelect: React.ForwardRefRenderFunction<
                       onSelect={handleClearAll}
                       className="flex-1 justify-center"
                     >
-                      Clear
+                      {clearText ?? locale.clearText}
                     </CommandItem>
                     <Separator
                       orientation="vertical"
@@ -328,7 +341,7 @@ const MultiSelect: React.ForwardRefRenderFunction<
                   onSelect={() => setIsPopoverOpen(false)}
                   className="flex-1 justify-center"
                 >
-                  Close
+                  {closeText ?? locale.closeText}
                 </CommandItem>
               </div>
             </CommandGroup>

@@ -2,14 +2,8 @@ import { flexRender } from "@tanstack/react-table";
 import type * as React from "react";
 
 import { DataTablePagination } from "./data-table-pagination";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 import { type CrudTable, type CrudRow } from "@/lib/table-features";
 
@@ -27,13 +21,14 @@ export function DataTable<TData>({
   table,
   totalCount,
   loading = false,
-  emptyText = "No results.",
+  emptyText,
   onRowClick,
   actionBar,
   children,
   className,
   ...props
 }: DataTableProps<TData>) {
+  const locale = useUILocale().dataTable;
   return (
     <div
       className={cn("flex w-full flex-col gap-2.5 overflow-auto", className)}
@@ -89,7 +84,7 @@ export function DataTable<TData>({
                   colSpan={table.getAllColumns().length}
                   className="h-24 text-center text-muted-foreground/60 font-bold"
                 >
-                  {emptyText}
+                  {emptyText ?? locale.noResults}
                 </TableCell>
               </TableRow>
             )}

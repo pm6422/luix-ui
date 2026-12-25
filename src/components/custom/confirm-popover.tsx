@@ -4,6 +4,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { useUILocale } from "@/components/ui-locale-provider";
 import React from "react";
 
 type Props = {
@@ -12,6 +13,8 @@ type Props = {
   onClickYes: () => void;
   onClickNo?: () => void;
   showNoButton?: boolean;
+  confirmText?: string;
+  cancelText?: string;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 };
@@ -22,9 +25,13 @@ export const ConfirmPopover = ({
   onClickYes,
   onClickNo,
   showNoButton = true,
+  confirmText,
+  cancelText,
   open,
   onOpenChange,
 }: Props) => {
+  const locale = useUILocale().confirmPopover;
+
   return (
     <Popover open={open} onOpenChange={onOpenChange}>
       <PopoverTrigger asChild>{children}</PopoverTrigger>
@@ -38,7 +45,7 @@ export const ConfirmPopover = ({
               size="sm"
               onClick={onClickNo}
             >
-              No
+              {cancelText ?? locale.cancelText}
             </Button>
           )}
           <Button
@@ -47,7 +54,7 @@ export const ConfirmPopover = ({
             size="sm"
             onClick={onClickYes}
           >
-            Yes
+            {confirmText ?? locale.confirmText}
           </Button>
         </div>
       </PopoverContent>

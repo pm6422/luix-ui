@@ -14,6 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 import React from "react";
 
@@ -30,6 +31,7 @@ export function DataTableColumnHeader<TData, TValue>({
   title,
   className,
 }: DataTableColumnHeaderProps<TData, TValue>) {
+  const locale = useUILocale().dataTable;
   if (!column.getCanSort()) {
     return <div className={cn(className, "text-xs")}>{title}</div>;
   }
@@ -56,17 +58,17 @@ export function DataTableColumnHeader<TData, TValue>({
         <DropdownMenuContent align="start">
           <DropdownMenuItem onClick={() => column.toggleSorting(false)} className="text-xs font-semibold">
             <AltArrowUpLinear size={14} className="mr-2 text-primary" />
-            Asc
+            {locale.asc}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => column.toggleSorting(true)} className="text-xs font-semibold">
             <AltArrowDownLinear size={14} className="mr-2 text-primary" />
-            Desc
+            {locale.desc}
           </DropdownMenuItem>
           {column.getCanHide() && <DropdownMenuSeparator />}
           {column.getCanHide() && (
             <DropdownMenuItem onClick={() => column.toggleVisibility(false)} className="text-xs font-semibold">
               <EyeClosedBoldDuotone size={14} className="mr-2 text-muted-foreground" />
-              Hide
+              {locale.hide}
             </DropdownMenuItem>
           )}
         </DropdownMenuContent>

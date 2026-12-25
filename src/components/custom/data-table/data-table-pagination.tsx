@@ -15,6 +15,7 @@ import {
   SelectValue,
   SelectGroup,
 } from "@/components/ui/select";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
 interface DataTablePaginationProps<TData> extends React.ComponentProps<"div"> {
@@ -30,6 +31,7 @@ export function DataTablePagination<TData>({
   className,
   ...props
 }: DataTablePaginationProps<TData>) {
+  const locale = useUILocale().dataTable;
   const pageIndex = table.state.pagination.pageIndex;
   const pageSize = table.state.pagination.pageSize;
   const totalRows = totalCount ?? table.getFilteredRowModel().rows.length;
@@ -46,12 +48,12 @@ export function DataTablePagination<TData>({
     >
       <div className="flex-1 whitespace-nowrap text-foreground font-medium text-sm">
         {totalRows === 0
-          ? "No records found"
-          : `Showing ${startRecord} to ${endRecord} of ${totalRows} row(s)`}
+          ? locale.noRecords
+          : locale.showingRange(startRecord, endRecord, totalRows)}
       </div>
       <div className="flex flex-col-reverse items-center gap-4 sm:flex-row sm:gap-6 lg:gap-8">
         <div className="flex items-center space-x-2">
-          <p className="whitespace-nowrap font-medium text-sm text-foreground">Rows per page</p>
+          <p className="whitespace-nowrap font-medium text-sm text-foreground">{locale.rowsPerPage}</p>
           <Select
             value={`${table.state.pagination.pageSize}`}
             onValueChange={(value) => {
@@ -73,12 +75,14 @@ export function DataTablePagination<TData>({
           </Select>
         </div>
         <div className="flex items-center justify-center font-medium text-sm text-foreground">
-          Page {table.state.pagination.pageIndex + 1} of{" "}
-          {table.getPageCount()}
+          {locale.pageOf(
+            table.state.pagination.pageIndex + 1,
+            table.getPageCount(),
+          )}
         </div>
         <div className="flex items-center space-x-1.5">
           <Button
-            aria-label="Go to first page"
+            aria-label={locale.firstPage}
             variant="ghost"
             size="icon"
             className="hidden h-8 w-8 lg:flex rounded-lg bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
@@ -88,7 +92,7 @@ export function DataTablePagination<TData>({
             <DoubleAltArrowLeftLinear size={15} />
           </Button>
           <Button
-            aria-label="Go to previous page"
+            aria-label={locale.previousPage}
             variant="ghost"
             size="icon"
             className="h-8 w-8 rounded-lg bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
@@ -98,7 +102,7 @@ export function DataTablePagination<TData>({
             <AltArrowLeftLinear size={15} />
           </Button>
           <Button
-            aria-label="Go to next page"
+            aria-label={locale.nextPage}
             variant="ghost"
             size="icon"
             className="h-8 w-8 rounded-lg bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
@@ -108,7 +112,7 @@ export function DataTablePagination<TData>({
             <AltArrowRightLinear size={15} />
           </Button>
           <Button
-            aria-label="Go to last page"
+            aria-label={locale.lastPage}
             variant="ghost"
             size="icon"
             className="hidden h-8 w-8 lg:flex rounded-lg bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"

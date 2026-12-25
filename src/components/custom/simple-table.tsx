@@ -2,6 +2,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 import { CloseCircleIcon as CloseCircleBold } from "@solar-icons/react/bold";
 import {
@@ -49,6 +50,11 @@ export interface SimpleTableProps<T> {
   /** Optional refresh handler */
   onRefresh?: () => void;
   refreshing?: boolean;
+  refreshLabel?: string;
+  clearSearchLabel?: string;
+  previousPageLabel?: string;
+  nextPageLabel?: string;
+  formatRange?: (start: number, end: number, total: number) => string;
   /** Client-side page size (defaults to 10; pagination auto-hides if <= 1 page) */
   pageSize?: number;
   /** Optional server-side pagination (overrides client-side pagination) */
@@ -69,21 +75,34 @@ export function SimpleTable<T>({
   rowKey,
   loading = false,
   searchMatcher,
-  searchPlaceholder = "Search...",
+  searchPlaceholder,
   searchValue,
   onSearchChange,
   filters,
   toolbarExtra,
   onRefresh,
   refreshing = false,
+  refreshLabel,
+  clearSearchLabel,
+  previousPageLabel,
+  nextPageLabel,
+  formatRange,
   pageSize = 10,
   pagination,
   renderMobileCard,
-  emptyText = "No records found.",
+  emptyText,
   emptyAction,
   onRowClick,
   className,
 }: SimpleTableProps<T>) {
+  const locale = useUILocale().simpleTable;
+  const resolvedSearchPlaceholder = searchPlaceholder ?? locale.searchPlaceholder;
+  const resolvedEmptyText = emptyText ?? locale.emptyText;
+  const resolvedRefreshLabel = refreshLabel ?? locale.refreshLabel;
+  const resolvedClearSearchLabel = clearSearchLabel ?? locale.clearSearchLabel;
+  const resolvedPrevLabel = previousPageLabel ?? locale.previousPageLabel;
+  const resolvedNextLabel = nextPageLabel ?? locale.nextPageLabel;
+  const resolvedFormatRange = formatRange ?? locale.formatRange;
   const [internalSearch, setInternalSearch] = useState("");
   const [sort, setSort] = useState<{ key: string; dir: SortDir } | null>(null);
   const [clientPage, setClientPage] = useState(0);
@@ -187,14 +206,14 @@ export function SimpleTable<T>({
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={searchPlaceholder}
+                placeholder={resolvedSearchPlaceholder}
                 className="h-8 pl-8 pr-7 text-xs rounded-lg"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
-                  aria-label="Clear search"
+                  aria-label={resolvedClearSearchLabel}
                   className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <CloseCircleBold size={14} />
@@ -214,7 +233,7 @@ export function SimpleTable<T>({
                   variant="ghost"
                   size="sm"
                   onClick={onRefresh}
-                  aria-label="Refresh"
+                  aria-label={resolvedRefreshLabel}
                   className="group h-8 w-8 p-0 rounded-lg bg-muted/35 text-muted-foreground hover:bg-muted/65 hover:text-foreground active:scale-95 transition-all"
                 >
                   <RefreshLinear
@@ -247,7 +266,7 @@ export function SimpleTable<T>({
             ))
           ) : pageRows.length === 0 ? (
             <div className="rounded-xl border border-border/50 bg-card/40 py-10 px-4 text-center space-y-2">
-              <p className="text-xs text-muted-foreground">{emptyText}</p>
+              <p className="text-xs text-muted-foreground">{resolvedEmptyText}</p>
               {emptyAction}
             </div>
           ) : (
@@ -342,7 +361,7 @@ export function SimpleTable<T>({
                   >
                     <div className="flex flex-col items-center gap-2">
                       <p className="text-xs text-muted-foreground">
-                        {emptyText}
+                        {resolvedEmptyText}
                       </p>
                       {emptyAction}
                     </div>
@@ -382,7 +401,7 @@ export function SimpleTable<T>({
       {totalPages > 1 && (
         <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground pt-0.5">
           <span className="tabular-nums">
-            {startItem}–{endItem} of {totalCount}
+            {resolvedFormatRange(startItem, endItem, totalCount)}
           </span>
           <div className="flex items-center gap-1">
             <Button
@@ -392,7 +411,7 @@ export function SimpleTable<T>({
               disabled={activePage <= 0}
               onClick={() => setPage(activePage - 1)}
               className="h-7 w-7 p-0 rounded-lg bg-muted/35 text-muted-foreground hover:bg-muted/65 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
-              aria-label="Previous page"
+              aria-label={resolvedPrevLabel}
             >
               <AltArrowLeftLinear size={14} />
             </Button>
@@ -406,7 +425,7 @@ export function SimpleTable<T>({
               disabled={activePage >= totalPages - 1}
               onClick={() => setPage(activePage + 1)}
               className="h-7 w-7 p-0 rounded-lg bg-muted/35 text-muted-foreground hover:bg-muted/65 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
-              aria-label="Next page"
+              aria-label={resolvedNextLabel}
             >
               <AltArrowRightLinear size={14} />
             </Button>

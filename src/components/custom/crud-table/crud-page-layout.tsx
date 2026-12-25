@@ -18,6 +18,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { DataTable } from "@/components/custom/data-table/data-table";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { CrudTableToolbar } from "./crud-table-toolbar";
 import {
   CheckCircleIcon as CheckCircleBoldDuotone,
@@ -118,11 +119,14 @@ export function CrudPageLayout<TData>({
   filterPopover,
   searchPlaceholder,
   emptyText,
-  refreshLabel = "Refresh",
-  moreLabel = "More",
+  refreshLabel,
+  moreLabel,
   resetLabel,
   className,
 }: CrudPageLayoutProps<TData>) {
+  const locale = useUILocale().crudTable;
+  const resolvedRefreshLabel = refreshLabel ?? locale.refreshLabel;
+  const resolvedMoreLabel = moreLabel ?? locale.moreLabel;
   const [isBatchDeleting, setIsBatchDeleting] = useState(false);
   const [isBatchUpdatingStatus, setIsBatchUpdatingStatus] = useState(false);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
@@ -239,19 +243,19 @@ export function CrudPageLayout<TData>({
                           className="text-xs flex items-center gap-2 cursor-pointer"
                         >
                           <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                          {statusOptions?.enableLabel || "Enable"}
+                          {statusOptions?.enableLabel || locale.enable}
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           onClick={() => handleBatchStatus(false)}
                           className="text-xs flex items-center gap-2 cursor-pointer"
                         >
                           <span className="w-2 h-2 rounded-full bg-rose-500" />
-                          {statusOptions?.disableLabel || "Disable"}
+                          {statusOptions?.disableLabel || locale.disable}
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                     <TooltipContent side="bottom">
-                      Update Status ({selectedIds.length})
+                      {locale.updateStatus(selectedIds.length)}
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -269,12 +273,12 @@ export function CrudPageLayout<TData>({
                       >
                         <TrashBin2BoldDuotone size={15} />
                         <span className="tabular-nums">
-                          Delete ({selectedIds.length})
+                          {locale.deleteCount(selectedIds.length)}
                         </span>
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent side="bottom">
-                      Delete ({selectedIds.length})
+                      {locale.deleteCount(selectedIds.length)}
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -305,7 +309,7 @@ export function CrudPageLayout<TData>({
                     : "transition-transform duration-300 group-hover:rotate-45",
                 )}
               />
-              {refreshLabel}
+              {resolvedRefreshLabel}
             </Button>
           )}
 
@@ -321,7 +325,7 @@ export function CrudPageLayout<TData>({
                   className="h-8 px-2.5 gap-1.5 text-xs font-medium rounded-lg bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer"
                 >
                   <MenuDotsBoldDuotone size={15} />
-                  {moreLabel}
+                  {resolvedMoreLabel}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-max min-w-48">
@@ -353,7 +357,7 @@ export function CrudPageLayout<TData>({
         <CrudTableToolbar
           table={table}
           searchPlaceholder={
-            searchPlaceholder || `Search ${entityName.toLowerCase()}s...`
+            searchPlaceholder || locale.searchEntity(entityName)
           }
           resetLabel={resetLabel}
           search={filters.search}
@@ -378,8 +382,11 @@ export function CrudPageLayout<TData>({
       {/* Global Batch Delete Confirmation Dialog */}
       {onBatchDelete && (
         <ConfirmDialog
-          title="Delete Selected Items"
-          message={`Are you sure you want to delete ${deletingIds.length || selectedIds.length} selected ${entityName.toLowerCase()}(s)? This action cannot be undone.`}
+          title={locale.batchDeleteTitle}
+          message={locale.batchDeleteMessage(
+            deletingIds.length || selectedIds.length,
+            entityName,
+          )}
           onClickYes={handleConfirmBatchDelete}
           open={confirmDeleteOpen}
           onOpenChange={(open) => {
@@ -387,7 +394,7 @@ export function CrudPageLayout<TData>({
             if (!open) setDeletingIds([]);
           }}
           variant="destructive"
-          confirmText="Delete"
+          confirmText={locale.deleteConfirmText}
         >
           <span className="hidden" />
         </ConfirmDialog>

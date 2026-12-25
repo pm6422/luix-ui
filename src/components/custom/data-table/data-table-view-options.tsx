@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
 interface DataTableViewOptionsProps<TData> {
@@ -23,6 +24,7 @@ export function DataTableViewOptions<TData>({
   columns,
   className,
 }: DataTableViewOptionsProps<TData>) {
+  const locale = useUILocale().dataTable;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -35,11 +37,11 @@ export function DataTableViewOptions<TData>({
           )}
         >
           <Tuning2BoldDuotone size={16} />
-          View
+          {locale.view}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-fit">
-        <DropdownMenuLabel>Toggle columns</DropdownMenuLabel>
+        <DropdownMenuLabel>{locale.toggleColumns}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {columns
           .filter(

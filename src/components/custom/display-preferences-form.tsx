@@ -19,6 +19,7 @@ import {
 import FormFieldCombobox from "@/components/custom/form-field/combobox";
 import { LoadingButton } from "@/components/custom/loading-button";
 import type { Option as SelectOption } from "@/components/custom/multi-select";
+import { useUILocale, type UILocale } from "@/components/ui-locale-provider";
 import { getErrorMessage } from "@/lib/handle-error";
 import { cn } from "@/lib/utils";
 
@@ -55,6 +56,7 @@ export interface DisplayPreferencesFormProps {
   saveLabel?: string;
   savingLabel?: string;
   successMessage?: string;
+  labels?: Partial<UILocale["displayPreferences"]>;
   className?: string;
 }
 
@@ -73,11 +75,17 @@ export function DisplayPreferencesForm({
   onSave,
   showIdentityCard = true,
   authProviderLabel = "Luix Passport",
-  saveLabel = "Save",
-  savingLabel = "Saving...",
-  successMessage = "Preferences saved",
+  saveLabel,
+  savingLabel,
+  successMessage,
+  labels,
   className,
 }: DisplayPreferencesFormProps) {
+  const ctxLocale = useUILocale().displayPreferences;
+  const loc = { ...ctxLocale, ...labels };
+  const resolvedSaveLabel = saveLabel ?? loc.saveLabel;
+  const resolvedSavingLabel = savingLabel ?? loc.savingLabel;
+  const resolvedSuccessMessage = successMessage ?? loc.successMessage;
   const browserTimeZone = useMemo(
     () => Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
     [],
@@ -112,12 +120,12 @@ export function DisplayPreferencesForm({
     });
     return [
       {
-        label: `Auto (Browser · ${browserTimeZone})`,
+        label: loc.autoTimezone(browserTimeZone),
         value: AUTO_TZ,
       },
       ...mapped,
     ];
-  }, [browserTimeZone, timezones]);
+  }, [browserTimeZone, loc, timezones]);
 
   const handleSubmit = form.handleSubmit(async (values) => {
     setSaving(true);
@@ -126,8 +134,8 @@ export function DisplayPreferencesForm({
         timeZoneId: values.timeZoneId === AUTO_TZ ? null : values.timeZoneId,
         timeFormatId,
       });
-      if (successMessage) {
-        toast.success(successMessage);
+      if (resolvedSuccessMessage) {
+        toast.success(resolvedSuccessMessage);
       }
     } catch (err) {
       toast.error(getErrorMessage(err));
@@ -136,7 +144,7 @@ export function DisplayPreferencesForm({
     }
   });
 
-  const roleText = user?.roleLabel || (user?.isAdmin ? "ADMIN" : "USER");
+  const roleText = user?.roleLabel || (user?.isAdmin ? loc.adminRole : loc.userRole);
 
   return (
     <Form {...form}>
@@ -150,7 +158,7 @@ export function DisplayPreferencesForm({
                   {user.picture ? (
                     <img
                       src={user.picture}
-                      alt={user.name || "Profile"}
+                      alt={user.name || loc.profileAlt}
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover"
                     />
@@ -203,13 +211,13 @@ export function DisplayPreferencesForm({
           <FormFieldCombobox
             control={form.control}
             name="timeZoneId"
-            label="Time Zone"
+            label={loc.timeZoneLabel}
             options={timezoneOptions}
-            placeholder={`Auto (Browser · ${browserTimeZone})`}
+            placeholder={loc.autoTimezone(browserTimeZone)}
           />
 
           <div className="space-y-2">
-            <Label className="text-xs font-semibold">Time Format</Label>
+            <Label className="text-xs font-semibold">{loc.timeFormatLabel}</Label>
             <Select
               value={timeFormatId}
               onValueChange={(val) => setTimeFormatId(val as DisplayTimeFormat)}
@@ -218,9 +226,9 @@ export function DisplayPreferencesForm({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="24H">24-hour (14:05:30)</SelectItem>
-                <SelectItem value="12H">12-hour (02:05:30 PM)</SelectItem>
-                <SelectItem value="ISO">ISO 8601 (UTC)</SelectItem>
+                <SelectItem value="24H">{loc.format24H}</SelectItem>
+                <SelectItem value="12H">{loc.format12H}</SelectItem>
+                <SelectItem value="ISO">{loc.formatISO}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -232,7 +240,7 @@ export function DisplayPreferencesForm({
             loading={saving}
             className="w-full sm:w-auto rounded-xl"
           >
-            {saving ? savingLabel : saveLabel}
+            {saving ? resolvedSavingLabel : resolvedSaveLabel}
           </LoadingButton>
         </div>
       </form>

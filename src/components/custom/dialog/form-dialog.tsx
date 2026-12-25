@@ -10,6 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { LoadingButton } from "@/components/custom/loading-button";
 import { toast } from "sonner";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { getErrorMessage } from "@/lib/handle-error";
 
 export interface FormDialogProps<T extends FieldValues> {
@@ -56,7 +57,7 @@ const FormDialog = <T extends FieldValues>({
   setOpen,
   submitText,
   loadingText,
-  cancelText = "Cancel",
+  cancelText,
   savingToastText,
   savedToastText,
   formatError = getErrorMessage,
@@ -69,6 +70,7 @@ const FormDialog = <T extends FieldValues>({
   closeOnOutsideClick,
   closeOnEscape = true,
 }: FormDialogProps<T>) => {
+  const locale = useUILocale().formDialog;
   const [saving, setSaving] = useState(false);
   const formId = useId();
 
@@ -76,7 +78,7 @@ const FormDialog = <T extends FieldValues>({
     if (!save) return;
     setSaving(true);
     toast.promise(save(formData), {
-      loading: savingToastText ?? `Saving ${entityName}...`,
+      loading: savingToastText ?? locale.savingToast(entityName),
       success: (data) => {
         setOpen(false);
         if (!id) form.reset();
@@ -84,7 +86,7 @@ const FormDialog = <T extends FieldValues>({
         setSaving(false);
         return typeof data === "string"
           ? data
-          : (savedToastText ?? `Successfully saved ${entityName}`);
+          : (savedToastText ?? locale.savedToast(entityName));
       },
       error: (err) => {
         afterSave?.(false);
@@ -95,10 +97,16 @@ const FormDialog = <T extends FieldValues>({
   }
 
   const resolvedTitle =
-    title || `${readonly ? "View" : id ? "Edit" : "Add"} ${entityName}`;
+    title ||
+    (readonly
+      ? locale.viewTitle(entityName)
+      : id
+        ? locale.editTitle(entityName)
+        : locale.addTitle(entityName));
   const resolvedSubmitLabel = saving
-    ? (loadingText ?? (submitText ? `${submitText}...` : "Saving"))
-    : (submitText ?? "Save");
+    ? (loadingText ?? (submitText ? `${submitText}...` : locale.savingText))
+    : (submitText ?? locale.saveText);
+  const resolvedCancelText = cancelText ?? locale.cancelText;
 
   return (
     <BaseDialog
@@ -117,7 +125,7 @@ const FormDialog = <T extends FieldValues>({
         <>
           <DialogClose asChild>
             <Button type="button" variant="outline" disabled={saving}>
-              {cancelText}
+              {resolvedCancelText}
             </Button>
           </DialogClose>
           {!readonly && (

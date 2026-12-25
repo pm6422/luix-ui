@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ConfirmDialog } from "@/components/custom/confirm-dialog";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
 export interface AccountMenuUser {
@@ -37,9 +38,12 @@ export interface AccountMenuProps {
   items: AccountMenuItem[];
   onSignOut: () => void | Promise<void>;
   loadingAvatar?: boolean;
+  menuAriaLabel?: string;
+  profileAlt?: string;
   signOutLabel?: string;
   signOutTitle?: string;
   signOutMessage?: string;
+  cancelText?: string;
   className?: string;
   contentClassName?: string;
 }
@@ -49,13 +53,23 @@ export function AccountMenu({
   items,
   onSignOut,
   loadingAvatar = false,
-  signOutLabel = "Sign Out",
-  signOutTitle = "Sign Out?",
-  signOutMessage = "Are you sure you want to log out from this account?",
+  menuAriaLabel,
+  profileAlt,
+  signOutLabel,
+  signOutTitle,
+  signOutMessage,
+  cancelText,
   className,
   contentClassName,
 }: AccountMenuProps) {
+  const locale = useUILocale().accountMenu;
   const visibleItems = items.filter((item) => !item.hidden);
+  const resolvedMenuAriaLabel = menuAriaLabel ?? locale.menuAriaLabel;
+  const resolvedProfileAlt = profileAlt ?? locale.profileAlt;
+  const resolvedSignOutLabel = signOutLabel ?? locale.signOutLabel;
+  const resolvedSignOutTitle = signOutTitle ?? locale.signOutTitle;
+  const resolvedSignOutMessage = signOutMessage ?? locale.signOutMessage;
+  const resolvedCancelText = cancelText ?? locale.cancelText;
 
   return (
     <DropdownMenu>
@@ -63,7 +77,7 @@ export function AccountMenu({
         <Button
           variant="ghost"
           size="icon"
-          aria-label="Account menu"
+          aria-label={resolvedMenuAriaLabel}
           className={cn(
             "relative size-10 shrink-0 overflow-hidden rounded-full p-0 shadow-none hover:opacity-90 cursor-pointer",
             className,
@@ -78,7 +92,7 @@ export function AccountMenu({
               {user.picture ? (
                 <img
                   src={user.picture}
-                  alt={user.name || "Profile"}
+                  alt={user.name || resolvedProfileAlt}
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover"
                 />
@@ -136,19 +150,19 @@ export function AccountMenu({
           </>
         )}
         <ConfirmDialog
-          title={signOutTitle}
-          message={signOutMessage}
+          title={resolvedSignOutTitle}
+          message={resolvedSignOutMessage}
           onClickYes={onSignOut}
           variant="destructive"
-          confirmText={signOutLabel}
-          cancelText="Cancel"
+          confirmText={resolvedSignOutLabel}
+          cancelText={resolvedCancelText}
         >
           <DropdownMenuItem
             className="cursor-pointer font-medium text-xs text-rose-500 hover:text-rose-500 focus:text-rose-500"
             onSelect={(e) => e.preventDefault()}
           >
             <Logout2BoldDuotone size={16} className="mr-2 text-rose-500" />
-            {signOutLabel}
+            {resolvedSignOutLabel}
           </DropdownMenuItem>
         </ConfirmDialog>
       </DropdownMenuContent>

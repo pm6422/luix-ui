@@ -9,6 +9,7 @@ import {
   DialogPortal,
   DialogOverlay,
 } from "@/components/ui/dialog";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
 export type BaseDialogSize = "sm" | "md" | "lg" | "xl" | "xxl" | "full";
@@ -25,6 +26,7 @@ export interface BaseDialogProps {
   footerClassName?: string;
   footer?: React.ReactNode;
   showCloseButton?: boolean;
+  closeLabel?: string;
   /** Whether clicking outside the dialog closes it. Defaults to `true`. */
   closeOnOutsideClick?: boolean;
   /** Whether pressing Escape closes the dialog. Defaults to `true`. */
@@ -54,11 +56,13 @@ export const BaseDialog = React.forwardRef<HTMLDivElement, BaseDialogProps>(
       footerClassName,
       footer,
       showCloseButton = true,
+      closeLabel,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     },
     ref,
   ) => {
+    const locale = useUILocale().dialog;
     return (
       <DialogPortal>
         <DialogOverlay />
@@ -112,7 +116,7 @@ export const BaseDialog = React.forwardRef<HTMLDivElement, BaseDialogProps>(
             {showCloseButton && (
               <DialogClose className="absolute right-3.5 md:right-4 top-1/2 -translate-y-1/2 z-50 text-muted-foreground hover:text-foreground opacity-70 hover:opacity-100 transition-all hover:scale-105 cursor-pointer">
                 <X size={18} className="stroke-[2.5]" />
-                <span className="sr-only">Close</span>
+                <span className="sr-only">{closeLabel ?? locale.close}</span>
               </DialogClose>
             )}
           </DialogHeader>

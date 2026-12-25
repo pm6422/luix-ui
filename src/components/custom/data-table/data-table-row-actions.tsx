@@ -6,6 +6,7 @@ import { type CrudRow } from "@/lib/table-features";
 import { Button } from "@/components/ui/button";
 import { ConfirmPopover } from "@/components/custom/confirm-popover";
 import { toast } from "sonner";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { getErrorMessage } from "@/lib/handle-error";
 
 interface DataTableRowActionsProps<TData> {
@@ -25,9 +26,10 @@ export function DataTableRowActions<TData>({
   deleteRow,
   getDeleteConfirmMessage,
 }: DataTableRowActionsProps<TData>) {
+  const locale = useUILocale().dataTable;
   const [delConfirmPopoverOpen, setDelConfirmPopoverOpen] = useState(false);
   const [confirmMessage, setConfirmMessage] = useState<string>(
-    "Are you sure to delete it?",
+    locale.deleteConfirm,
   );
   const [isFetchingMsg, setIsFetchingMsg] = useState(false);
 
@@ -39,7 +41,7 @@ export function DataTableRowActions<TData>({
         if (msg) {
           setConfirmMessage(msg);
         } else {
-          setConfirmMessage("Are you sure to delete it?");
+          setConfirmMessage(locale.deleteConfirm);
         }
       } catch (e) {
         console.error("Failed to fetch delete confirmation message", e);
@@ -48,7 +50,7 @@ export function DataTableRowActions<TData>({
       }
     } else if (!open) {
       // Reset message when closing
-      setConfirmMessage("Are you sure to delete it?");
+      setConfirmMessage(locale.deleteConfirm);
     }
     setDelConfirmPopoverOpen(open);
   }
@@ -56,10 +58,10 @@ export function DataTableRowActions<TData>({
   function clickDeleteYes(): void {
     if (!deleteRow) return;
     toast.promise(deleteRow(row.original), {
-      loading: "Deleting " + entityName + "...",
+      loading: locale.deleting(entityName),
       success: () => {
         setDelConfirmPopoverOpen(false);
-        return "Deleted " + entityName;
+        return locale.deleted(entityName);
       },
       error: (error) => {
         setDelConfirmPopoverOpen(false);
@@ -78,7 +80,7 @@ export function DataTableRowActions<TData>({
       {moreActions}
       {deleteRow && (
         <ConfirmPopover
-          message={isFetchingMsg ? "Checking usage..." : confirmMessage}
+          message={isFetchingMsg ? locale.checkingUsage : confirmMessage}
           onClickYes={clickDeleteYes}
           onClickNo={clickDeleteNo}
           open={delConfirmPopoverOpen}
@@ -86,7 +88,7 @@ export function DataTableRowActions<TData>({
         >
           <Button variant="secondary" className="flex size-8 p-0 text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer">
             <TrashBin2BoldDuotone size={16} />
-            <span className="sr-only">Delete</span>
+            <span className="sr-only">{locale.deleteLabel}</span>
           </Button>
         </ConfirmPopover>
       )}

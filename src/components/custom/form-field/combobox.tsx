@@ -16,6 +16,7 @@ import {
 } from "@solar-icons/react/linear";
 import { Key } from "react";
 import { cn } from "@/lib/utils";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { formControlClassName } from "./control-styles";
 import { Button } from "@/components/ui/button";
 import { Option } from "@/components/custom/multi-select";
@@ -41,6 +42,7 @@ interface Props<TFieldValues extends FieldValues> {
   options: Array<Option>;
   description?: string;
   placeholder?: string;
+  emptyText?: string;
   required?: boolean;
   disabled?: boolean;
   inputClassName?: string;
@@ -57,6 +59,7 @@ const ComboboxFormField = <TFieldValues extends FieldValues>({
   options,
   description,
   placeholder,
+  emptyText,
   required,
   disabled,
   inputClassName,
@@ -64,6 +67,7 @@ const ComboboxFormField = <TFieldValues extends FieldValues>({
   hide = false,
   hideMessage = true,
 }: Props<TFieldValues>) => {
+  const locale = useUILocale().combobox;
   const [open, setOpen] = React.useState(false);
 
   return (
@@ -93,7 +97,7 @@ const ComboboxFormField = <TFieldValues extends FieldValues>({
                     {field.value
                       ? options.find((option) => option.value === field.value)
                           ?.label
-                      : placeholder || "Select..."}
+                      : placeholder || locale.placeholder}
                     <AltArrowDownLinear className="size-4 opacity-50" />
                   </Button>
                 </PopoverTrigger>
@@ -105,7 +109,7 @@ const ComboboxFormField = <TFieldValues extends FieldValues>({
                 <Command>
                   <CommandInput placeholder={placeholder} className="h-9" />
                   <CommandList>
-                    <CommandEmpty>No option found.</CommandEmpty>
+                    <CommandEmpty>{emptyText ?? locale.emptyText}</CommandEmpty>
                     <CommandGroup>
                       {options.map((option) => (
                         <CommandItem

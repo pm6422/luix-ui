@@ -7,6 +7,7 @@ import {
 import {
   DangerTriangleIcon as DangerTriangleBoldDuotone,
 } from "@solar-icons/react/bold-duotone";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
 export interface FormErrorsProps<T extends FieldValues> {
@@ -20,10 +21,12 @@ export interface FormErrorsProps<T extends FieldValues> {
 const FormErrors = <T extends FieldValues>({
   form,
   error,
-  title = "Validation Errors",
+  title,
   fieldLabels,
   className,
 }: FormErrorsProps<T>) => {
+  const locale = useUILocale().formErrors;
+  const resolvedTitle = title ?? locale.title;
   const formErrors =
     error && Object.keys(error).length > 0 ? error : form.formState.errors || {};
   const errorEntries = Object.entries(formErrors);
@@ -38,7 +41,12 @@ const FormErrors = <T extends FieldValues>({
       if (isFieldError(val)) {
         if (val.message) {
           errorMessages.push(
-            formatErrorMessage(key, String(val.message), fieldLabels),
+            formatErrorMessage(
+              key,
+              String(val.message),
+              fieldLabels,
+              locale.required,
+            ),
           );
         }
       } else if (typeof val === "object" && val !== null) {
@@ -60,7 +68,7 @@ const FormErrors = <T extends FieldValues>({
     >
       <div className="flex items-center gap-2 mb-1.5 text-destructive">
         <DangerTriangleBoldDuotone size={18} className="shrink-0" />
-        <h5 className="text-xs font-bold uppercase tracking-wider">{title}</h5>
+        <h5 className="text-xs font-bold uppercase tracking-wider">{resolvedTitle}</h5>
       </div>
 
       <div className="space-y-1.5 ml-1">
@@ -85,7 +93,8 @@ function isFieldError(error: unknown): error is FieldError {
 function formatErrorMessage(
   key: string,
   message: string,
-  fieldLabels?: Record<string, string>,
+  fieldLabels: Record<string, string> | undefined,
+  formatRequired: (field: string) => string,
 ): string {
   if (!key || !message) return message || "";
 
@@ -100,7 +109,7 @@ function formatErrorMessage(
             .trim()
             .replace(/^./, (str) => str.toUpperCase()));
 
-    return `${fieldLabel} is required`;
+    return formatRequired(fieldLabel);
   }
 
   return message;

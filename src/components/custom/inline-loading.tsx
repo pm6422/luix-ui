@@ -1,4 +1,5 @@
 import { Loader2 } from "lucide-react";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
 interface InlineLoadingProps {
@@ -15,12 +16,14 @@ interface InlineLoadingProps {
 }
 
 export function InlineLoading({
-  text = "Loading...",
+  text,
   size = "md",
   layout = "vertical",
   className,
   spinnerClassName,
 }: InlineLoadingProps) {
+  const locale = useUILocale().loading;
+  const resolvedText = text === undefined ? locale.text : text;
   const iconSize = size === "sm" ? 14 : size === "lg" ? 28 : 20;
   const textSize = size === "sm" ? "text-[11px]" : size === "lg" ? "text-sm" : "text-xs";
 
@@ -36,9 +39,9 @@ export function InlineLoading({
         size={iconSize}
         className={cn("animate-spin text-primary shrink-0", spinnerClassName)}
       />
-      {text && (
+      {resolvedText && (
         <span className={cn(textSize, "font-bold tracking-tight text-muted-foreground")}>
-          {text}
+          {resolvedText}
         </span>
       )}
     </div>

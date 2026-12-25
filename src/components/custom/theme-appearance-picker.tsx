@@ -1,22 +1,26 @@
 import type { ReactNode } from "react";
 import { CheckCircleIcon as CheckCircleBold } from "@solar-icons/react/bold";
 import { useTheme, type Theme } from "@/components/theme-provider";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
 export interface ThemeAppearancePickerProps {
   title?: string;
   description?: string;
+  labels?: {
+    dark?: string;
+    light?: string;
+    system?: string;
+  };
   className?: string;
 }
 
 const THEME_OPTIONS: Array<{
   value: Theme;
-  label: string;
   renderMockup: () => ReactNode;
 }> = [
   {
     value: "dark",
-    label: "Dark",
     renderMockup: () => (
       <div className="w-full space-y-1.5 rounded-lg bg-slate-950 p-1 sm:space-y-2 sm:p-1.5 md:p-2">
         <div className="space-y-1.5 rounded-md bg-slate-800/90 p-1 shadow-xs sm:space-y-2 sm:p-1.5 md:p-2">
@@ -32,7 +36,6 @@ const THEME_OPTIONS: Array<{
   },
   {
     value: "light",
-    label: "Light",
     renderMockup: () => (
       <div className="w-full space-y-1.5 rounded-lg bg-[#ecedef] p-1 sm:space-y-2 sm:p-1.5 md:p-2">
         <div className="space-y-1.5 rounded-md bg-white p-1 shadow-xs sm:space-y-2 sm:p-1.5 md:p-2">
@@ -48,7 +51,6 @@ const THEME_OPTIONS: Array<{
   },
   {
     value: "system",
-    label: "System",
     renderMockup: () => (
       <div className="relative w-full space-y-1.5 overflow-hidden rounded-lg p-1 sm:space-y-2 sm:p-1.5 md:p-2">
         <div className="absolute inset-0 bg-[#ecedef]" />
@@ -72,16 +74,25 @@ const THEME_OPTIONS: Array<{
 ];
 
 export function ThemeAppearancePicker({
-  title = "Theme",
-  description = "Select the theme for the console.",
+  title,
+  description,
+  labels,
   className,
 }: ThemeAppearancePickerProps) {
   const { theme, setTheme } = useTheme();
+  const locale = useUILocale().themeAppearancePicker;
+  const resolvedTitle = title ?? locale.title;
+  const resolvedDescription = description ?? locale.description;
+  const optionLabels: Record<Theme, string> = {
+    dark: labels?.dark ?? locale.dark,
+    light: labels?.light ?? locale.light,
+    system: labels?.system ?? locale.system,
+  };
 
   return (
     <div className={cn("space-y-2", className)}>
-      {title && <div className="text-sm font-semibold text-foreground">{title}</div>}
-      {description && <p className="text-xs text-muted-foreground">{description}</p>}
+      {resolvedTitle && <div className="text-sm font-semibold text-foreground">{resolvedTitle}</div>}
+      {resolvedDescription && <p className="text-xs text-muted-foreground">{resolvedDescription}</p>}
       <div className="grid max-w-lg grid-cols-3 gap-2.5 pt-2 sm:gap-4 md:gap-6">
         {THEME_OPTIONS.map((option) => {
           const isSelected = theme === option.value;
@@ -121,7 +132,7 @@ export function ThemeAppearancePicker({
                     : "text-muted-foreground group-hover:text-foreground",
                 )}
               >
-                {option.label}
+                {optionLabels[option.value]}
               </span>
             </button>
           );

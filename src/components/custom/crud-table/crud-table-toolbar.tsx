@@ -8,6 +8,7 @@ import {
 } from "@solar-icons/react/bold-duotone";
 import { DataTableSortList } from "@/components/custom/data-table/data-table-sort-list";
 import { DataTableViewOptions } from "@/components/custom/data-table/data-table-view-options";
+import { useUILocale } from "@/components/ui-locale-provider";
 
 export interface CrudTableToolbarProps<TData> {
   table: CrudTable<TData>;
@@ -24,8 +25,8 @@ export interface CrudTableToolbarProps<TData> {
 
 export function CrudTableToolbar<TData>({
   table,
-  searchPlaceholder = "Search...",
-  resetLabel = "Reset",
+  searchPlaceholder,
+  resetLabel,
   search,
   onSearchChange,
   onSearchSubmit,
@@ -34,6 +35,7 @@ export function CrudTableToolbar<TData>({
   filterPopover,
   rightActions,
 }: CrudTableToolbarProps<TData>) {
+  const locale = useUILocale().crudTable;
   return (
     <div className="flex flex-col sm:flex-row sm:items-center justify-between w-full gap-2">
       <div className="flex flex-col sm:flex-row sm:items-center gap-2 flex-1 w-full">
@@ -43,7 +45,7 @@ export function CrudTableToolbar<TData>({
             className="absolute left-2.5 top-2.5 text-muted-foreground pointer-events-none"
           />
           <Input
-            placeholder={searchPlaceholder}
+            placeholder={searchPlaceholder ?? locale.searchPlaceholder}
             className="pl-9 h-9 text-xs w-full rounded-xl bg-background/50 border-muted-foreground/20 focus-within:border-primary/40 transition-all shadow-inner"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
@@ -56,7 +58,7 @@ export function CrudTableToolbar<TData>({
           {search && (
             <button
               type="button"
-              aria-label="Clear search"
+              aria-label={locale.clearSearchLabel}
               onClick={() => {
                 onSearchChange("");
                 onSearchSubmit("");
@@ -83,7 +85,7 @@ export function CrudTableToolbar<TData>({
               onClick={onResetFilters}
               className="h-8 px-2 lg:px-3 text-xs gap-1.5 font-medium text-muted-foreground hover:text-foreground transition-colors shrink-0 cursor-pointer"
             >
-              {resetLabel}
+              {resetLabel ?? locale.resetLabel}
               <CloseCircleBoldDuotone size={15} />
             </Button>
           )}

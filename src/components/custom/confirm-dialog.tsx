@@ -7,6 +7,7 @@ import {
   DialogClose,
 } from "@/components/ui/dialog";
 import React, { useState } from "react";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 import {
   CheckCircleIcon as CheckCircleBoldDuotone,
@@ -87,7 +88,7 @@ export const ConfirmDialog = React.forwardRef<
   (
     {
       children,
-      title = "Confirm Action",
+      title,
       message,
       onClickYes,
       onClickNo,
@@ -95,13 +96,17 @@ export const ConfirmDialog = React.forwardRef<
       open,
       onOpenChange,
       variant = "destructive",
-      confirmText = "Confirm",
-      cancelText = "Cancel",
+      confirmText,
+      cancelText,
       loading: externalLoading = false,
       ...props
     },
     ref,
   ) => {
+    const locale = useUILocale().confirmDialog;
+    const resolvedTitle = title ?? locale.title;
+    const resolvedConfirmText = confirmText ?? locale.confirmText;
+    const resolvedCancelText = cancelText ?? locale.cancelText;
     const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
     const [pending, setPending] = useState(false);
 
@@ -165,7 +170,7 @@ export const ConfirmDialog = React.forwardRef<
 
               <div className="space-y-2 max-w-[320px]">
                 <DialogTitle className="text-base sm:text-lg font-black tracking-tight leading-snug text-foreground">
-                  {title}
+                  {resolvedTitle}
                 </DialogTitle>
                 <DialogDescription className="text-xs sm:text-sm font-medium text-muted-foreground leading-relaxed">
                   {message}
@@ -184,7 +189,7 @@ export const ConfirmDialog = React.forwardRef<
                   onClick={onClickNo}
                   className="flex-1 flex items-center justify-center h-10 rounded-xl bg-accent/60 hover:bg-accent hover:text-accent-foreground text-muted-foreground text-xs sm:text-sm font-semibold transition-all active:scale-95 cursor-pointer border border-border/40 disabled:opacity-50 disabled:pointer-events-none"
                 >
-                  {cancelText}
+                  {resolvedCancelText}
                 </button>
               </DialogClose>
             )}
@@ -197,7 +202,7 @@ export const ConfirmDialog = React.forwardRef<
                 currentVariant.button,
               )}
             >
-              <span>{confirmText}</span>
+              <span>{resolvedConfirmText}</span>
               {isLoading && (
                 <span className="size-3.5 rounded-full border-2 border-current border-t-transparent animate-spin" />
               )}

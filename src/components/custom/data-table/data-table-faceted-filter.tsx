@@ -23,6 +23,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
 export interface Option {
@@ -44,6 +45,7 @@ export function DataTableFacetedFilter<TData, TValue>({
   options,
   multiple = true,
 }: DataTableFacetedFilterProps<TData, TValue>) {
+  const locale = useUILocale().dataTable;
   const [open, setOpen] = React.useState(false);
 
   const columnFilterValue = column?.getFilterValue();
@@ -99,7 +101,7 @@ export function DataTableFacetedFilter<TData, TValue>({
           {selectedValues?.size > 0 ? (
             <div
               role="button"
-              aria-label={`Clear ${title} filter`}
+              aria-label={locale.clearFilterAria(title ?? "")}
               tabIndex={0}
               className="rounded-sm opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               onClick={onReset}
@@ -128,7 +130,7 @@ export function DataTableFacetedFilter<TData, TValue>({
                     variant="secondary"
                     className="rounded-sm px-1 font-normal text-[10px]"
                   >
-                    {selectedValues.size} selected
+                    {locale.selectedCount(selectedValues.size)}
                   </Badge>
                 ) : (
                   options
@@ -153,7 +155,7 @@ export function DataTableFacetedFilter<TData, TValue>({
         <Command>
           <CommandInput placeholder={title} className="h-9 text-xs" />
           <CommandList className="max-h-full">
-            <CommandEmpty className="text-xs py-2 text-center text-muted-foreground">No results found.</CommandEmpty>
+            <CommandEmpty className="text-xs py-2 text-center text-muted-foreground">{locale.noResults}</CommandEmpty>
             <CommandGroup className="max-h-[240px] scroll-py-1 overflow-y-auto overflow-x-hidden p-1">
               {options.map((option) => {
                 const isSelected = selectedValues.has(option.value);
@@ -193,7 +195,7 @@ export function DataTableFacetedFilter<TData, TValue>({
                     }}
                     className="text-xs justify-center text-center font-medium cursor-pointer p-1.5 rounded-sm"
                   >
-                    Clear filters
+                    {locale.clearFilters}
                   </CommandItem>
                 </CommandGroup>
               </>

@@ -1,14 +1,8 @@
 import {
   DangerTriangleIcon as DangerTriangleBoldDuotone,
 } from "@solar-icons/react/bold-duotone";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
-
-const DEFAULT_ERROR_MESSAGES: Record<string, string> = {
-  account_disabled:
-    "Your account is pending administrator approval or has been disabled.",
-  authentication_failed:
-    "Sign-in failed. Please try again or contact an administrator.",
-};
 
 export interface AuthErrorBannerProps {
   errorCode: string | null | undefined;
@@ -20,15 +14,22 @@ export interface AuthErrorBannerProps {
 export function AuthErrorBanner({
   errorCode,
   messages,
-  fallbackMessage = DEFAULT_ERROR_MESSAGES.authentication_failed,
+  fallbackMessage,
   className,
 }: AuthErrorBannerProps) {
+  const locale = useUILocale().authErrorBanner;
   if (!errorCode) return null;
+
+  const defaults: Record<string, string> = {
+    account_disabled: locale.accountDisabled,
+    authentication_failed: locale.authenticationFailed,
+  };
 
   const message =
     messages?.[errorCode] ??
-    DEFAULT_ERROR_MESSAGES[errorCode] ??
-    fallbackMessage;
+    defaults[errorCode] ??
+    fallbackMessage ??
+    locale.authenticationFailed;
 
   return (
     <div

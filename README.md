@@ -53,6 +53,18 @@ The library code is MIT; the artwork is **Solar Icons by [480 Design](https://ww
 - Icons are `display: block` under Tailwind's base styles instead of `inline-block`.
 - Some names differ: `Magnifer` → `Magnifier`, `CPU` → `Cpu`, `Plain` → `Plane`, `BellBing` → `BellRing`.
 
+## Localization (i18n)
+
+Wrap your app with `UILocaleProvider` to localize all built-in labels across custom components (`ThemeAppearancePicker`, `AccountMenu`, `ConfirmDialog`, `SimpleTable`, `FormDialog`, `FormErrors`, `DataTable`, `CrudPageLayout`, etc.). Built-in locales include `"en"` (default) and `"zh-CN"`, and partial overrides are also supported:
+
+```tsx
+import { UILocaleProvider, resolveUILocale } from "@luixtech/ui";
+
+<UILocaleProvider locale={resolveUILocale(currentLang)}>
+  <App />
+</UILocaleProvider>
+```
+
 ## Included Modules
 
 - **Theme & Feedback**: `ThemeProvider`, `useTheme`, `Toaster`, `InlineLoading`, `RouteLoading`
