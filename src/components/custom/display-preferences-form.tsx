@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import {
   ShieldCheckIcon as ShieldCheckBoldDuotone,
@@ -53,6 +53,8 @@ export interface DisplayPreferencesFormProps {
   onSave: (values: DisplayPreferencesPayload) => Promise<void>;
   showIdentityCard?: boolean;
   authProviderLabel?: string;
+  /** Optional custom icon for the identity provider badge. */
+  authProviderIcon?: ReactNode;
   saveLabel?: string;
   savingLabel?: string;
   successMessage?: string;
@@ -75,6 +77,7 @@ export function DisplayPreferencesForm({
   onSave,
   showIdentityCard = true,
   authProviderLabel = "Luix Passport",
+  authProviderIcon,
   saveLabel,
   savingLabel,
   successMessage,
@@ -196,10 +199,12 @@ export function DisplayPreferencesForm({
 
               {authProviderLabel && (
                 <div className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground shrink-0">
-                  <ShieldCheckBoldDuotone
-                    size={15}
-                    className="text-emerald-500"
-                  />
+                  {authProviderIcon ?? (
+                    <ShieldCheckBoldDuotone
+                      size={15}
+                      className="text-emerald-500"
+                    />
+                  )}
                   {authProviderLabel}
                 </div>
               )}
