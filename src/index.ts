@@ -93,6 +93,19 @@ export {
   type LoadingButtonProps,
 } from "@/components/custom/loading-button";
 export {
+  LuixTechLogo,
+  LuixTechBadge,
+  LUIXTECH_PORTAL_URL,
+  type LuixTechLogoProps,
+  type LuixTechLogoSize,
+  type LuixTechBadgeProps,
+} from "@/components/custom/luixtech-logo";
+export {
+  LuixTechFooter,
+  type LuixTechFooterProps,
+  type LuixTechFooterLink,
+} from "@/components/custom/luixtech-footer";
+export {
   NumericStepperInput,
   type NumericStepperInputProps,
 } from "@/components/custom/numeric-stepper-input";

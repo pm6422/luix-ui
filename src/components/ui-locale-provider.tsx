@@ -6,6 +6,11 @@ export interface UILocale {
   loading: {
     text: string;
   };
+  brand: {
+    byLuixTech: string;
+    productOf: string;
+    visitPortal: string;
+  };
   backButton: {
     label: string;
   };
@@ -147,6 +152,11 @@ export const enLocale: UILocale = {
   loading: {
     text: "Loading...",
   },
+  brand: {
+    byLuixTech: "by LuixTech",
+    productOf: "A LuixTech Product",
+    visitPortal: "Visit LuixTech",
+  },
   backButton: {
     label: "Back",
   },
@@ -281,6 +291,11 @@ export const enLocale: UILocale = {
 export const zhCNLocale: UILocale = {
   loading: {
     text: "加载中...",
+  },
+  brand: {
+    byLuixTech: "LuixTech 出品",
+    productOf: "LuixTech 旗下产品",
+    visitPortal: "访问 LuixTech 官网",
   },
   backButton: {
     label: "返回",
