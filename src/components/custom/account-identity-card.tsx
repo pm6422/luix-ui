@@ -58,35 +58,30 @@ export function AccountIdentityCard({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl bg-gradient-to-br from-muted/70 via-card p-4 shadow-xl sm:px-7 sm:py-6 dark:from-card/95 dark:via-card/80",
-        isOidc
-          ? "to-emerald-500/10 dark:to-emerald-950/40"
-          : "to-muted/50 dark:to-background/95",
+        "relative overflow-hidden rounded-2xl bg-card p-4 shadow-xl sm:px-7 sm:py-6",
         className,
       )}
     >
-      {/* 45° fine brushed titanium texture */}
+      {/* Liquid Mesh Aurora (Option 4) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(-45deg,rgba(15,23,42,0.022)_0px,rgba(15,23,42,0.022)_1px,transparent_1px,transparent_3px)] dark:bg-[repeating-linear-gradient(-45deg,rgba(255,255,255,0.018)_0px,rgba(255,255,255,0.018)_1px,transparent_1px,transparent_3px)]"
+        className="pointer-events-none absolute -top-16 -left-12 h-48 w-64 rounded-full bg-foreground/5 blur-3xl"
       />
-
-      {/* Diagonal metallic specular sheen band */}
-      <div
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute inset-0",
-          isOidc
-            ? "bg-[linear-gradient(112deg,transparent_22%,rgba(255,255,255,0.75)_46%,rgba(16,185,129,0.09)_56%,transparent_76%)] dark:bg-[linear-gradient(112deg,transparent_22%,rgba(255,255,255,0.065)_46%,rgba(52,211,153,0.08)_54%,transparent_74%)]"
-            : "bg-[linear-gradient(112deg,transparent_22%,rgba(255,255,255,0.65)_48%,transparent_74%)] dark:bg-[linear-gradient(112deg,transparent_22%,rgba(255,255,255,0.06)_48%,transparent_74%)]",
-        )}
-      />
-
-      {/* Restrained right-side emerald ambient glow */}
-      {isOidc && (
+      {isOidc ? (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 right-[22%] h-64 w-72 rounded-full bg-teal-400/15 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -right-8 h-64 w-80 rounded-full bg-emerald-500/20 blur-3xl"
+          />
+        </>
+      ) : (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-14 h-56 w-64 rounded-full bg-emerald-500/15 blur-3xl"
+          className="pointer-events-none absolute -bottom-24 -right-8 h-64 w-80 rounded-full bg-foreground/5 blur-3xl"
         />
       )}
 
