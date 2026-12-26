@@ -55,6 +55,24 @@ export function AccountIdentityCard({
   const resolvedProviderLabel =
     providerLabel || (isOidc ? "Luix Passport" : loc.localAccount);
 
+  const provider = providerIcon ? (
+    providerIcon
+  ) : showProviderLogo && providerIconUrl ? (
+    <img
+      src={providerIconUrl}
+      alt="Luix Passport"
+      title={`${resolvedSignedInWith} Luix Passport`}
+      draggable={false}
+      referrerPolicy="no-referrer"
+      onError={() => setProviderIconFailed(true)}
+      className="h-3.5 w-auto shrink-0 select-none sm:h-7"
+    />
+  ) : (
+    <span className="text-xs font-bold tracking-tight text-foreground sm:text-sm">
+      {resolvedProviderLabel}
+    </span>
+  );
+
   return (
     <div
       className={cn(
@@ -85,9 +103,9 @@ export function AccountIdentityCard({
         />
       )}
 
-      <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
+      <div className="relative flex items-center justify-between gap-5">
         {/* Left: Avatar & identity info */}
-        <div className="flex min-w-0 items-center gap-4">
+        <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
           <div className="relative shrink-0">
             {avatarSlot ?? (
               <Avatar className="size-14 bg-card shadow-lg sm:size-16">
@@ -114,7 +132,7 @@ export function AccountIdentityCard({
             />
           </div>
 
-          <div className="min-w-0 space-y-1.5">
+          <div className="min-w-0 flex-1 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="truncate text-base font-black tracking-tight text-foreground sm:text-lg">
                 {displayName}
@@ -136,26 +154,35 @@ export function AccountIdentityCard({
               </span>
             </div>
 
-            {email && (
-              <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
-                <LetterBoldDuotone size={15} className="shrink-0 opacity-70" />
-                <span className="truncate">{email}</span>
-                {isOidc && (
-                  <span
-                    title={loc.verifiedByPassport}
-                    className="inline-flex shrink-0 text-emerald-500"
-                  >
-                    <VerifiedCheckBoldDuotone size={15} />
-                  </span>
-                )}
-              </div>
-            )}
+            {/* On mobile the provider shares this row with the email */}
+            <div className="flex min-w-0 items-center gap-3">
+              {email && (
+                <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
+                  <LetterBoldDuotone size={15} className="shrink-0 opacity-70" />
+                  <span className="truncate">{email}</span>
+                  {isOidc && (
+                    <span
+                      title={loc.verifiedByPassport}
+                      className="inline-flex shrink-0 text-emerald-500"
+                    >
+                      <VerifiedCheckBoldDuotone size={15} />
+                    </span>
+                  )}
+                </div>
+              )}
+              {showProvider && (
+                <div className="ml-auto flex shrink-0 items-center sm:hidden">
+                  <span className="sr-only">{resolvedSignedInWith}</span>
+                  {provider}
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
-        {/* Right: Mobile bottom-right compact single-row stamp; desktop 2-row right-aligned */}
+        {/* Right: provider on two right-aligned rows, desktop only */}
         {showProvider && (
-          <div className="flex flex-row items-center justify-end gap-2 sm:shrink-0 sm:flex-col sm:items-end sm:gap-1.5">
+          <div className="hidden shrink-0 flex-col items-end gap-1.5 sm:flex">
             <div className="flex items-center gap-1.5">
               {isOidc && (
                 <span
@@ -168,23 +195,7 @@ export function AccountIdentityCard({
               </span>
             </div>
 
-            {providerIcon ? (
-              providerIcon
-            ) : showProviderLogo && providerIconUrl ? (
-              <img
-                src={providerIconUrl}
-                alt="Luix Passport"
-                title={`${resolvedSignedInWith} Luix Passport`}
-                draggable={false}
-                referrerPolicy="no-referrer"
-                onError={() => setProviderIconFailed(true)}
-                className="h-4 w-auto shrink-0 select-none sm:h-7"
-              />
-            ) : (
-              <span className="text-xs font-bold tracking-tight text-foreground sm:text-sm">
-                {resolvedProviderLabel}
-              </span>
-            )}
+            {provider}
           </div>
         )}
       </div>
