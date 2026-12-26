@@ -49,6 +49,7 @@ export interface DisplayPreferencesFormProps {
   showIdentityCard?: boolean;
   authMode?: "oidc" | "local";
   oidcOrigin?: string | null;
+  /** Provider name on the identity card. Defaults to "Luix Passport" for OIDC and the localized "Local account" for local sign-in. */
   authProviderLabel?: string;
   /** Optional custom icon for the identity provider badge. */
   authProviderIcon?: ReactNode;
@@ -75,7 +76,7 @@ export function DisplayPreferencesForm({
   showIdentityCard = true,
   authMode,
   oidcOrigin,
-  authProviderLabel = "Luix Passport",
+  authProviderLabel,
   authProviderIcon,
   saveLabel,
   savingLabel,
