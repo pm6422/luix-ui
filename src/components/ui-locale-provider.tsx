@@ -92,6 +92,9 @@ export interface UILocale {
     adminRole: string;
     userRole: string;
     profileAlt: string;
+    signedInWith: string;
+    localAccount: string;
+    verifiedByPassport: string;
   };
   dataTable: {
     noResults: string;
@@ -240,6 +243,9 @@ export const enLocale: UILocale = {
     adminRole: "ADMIN",
     userRole: "USER",
     profileAlt: "Profile",
+    signedInWith: "Signed in with",
+    localAccount: "Local account",
+    verifiedByPassport: "Verified by Luix Passport",
   },
   dataTable: {
     noResults: "No results.",
@@ -378,6 +384,9 @@ export const zhCNLocale: UILocale = {
     adminRole: "管理员",
     userRole: "用户",
     profileAlt: "头像",
+    signedInWith: "登录方式",
+    localAccount: "本地账号",
+    verifiedByPassport: "已通过 Luix Passport 验证",
   },
   dataTable: {
     noResults: "暂无结果。",

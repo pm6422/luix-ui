@@ -47,6 +47,10 @@ export {
   type AccountHubRowProps,
 } from "@/components/custom/account-hub";
 export {
+  AccountIdentityCard,
+  type AccountIdentityCardProps,
+} from "@/components/custom/account-identity-card";
+export {
   AccountMenu,
   type AccountMenuItem,
   type AccountMenuProps,
