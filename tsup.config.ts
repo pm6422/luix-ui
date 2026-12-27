@@ -18,6 +18,7 @@ export default defineConfig({
     "tailwindcss",
     "radix-ui",
     "@radix-ui/react-slot",
+    "@tanstack/react-query",
     "@tanstack/react-table",
     "class-variance-authority",
     "cmdk",

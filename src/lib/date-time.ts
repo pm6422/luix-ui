@@ -28,7 +28,7 @@ export function formatDateTime(
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
-      hour12: false,
+      hourCycle: "h23",
     });
     const parts = formatter.formatToParts(date);
     const getPart = (type: string) =>
@@ -51,4 +51,49 @@ export function formatDateTime(
   } catch {
     return date.toLocaleString();
   }
+}
+
+export type DateTimeMode =
+  | "datetime"
+  | "date"
+  | "time"
+  | "datetime-no-seconds"
+  | "time-no-seconds";
+
+export interface UserTimePreferences {
+  /** Without one, times follow the browser. */
+  timeZoneId?: string | null;
+  /** 24H without one. ISO times are always in UTC. */
+  timeFormatId?: "24H" | "12H" | "ISO" | null;
+}
+
+/**
+ * The time as the user wants to see it: "2026-12-27 14:05:09", "2026-12-27 02:05:09 PM" or, in UTC,
+ * "2026-12-27 14:05:09Z". Empty for a missing or invalid value.
+ */
+export function formatUserTime(
+  value: string | number | Date | null | undefined,
+  { timeZoneId, timeFormatId }: UserTimePreferences = {},
+  mode: DateTimeMode = "datetime",
+): string {
+  const iso = timeFormatId === "ISO";
+  const zone = iso
+    ? "UTC"
+    : timeZoneId ||
+      Intl.DateTimeFormat().resolvedOptions().timeZone ||
+      DEFAULT_TIME_ZONE;
+  const format = (pattern: string) => formatDateTime(pattern, zone, value);
+
+  const date = mode.startsWith("time") ? "" : format(DEFAULT_DATE_FORMAT);
+  if (mode === "date") return date;
+
+  let time = format(mode.endsWith("no-seconds") ? "HH:mm" : DEFAULT_TIME_FORMAT);
+  if (!time) return "";
+  if (timeFormatId === "12H") {
+    const hour = Number(time.slice(0, 2));
+    const hour12 = String(hour % 12 || 12).padStart(2, "0");
+    time = `${hour12}${time.slice(2)} ${hour < 12 ? "AM" : "PM"}`;
+  }
+  if (iso) time += "Z";
+  return date ? `${date} ${time}` : time;
 }

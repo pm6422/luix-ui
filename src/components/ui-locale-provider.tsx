@@ -21,6 +21,13 @@ export interface UILocale {
     message: string;
     retryLabel: string;
   };
+  localSignIn: {
+    title: string;
+    usernameLabel: string;
+    passwordLabel: string;
+    submitLabel: string;
+    failedMessage: string;
+  };
   accountSettings: {
     title: string;
     description: string;
@@ -191,6 +198,13 @@ export const enLocale: UILocale = {
     message: "The server cannot be reached.",
     retryLabel: "Try again",
   },
+  localSignIn: {
+    title: "Sign In",
+    usernameLabel: "Username",
+    passwordLabel: "Password",
+    submitLabel: "Sign In",
+    failedMessage: "Signing in failed. Please try again.",
+  },
   accountSettings: {
     title: "Account Settings",
     description: "Update your account, preferences, and appearance.",
@@ -352,6 +366,13 @@ export const zhCNLocale: UILocale = {
   serverUnreachable: {
     message: "无法连接服务器。",
     retryLabel: "重试",
+  },
+  localSignIn: {
+    title: "登录",
+    usernameLabel: "用户名",
+    passwordLabel: "密码",
+    submitLabel: "登录",
+    failedMessage: "登录失败，请重试。",
   },
   accountSettings: {
     title: "账号设置",
