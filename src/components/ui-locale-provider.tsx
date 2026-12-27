@@ -25,6 +25,8 @@ export interface UILocale {
     system: string;
   };
   accountMenu: {
+    switchAccountLabel: string;
+    switchAccountDescription: string;
     signOutDescription: string;
     menuAriaLabel: string;
     profileAlt: string;
@@ -175,6 +177,8 @@ export const enLocale: UILocale = {
     system: "System",
   },
   accountMenu: {
+    switchAccountLabel: "Switch Account",
+    switchAccountDescription: "Sign in with a different account",
     signOutDescription: "Log out from this device securely",
     menuAriaLabel: "Account menu",
     profileAlt: "Profile",
@@ -319,6 +323,8 @@ export const zhCNLocale: UILocale = {
     system: "跟随系统",
   },
   accountMenu: {
+    switchAccountLabel: "切换账号",
+    switchAccountDescription: "使用其他账号登录",
     signOutDescription: "安全退出当前设备",
     menuAriaLabel: "账号菜单",
     profileAlt: "头像",

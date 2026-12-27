@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import {
   Logout2Icon as Logout2BoldDuotone,
+  UsersGroupRoundedIcon as UsersGroupRoundedBoldDuotone,
 } from "@solar-icons/react/bold-duotone";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -37,6 +38,8 @@ export interface AccountMenuProps {
   user: AccountMenuUser;
   items: AccountMenuItem[];
   onSignOut: () => void | Promise<void>;
+  /** Shows "Switch Account"; leave it out when there is only one account, as with a local sign-in. */
+  onSwitchAccount?: () => void;
   loadingAvatar?: boolean;
   menuAriaLabel?: string;
   profileAlt?: string;
@@ -52,6 +55,7 @@ export function AccountMenu({
   user,
   items,
   onSignOut,
+  onSwitchAccount,
   loadingAvatar = false,
   menuAriaLabel,
   profileAlt,
@@ -143,6 +147,18 @@ export function AccountMenu({
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
           </>
+        )}
+        {onSwitchAccount && (
+          <DropdownMenuItem
+            onSelect={onSwitchAccount}
+            className="cursor-pointer font-medium text-xs"
+          >
+            <UsersGroupRoundedBoldDuotone
+              size={16}
+              className="mr-2 text-primary"
+            />
+            <span className="truncate">{locale.switchAccountLabel}</span>
+          </DropdownMenuItem>
         )}
         <ConfirmDialog
           title={resolvedSignOutTitle}

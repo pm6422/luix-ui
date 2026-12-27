@@ -2,7 +2,10 @@ import type { ReactNode } from "react";
 import {
   AltArrowRightIcon as AltArrowRightLinear,
 } from "@solar-icons/react/linear";
-import { Logout2Icon as Logout2BoldDuotone } from "@solar-icons/react/bold-duotone";
+import {
+  Logout2Icon as Logout2BoldDuotone,
+  UsersGroupRoundedIcon as UsersGroupRoundedBoldDuotone,
+} from "@solar-icons/react/bold-duotone";
 import { ConfirmDialog } from "@/components/custom/confirm-dialog";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
@@ -96,12 +99,15 @@ export function AccountHubRow({
 
 export interface AccountHubSignOutProps {
   onSignOut: () => void | Promise<void>;
+  /** Adds a "Switch Account" row; leave it out when there is only one account. */
+  onSwitchAccount?: () => void;
   className?: string;
 }
 
-/** The last card of an account hub; asks before signing out. */
+/** The last card of an account hub: another account, or none. Asks before signing out. */
 export function AccountHubSignOut({
   onSignOut,
+  onSwitchAccount,
   className,
 }: AccountHubSignOutProps) {
   const locale = useUILocale().accountMenu;
@@ -109,10 +115,18 @@ export function AccountHubSignOut({
   return (
     <div
       className={cn(
-        "w-full overflow-hidden rounded-2xl border border-border/30 bg-card/95 shadow-sm",
+        "w-full divide-y divide-border/20 overflow-hidden rounded-2xl border border-border/30 bg-card/95 shadow-sm",
         className,
       )}
     >
+      {onSwitchAccount && (
+        <AccountHubRow
+          title={locale.switchAccountLabel}
+          description={locale.switchAccountDescription}
+          icon={<UsersGroupRoundedBoldDuotone size={18} />}
+          onClick={onSwitchAccount}
+        />
+      )}
       <ConfirmDialog
         title={locale.signOutTitle}
         message={locale.signOutMessage}
