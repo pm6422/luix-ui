@@ -9,6 +9,9 @@ import { RefreshIcon as RefreshLinear } from "@solar-icons/react/linear";
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
+/** Below the notch, for apps that are opened from the home screen. */
+const TOP_OFFSET = "calc(env(safe-area-inset-top, 0px) + 16px)";
+
 function Toaster({ ...props }: ToasterProps) {
   const { theme = "system" } = useTheme();
 
@@ -17,7 +20,8 @@ function Toaster({ ...props }: ToasterProps) {
       theme={theme as ToasterProps["theme"]}
       className="toaster group"
       position="top-left"
-      offset={16}
+      offset={{ top: TOP_OFFSET, left: 16 }}
+      mobileOffset={{ top: TOP_OFFSET, left: 16, right: 16 }}
       icons={{
         success: (
           <CheckCircleBoldDuotone
