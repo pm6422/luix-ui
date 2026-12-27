@@ -181,10 +181,13 @@ export function DisplayPreferencesForm({
             label={loc.timeZoneLabel}
             options={timezoneOptions}
             placeholder={loc.autoTimezone(browserTimeZone)}
+            inputClassName="text-xs"
           />
 
-          <div className="space-y-2">
-            <Label className="text-xs font-semibold">{loc.timeFormatLabel}</Label>
+          <div className="grid gap-2">
+            <Label className="mb-1 ml-0.5 text-xs font-bold text-foreground/90">
+              {loc.timeFormatLabel}
+            </Label>
             <Select
               value={timeFormatId}
               onValueChange={(val) => setTimeFormatId(val as DisplayTimeFormat)}

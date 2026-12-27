@@ -174,12 +174,12 @@ export function CrudPageLayout<TData>({
   );
 
   return (
-    <div className={cn("flex-1 overflow-hidden px-0 py-4 space-y-4", className)}>
+    <div className={cn("flex-1 overflow-hidden px-0 pb-4 space-y-4", className)}>
       {/* Header Section */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
-            <h2 className="text-2xl font-black tracking-tight text-foreground">
+            <h2 className="text-xl font-black tracking-tight text-foreground sm:text-2xl">
               {title}
             </h2>
             {resolvedTotalCount > 0 && (

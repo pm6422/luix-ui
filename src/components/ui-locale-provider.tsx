@@ -169,7 +169,7 @@ export const enLocale: UILocale = {
   },
   themeAppearancePicker: {
     title: "Theme",
-    description: "Select the theme for the console.",
+    description: "Select a theme.",
     dark: "Dark",
     light: "Light",
     system: "System",
@@ -313,7 +313,7 @@ export const zhCNLocale: UILocale = {
   },
   themeAppearancePicker: {
     title: "外观主题",
-    description: "选择控制台的显示主题。",
+    description: "选择显示主题。",
     dark: "深色",
     light: "浅色",
     system: "跟随系统",
