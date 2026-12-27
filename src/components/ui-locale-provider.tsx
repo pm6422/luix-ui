@@ -33,6 +33,8 @@ export interface UILocale {
     signOutLabel: string;
     signOutTitle: string;
     signOutMessage: string;
+    /** Replaces signOutMessage where the sign-in is shared with other apps. */
+    signOutEverywhereMessage: string;
     cancelText: string;
   };
   confirmDialog: {
@@ -185,6 +187,8 @@ export const enLocale: UILocale = {
     signOutLabel: "Sign Out",
     signOutTitle: "Sign Out?",
     signOutMessage: "Are you sure you want to log out from this account?",
+    signOutEverywhereMessage:
+      "This will sign you out of all apps that use Luix Passport in this browser.",
     cancelText: "Cancel",
   },
   confirmDialog: {
@@ -331,6 +335,8 @@ export const zhCNLocale: UILocale = {
     signOutLabel: "退出登录",
     signOutTitle: "确认退出登录？",
     signOutMessage: "确定要退出当前账号吗？",
+    signOutEverywhereMessage:
+      "将退出此浏览器中所有使用 Luix Passport 登录的应用。",
     cancelText: "取消",
   },
   confirmDialog: {

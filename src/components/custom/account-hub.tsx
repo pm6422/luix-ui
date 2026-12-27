@@ -99,7 +99,10 @@ export function AccountHubRow({
 
 export interface AccountHubSignOutProps {
   onSignOut: () => void | Promise<void>;
-  /** Adds a "Switch Account" row; leave it out when there is only one account. */
+  /**
+   * Adds a "Switch Account" row, and says that signing out covers all apps with Luix Passport.
+   * Leave it out when there is only one account, as with a local sign-in.
+   */
   onSwitchAccount?: () => void;
   className?: string;
 }
@@ -129,7 +132,11 @@ export function AccountHubSignOut({
       )}
       <ConfirmDialog
         title={locale.signOutTitle}
-        message={locale.signOutMessage}
+        message={
+          onSwitchAccount
+            ? locale.signOutEverywhereMessage
+            : locale.signOutMessage
+        }
         onClickYes={onSignOut}
         variant="destructive"
         confirmText={locale.signOutLabel}

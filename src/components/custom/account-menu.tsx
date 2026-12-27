@@ -38,7 +38,10 @@ export interface AccountMenuProps {
   user: AccountMenuUser;
   items: AccountMenuItem[];
   onSignOut: () => void | Promise<void>;
-  /** Shows "Switch Account"; leave it out when there is only one account, as with a local sign-in. */
+  /**
+   * Shows "Switch Account", and says that signing out covers all apps with Luix Passport.
+   * Leave it out when there is only one account, as with a local sign-in.
+   */
   onSwitchAccount?: () => void;
   loadingAvatar?: boolean;
   menuAriaLabel?: string;
@@ -72,7 +75,9 @@ export function AccountMenu({
   const resolvedProfileAlt = profileAlt ?? locale.profileAlt;
   const resolvedSignOutLabel = signOutLabel ?? locale.signOutLabel;
   const resolvedSignOutTitle = signOutTitle ?? locale.signOutTitle;
-  const resolvedSignOutMessage = signOutMessage ?? locale.signOutMessage;
+  const resolvedSignOutMessage = 
+    signOutMessage ??
+    (onSwitchAccount ? locale.signOutEverywhereMessage : locale.signOutMessage);
   const resolvedCancelText = cancelText ?? locale.cancelText;
 
   return (
