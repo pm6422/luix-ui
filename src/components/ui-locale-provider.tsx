@@ -25,6 +25,7 @@ export interface UILocale {
     system: string;
   };
   accountMenu: {
+    signOutDescription: string;
     menuAriaLabel: string;
     profileAlt: string;
     signOutLabel: string;
@@ -174,6 +175,7 @@ export const enLocale: UILocale = {
     system: "System",
   },
   accountMenu: {
+    signOutDescription: "Log out from this device securely",
     menuAriaLabel: "Account menu",
     profileAlt: "Profile",
     signOutLabel: "Sign Out",
@@ -317,6 +319,7 @@ export const zhCNLocale: UILocale = {
     system: "跟随系统",
   },
   accountMenu: {
+    signOutDescription: "安全退出当前设备",
     menuAriaLabel: "账号菜单",
     profileAlt: "头像",
     signOutLabel: "退出登录",

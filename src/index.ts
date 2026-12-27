@@ -43,13 +43,22 @@ export {
 export {
   AccountHubGroup,
   AccountHubRow,
+  AccountHubSignOut,
   type AccountHubGroupProps,
   type AccountHubRowProps,
+  type AccountHubSignOutProps,
 } from "@/components/custom/account-hub";
 export {
   AccountIdentityCard,
   type AccountIdentityCardProps,
 } from "@/components/custom/account-identity-card";
+export {
+  SideNavLayout,
+  SideNavSection,
+  type SideNavItem,
+  type SideNavLayoutProps,
+  type SideNavSectionProps,
+} from "@/components/custom/side-nav-layout";
 export {
   AccountMenu,
   type AccountMenuItem,

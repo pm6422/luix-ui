@@ -2,6 +2,9 @@ import type { ReactNode } from "react";
 import {
   AltArrowRightIcon as AltArrowRightLinear,
 } from "@solar-icons/react/linear";
+import { Logout2Icon as Logout2BoldDuotone } from "@solar-icons/react/bold-duotone";
+import { ConfirmDialog } from "@/components/custom/confirm-dialog";
+import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
 export interface AccountHubGroupProps {
@@ -88,5 +91,53 @@ export function AccountHubRow({
         />
       </div>
     </button>
+  );
+}
+
+export interface AccountHubSignOutProps {
+  onSignOut: () => void | Promise<void>;
+  className?: string;
+}
+
+/** The last card of an account hub; asks before signing out. */
+export function AccountHubSignOut({
+  onSignOut,
+  className,
+}: AccountHubSignOutProps) {
+  const locale = useUILocale().accountMenu;
+
+  return (
+    <div
+      className={cn(
+        "w-full overflow-hidden rounded-2xl border border-border/30 bg-card/95 shadow-sm",
+        className,
+      )}
+    >
+      <ConfirmDialog
+        title={locale.signOutTitle}
+        message={locale.signOutMessage}
+        onClickYes={onSignOut}
+        variant="destructive"
+        confirmText={locale.signOutLabel}
+        cancelText={locale.cancelText}
+      >
+        <button
+          type="button"
+          className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-rose-500/10 active:bg-rose-500/20"
+        >
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-500">
+            <Logout2BoldDuotone size={18} />
+          </span>
+          <span className="flex min-w-0 flex-col">
+            <span className="truncate text-xs font-bold text-rose-500">
+              {locale.signOutLabel}
+            </span>
+            <span className="truncate text-[10px] font-medium text-muted-foreground/70">
+              {locale.signOutDescription}
+            </span>
+          </span>
+        </button>
+      </ConfirmDialog>
+    </div>
   );
 }
