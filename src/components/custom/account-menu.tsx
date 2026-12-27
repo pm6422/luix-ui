@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import {
   Logout2Icon as Logout2BoldDuotone,
-  UserIcon as UserBoldDuotone,
 } from "@solar-icons/react/bold-duotone";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -16,6 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ConfirmDialog } from "@/components/custom/confirm-dialog";
+import { DefaultAvatar } from "@/components/custom/default-avatar";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
@@ -97,12 +97,7 @@ export function AccountMenu({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-muted">
-                  <UserBoldDuotone
-                    size={18}
-                    className="text-muted-foreground"
-                  />
-                </div>
+                <DefaultAvatar />
               )}
             </Avatar>
           )}

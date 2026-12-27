@@ -57,6 +57,10 @@ export {
   type AccountMenuUser,
 } from "@/components/custom/account-menu";
 export {
+  DefaultAvatar,
+  type DefaultAvatarProps,
+} from "@/components/custom/default-avatar";
+export {
   AuthErrorBanner,
   type AuthErrorBannerProps,
 } from "@/components/custom/auth-error-banner";
