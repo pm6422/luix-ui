@@ -17,6 +17,22 @@ export interface UILocale {
   dialog: {
     close: string;
   };
+  serverUnreachable: {
+    message: string;
+    retryLabel: string;
+  };
+  accountSettings: {
+    title: string;
+    description: string;
+    hubTitle: string;
+    displayPreferencesTitle: string;
+    /** Shown below the title in the menu on a phone. */
+    displayPreferencesHint: string;
+    appearanceTitle: string;
+    appearanceDescription: string;
+    /** Shown below the title in the menu on a phone. */
+    appearanceHint: string;
+  };
   themeAppearancePicker: {
     title: string;
     description: string;
@@ -171,6 +187,20 @@ export const enLocale: UILocale = {
   dialog: {
     close: "Close",
   },
+  serverUnreachable: {
+    message: "The server cannot be reached.",
+    retryLabel: "Try again",
+  },
+  accountSettings: {
+    title: "Account Settings",
+    description: "Update your account, preferences, and appearance.",
+    hubTitle: "Settings & Preferences",
+    displayPreferencesTitle: "Display Preferences",
+    displayPreferencesHint: "Time zone & time format",
+    appearanceTitle: "Appearance",
+    appearanceDescription: "Customize the appearance of the application.",
+    appearanceHint: "Dark / light / system mode",
+  },
   themeAppearancePicker: {
     title: "Theme",
     description: "Select a theme.",
@@ -318,6 +348,20 @@ export const zhCNLocale: UILocale = {
   },
   dialog: {
     close: "关闭",
+  },
+  serverUnreachable: {
+    message: "无法连接服务器。",
+    retryLabel: "重试",
+  },
+  accountSettings: {
+    title: "账号设置",
+    description: "管理你的账号、显示偏好与外观。",
+    hubTitle: "设置与偏好",
+    displayPreferencesTitle: "显示偏好",
+    displayPreferencesHint: "时区与时间格式",
+    appearanceTitle: "外观",
+    appearanceDescription: "自定义应用的外观。",
+    appearanceHint: "深色 / 浅色 / 跟随系统",
   },
   themeAppearancePicker: {
     title: "外观主题",

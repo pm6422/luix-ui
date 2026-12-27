@@ -68,9 +68,11 @@ import { UILocaleProvider, resolveUILocale } from "@luixtech/ui";
 ## Included Modules
 
 - **Theme & Feedback**: `ThemeProvider`, `useTheme`, `Toaster`, `InlineLoading`, `RouteLoading`
+- **Sign-in & Account**: `useSilentSignIn`, `signInUrl`, `signOut`, `accountSwitcher`, `AuthErrorBanner`, `ServerUnreachable`, `AccountMenu`, `AccountSettingsLayout`, `AccountAppearance`, `AccountHubPreferences`, `DisplayPreferencesForm`
+- **Helpers**: `copyText` (returns whether it worked), `getErrorMessage(err, fallback?)`, `formatDateTime`
 - **Dialogs**: `BaseDialog`, `FormDialog`, `FormErrors`, `ConfirmDialog`, `ConfirmPopover`
 - **Forms**: `LoadingButton`, `NumericStepperInput`, `MultiSelect`, `RequiredFormLabel`, `FormFieldInput`, `FormFieldSelect`, `FormFieldSwitch`, `FormFieldCombobox`, `FormFieldMultiSelect`
-- **Navigation & Display**: `BackButton`, `DateTimeDisplay`, `DetailCard`
+- **Navigation & Display**: `BackButton`, `DateTimeDisplay`, `DetailCard`, `StatusBadge`, `LuixTechFooter`
 - **Data Table & CRUD (`@luixtech/ui/table`)**: `DataTable`, `CrudPageLayout`, `CrudTableToolbar`, `DataTableColumnHeader`, `DataTableFacetedFilter`, `DataTablePagination`, `DataTableRowActions`, `DataTableSortList`, `DataTableViewOptions`, `crudTableFeatures`
 - **Base Primitives (`ui/*`)**: shadcn/ui + Radix primitives (`Button`, `Dialog`, `Input`, `Select`, `Table`, `Tabs`, `Tooltip`, etc.)
 
