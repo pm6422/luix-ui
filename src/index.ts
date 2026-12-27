@@ -1,6 +1,7 @@
 // Utilities
 export { cn, toBase64 } from "@/lib/utils";
 export { signInUrl, switchAccountUrl } from "@/lib/sign-in-url";
+export { useSilentSignIn } from "@/hooks/use-silent-sign-in";
 export { getErrorMessage } from "@/lib/handle-error";
 export {
   formatDateTime,
