@@ -172,7 +172,10 @@ export function LocalSignInCard({
               autoComplete="current-password"
               placeholder={locale.passwordPlaceholder}
               required
-              className={INPUT_CLASS}
+              className={cn(
+                INPUT_CLASS,
+                showPassword && "font-mono placeholder:font-sans",
+              )}
             />
             <button
               type="button"
