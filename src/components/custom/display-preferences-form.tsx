@@ -22,9 +22,14 @@ const AUTO_TZ = "__AUTO__";
 
 export type DisplayTimeFormat = "24H" | "12H" | "ISO";
 
-export interface TimezoneOptionItem {
-  dictCode: string;
-  dictName?: string | null;
+/** One entry of `GET /api/time-zones`. */
+export interface TimeZoneOption {
+  /** IANA name, e.g. "Asia/Shanghai". */
+  id: string;
+  /** e.g. "Asia/Shanghai (+08:00)". */
+  label: string;
+  /** Current difference to UTC, e.g. "+08:00". */
+  offset: string;
 }
 
 export interface DisplayPreferencesUser {
@@ -44,7 +49,7 @@ export interface DisplayPreferencesPayload {
 
 export interface DisplayPreferencesFormProps {
   user?: DisplayPreferencesUser | null;
-  timezones: TimezoneOptionItem[];
+  timeZones: TimeZoneOption[];
   onSave: (values: DisplayPreferencesPayload) => Promise<void>;
   showIdentityCard?: boolean;
   authMode?: "oidc" | "local";
@@ -71,7 +76,7 @@ function normalizeTimeFormat(raw?: string | null): DisplayTimeFormat {
 
 export function DisplayPreferencesForm({
   user,
-  timezones,
+  timeZones,
   onSave,
   showIdentityCard = true,
   authMode,
@@ -110,25 +115,18 @@ export function DisplayPreferencesForm({
     setTimeFormatId(normalizeTimeFormat(user?.timeFormatId));
   }, [form, user?.timeFormatId, user?.timeZoneId]);
 
-  const timezoneOptions = useMemo<SelectOption[]>(() => {
-    const mapped = timezones.map((tz) => {
-      const offsetMatch = tz.dictName?.match(/\(([^)]+)\)/);
-      const offset = offsetMatch ? offsetMatch[1] : "";
-      return {
-        label: offset
-          ? `(UTC${offset}) ${tz.dictCode}`
-          : tz.dictName || tz.dictCode,
-        value: tz.dictCode,
-      };
-    });
+  const timeZoneOptions = useMemo<SelectOption[]>(() => {
     return [
       {
         label: loc.autoTimezone(browserTimeZone),
         value: AUTO_TZ,
       },
-      ...mapped,
+      ...timeZones.map(({ id, offset }) => ({
+        label: `(UTC${offset}) ${id}`,
+        value: id,
+      })),
     ];
-  }, [browserTimeZone, loc, timezones]);
+  }, [browserTimeZone, loc, timeZones]);
 
   const handleSubmit = form.handleSubmit(async (values) => {
     setSaving(true);
@@ -179,7 +177,7 @@ export function DisplayPreferencesForm({
             control={form.control}
             name="timeZoneId"
             label={loc.timeZoneLabel}
-            options={timezoneOptions}
+            options={timeZoneOptions}
             placeholder={loc.autoTimezone(browserTimeZone)}
             inputClassName="text-xs"
           />

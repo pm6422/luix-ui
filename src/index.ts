@@ -120,7 +120,7 @@ export {
   type DisplayPreferencesPayload,
   type DisplayPreferencesUser,
   type DisplayTimeFormat,
-  type TimezoneOptionItem,
+  type TimeZoneOption,
 } from "@/components/custom/display-preferences-form";
 export {
   PageHeader,
