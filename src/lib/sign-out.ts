@@ -1,7 +1,9 @@
+import { skipNextSilentSignIn } from "@/hooks/use-silent-sign-in";
 import { switchAccountUrl } from "@/lib/sign-in-url";
 
 /** Signs out with a form, because the identity provider may answer with a redirect to its own page. */
 export function signOut(): void {
+  skipNextSilentSignIn();
   const form = document.createElement("form");
   form.method = "POST";
   form.action = "/api/auth/logout";

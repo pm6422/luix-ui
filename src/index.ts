@@ -4,6 +4,7 @@ export { signInUrl, switchAccountUrl } from "@/lib/sign-in-url";
 export { accountSwitcher, signOut } from "@/lib/sign-out";
 export { copyText } from "@/lib/clipboard";
 export { useSession, type Session } from "@/hooks/use-session";
+export { usePendingNavigation, type PendingNavigation } from "@/hooks/use-pending-navigation";
 export { useSilentSignIn } from "@/hooks/use-silent-sign-in";
 export { getErrorMessage } from "@/lib/handle-error";
 export {

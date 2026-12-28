@@ -26,7 +26,20 @@ function setMarker(value: string): boolean {
   }
 }
 
+function isIOSStandalonePWA(): boolean {
+  return (
+    typeof navigator !== "undefined" &&
+    (navigator as Navigator & { standalone?: boolean }).standalone === true
+  );
+}
+
+/** Prevents the next page load from asking the identity provider right after an explicit sign-out. */
+export function skipNextSilentSignIn(): void {
+  setMarker("");
+}
+
 function tryToSignIn(loginUrl: string): boolean {
+  if (isIOSStandalonePWA()) return false;
   if (handled || document.hidden) return false;
   handled = true;
   if (takeMarker() !== null) return false;
