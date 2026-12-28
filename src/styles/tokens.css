@@ -109,6 +109,15 @@
 }
 
 @layer base {
+  /* Browsers paint filled-in fields light, also in dark mode. */
+  input:autofill,
+  textarea:autofill,
+  select:autofill {
+    -webkit-text-fill-color: var(--foreground) !important;
+    caret-color: var(--foreground);
+    background-clip: text !important;
+  }
+
   * {
     @apply border-border outline-ring/50;
     scrollbar-width: thin;
