@@ -23,8 +23,13 @@ export interface UILocale {
   };
   localSignIn: {
     title: string;
+    description: string;
     usernameLabel: string;
+    usernamePlaceholder: string;
     passwordLabel: string;
+    passwordPlaceholder: string;
+    showPasswordLabel: string;
+    hidePasswordLabel: string;
     submitLabel: string;
     failedMessage: string;
   };
@@ -200,8 +205,13 @@ export const enLocale: UILocale = {
   },
   localSignIn: {
     title: "Sign In",
+    description: "Sign in with the local account of this application.",
     usernameLabel: "Username",
+    usernamePlaceholder: "Enter username",
     passwordLabel: "Password",
+    passwordPlaceholder: "Enter password",
+    showPasswordLabel: "Show password",
+    hidePasswordLabel: "Hide password",
     submitLabel: "Sign In",
     failedMessage: "Signing in failed. Please try again.",
   },
@@ -369,8 +379,13 @@ export const zhCNLocale: UILocale = {
   },
   localSignIn: {
     title: "登录",
+    description: "使用本应用的本地账号登录。",
     usernameLabel: "用户名",
+    usernamePlaceholder: "请输入用户名",
     passwordLabel: "密码",
+    passwordPlaceholder: "请输入密码",
+    showPasswordLabel: "显示密码",
+    hidePasswordLabel: "隐藏密码",
     submitLabel: "登录",
     failedMessage: "登录失败，请重试。",
   },

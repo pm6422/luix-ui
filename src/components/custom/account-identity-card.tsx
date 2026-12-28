@@ -106,7 +106,7 @@ export function AccountIdentityCard({
       <div className="relative flex items-center justify-between gap-5">
         {/* Left: Avatar & identity info */}
         <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
-          <div className="relative shrink-0">
+          <div className="shrink-0">
             {avatarSlot ?? (
               <Avatar className="size-14 bg-card shadow-lg sm:size-16">
                 {picture ? (
@@ -121,10 +121,6 @@ export function AccountIdentityCard({
                 )}
               </Avatar>
             )}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute right-0.5 bottom-0.5 size-3.5 rounded-full bg-emerald-500 ring-2 ring-card"
-            />
           </div>
 
           <div className="min-w-0 flex-1 space-y-1.5">

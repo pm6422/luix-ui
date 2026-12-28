@@ -72,9 +72,9 @@ export {
   type ServerUnreachableProps,
 } from "@/components/custom/server-unreachable";
 export {
-  LocalSignInDialog,
-  type LocalSignInDialogProps,
-} from "@/components/custom/local-sign-in-dialog";
+  LocalSignInCard,
+  type LocalSignInCardProps,
+} from "@/components/custom/local-sign-in-card";
 export { TopNav, type TopNavProps } from "@/components/custom/top-nav";
 export { MobileNav, type MobileNavProps } from "@/components/custom/mobile-nav";
 export { isNavActive, type NavItem, type NavLink } from "@/lib/nav";
