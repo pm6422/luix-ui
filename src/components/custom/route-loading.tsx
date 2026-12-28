@@ -9,7 +9,7 @@ export default function RouteLoading({ text }: RouteLoadingProps) {
   const locale = useUILocale().loading;
 
   return (
-    <div className="flex h-dvh w-screen items-center justify-center bg-background">
+    <div className="fixed inset-0 flex items-center justify-center bg-background">
       <InlineLoading size="lg" text={text ?? locale.text} />
     </div>
   );
