@@ -124,16 +124,14 @@
     scrollbar-color: var(--border) transparent;
   }
   /* Not on html: there it would make the scroll lock of open menus and dialogs move sticky elements away. */
-  html {
-    background-color: var(--background);
-  }
   body {
     @apply overflow-x-hidden bg-background text-foreground min-h-dvh w-full font-sans;
   }
-  @media (display-mode: standalone) {
-    body {
-      min-height: 100vh;
-    }
+  /* Set by usePendingNavigation; the background stays. */
+  html[data-leaving] body > * {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
