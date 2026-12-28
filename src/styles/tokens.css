@@ -125,7 +125,7 @@
   }
   /* Not on html: there it would make the scroll lock of open menus and dialogs move sticky elements away. */
   body {
-    @apply overflow-x-hidden bg-background text-foreground min-h-svh w-full font-sans;
+    @apply overflow-x-hidden bg-background text-foreground min-h-dvh w-full font-sans;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
