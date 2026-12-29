@@ -46,7 +46,7 @@ export function AccountIdentityCard({
   const isOidc = authMode === "oidc";
   const providerIconUrl =
     isOidc && oidcOrigin
-      ? `${oidcOrigin}/assets/images/logos/logo-with-text.svg`
+      ? `${oidcOrigin}/logo-with-text.svg`
       : null;
   const showProviderLogo = Boolean(providerIconUrl && !providerIconFailed);
   const displayName = name?.trim() || email?.trim() || loc.profileAlt;
