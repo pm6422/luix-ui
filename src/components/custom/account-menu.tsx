@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
 import {
   Logout2Icon as Logout2BoldDuotone,
+  ShieldKeyholeIcon as ShieldKeyholeBoldDuotone,
   UsersGroupRoundedIcon as UsersGroupRoundedBoldDuotone,
 } from "@solar-icons/react/bold-duotone";
+import { ArrowRightUpIcon as ArrowRightUpLinear } from "@solar-icons/react/linear";
+import { accountCenterOpener } from "@/lib/sign-out";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -43,6 +46,10 @@ export interface AccountMenuProps {
    * Leave it out when there is only one account, as with a local sign-in.
    */
   onSwitchAccount?: () => void;
+  /** Identity provider origin (e.g. `https://passport.example.com`) to show the Account Center link. */
+  oidcOrigin?: string | null;
+  /** Custom handler for opening the self-service Account Center (overrides `oidcOrigin`). */
+  onManageAccount?: () => void;
   loadingAvatar?: boolean;
   menuAriaLabel?: string;
   profileAlt?: string;
@@ -59,6 +66,8 @@ export function AccountMenu({
   items,
   onSignOut,
   onSwitchAccount,
+  oidcOrigin,
+  onManageAccount,
   loadingAvatar = false,
   menuAriaLabel,
   profileAlt,
@@ -71,6 +80,8 @@ export function AccountMenu({
 }: AccountMenuProps) {
   const locale = useUILocale().accountMenu;
   const visibleItems = items.filter((item) => !item.hidden);
+  const handleManageAccount =
+    onManageAccount ?? accountCenterOpener(oidcOrigin);
   const resolvedMenuAriaLabel = menuAriaLabel ?? locale.menuAriaLabel;
   const resolvedProfileAlt = profileAlt ?? locale.profileAlt;
   const resolvedSignOutLabel = signOutLabel ?? locale.signOutLabel;
@@ -152,6 +163,22 @@ export function AccountMenu({
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
           </>
+        )}
+        {handleManageAccount && (
+          <DropdownMenuItem
+            onSelect={handleManageAccount}
+            className="cursor-pointer font-medium text-xs"
+          >
+            <ShieldKeyholeBoldDuotone
+              size={16}
+              className="mr-2 text-primary"
+            />
+            <span className="truncate">{locale.manageAccountLabel}</span>
+            <ArrowRightUpLinear
+              size={14}
+              className="ml-auto shrink-0 text-muted-foreground"
+            />
+          </DropdownMenuItem>
         )}
         {onSwitchAccount && (
           <DropdownMenuItem

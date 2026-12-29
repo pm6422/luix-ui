@@ -2,6 +2,7 @@ import { createContext, useContext, type ReactNode } from "react";
 import {
   PaletteIcon as PaletteBoldDuotone,
   SettingsIcon as SettingsBoldDuotone,
+  ShieldKeyholeIcon as ShieldKeyholeBoldDuotone,
 } from "@solar-icons/react/bold-duotone";
 import { AccountHubGroup, AccountHubRow } from "@/components/custom/account-hub";
 import {
@@ -11,15 +12,21 @@ import {
 } from "@/components/custom/side-nav-layout";
 import { ThemeAppearancePicker } from "@/components/custom/theme-appearance-picker";
 import { useUILocale } from "@/components/ui-locale-provider";
+import { accountCenterUrl } from "@/lib/sign-in-url";
 
-const NavigateContext = createContext<((href: string) => void) | null>(null);
+interface AccountContextValue {
+  onNavigate: (href: string) => void;
+  oidcOrigin?: string | null;
+}
 
-function useAccountNavigate() {
-  const navigate = useContext(NavigateContext);
-  if (!navigate) {
+const AccountContext = createContext<AccountContextValue | null>(null);
+
+function useAccountContext() {
+  const ctx = useContext(AccountContext);
+  if (!ctx) {
     throw new Error("Must be used inside AccountSettingsLayout");
   }
-  return navigate;
+  return ctx;
 }
 
 export interface AccountSettingsLayoutProps {
@@ -28,6 +35,8 @@ export interface AccountSettingsLayoutProps {
   onNavigate: (href: string) => void;
   /** Takes the place of `/account` on small screens. */
   mobileHub: ReactNode;
+  /** Identity provider origin (e.g. `https://passport.example.com`) to show the Account Center link. */
+  oidcOrigin?: string | null;
   /** Pages of this app, after "Display Preferences" and "Appearance". */
   items?: SideNavItem[];
   className?: string;
@@ -42,15 +51,17 @@ export function AccountSettingsLayout({
   pathname,
   onNavigate,
   mobileHub,
+  oidcOrigin,
   items = [],
   className,
   children,
 }: AccountSettingsLayoutProps) {
   const locale = useUILocale().accountSettings;
   const isHub = /^\/account\/?$/.test(pathname);
+  const accountUrl = accountCenterUrl(oidcOrigin);
 
   return (
-    <NavigateContext.Provider value={onNavigate}>
+    <AccountContext.Provider value={{ onNavigate, oidcOrigin }}>
       <SideNavLayout
         title={locale.title}
         description={locale.description}
@@ -67,6 +78,16 @@ export function AccountSettingsLayout({
             icon: <PaletteBoldDuotone size={18} />,
           },
           ...items,
+          ...(accountUrl
+            ? [
+                {
+                  title: locale.accountCenterTitle,
+                  href: accountUrl,
+                  icon: <ShieldKeyholeBoldDuotone size={18} />,
+                  external: true,
+                },
+              ]
+            : []),
         ]}
         pathname={pathname}
         onNavigate={onNavigate}
@@ -76,14 +97,14 @@ export function AccountSettingsLayout({
       >
         {children}
       </SideNavLayout>
-    </NavigateContext.Provider>
+    </AccountContext.Provider>
   );
 }
 
 /** The page `/account/appearance`, inside an `AccountSettingsLayout`. */
 export function AccountAppearance() {
   const locale = useUILocale().accountSettings;
-  const navigate = useAccountNavigate();
+  const { onNavigate: navigate } = useAccountContext();
 
   return (
     <SideNavSection
@@ -97,14 +118,22 @@ export function AccountAppearance() {
 }
 
 export interface AccountHubPreferencesProps {
+  /** Overrides the `oidcOrigin` passed to `AccountSettingsLayout`. */
+  oidcOrigin?: string | null;
   /** Rows of this app, after "Display Preferences" and "Appearance". */
   children?: ReactNode;
 }
 
 /** The links to the account pages on a phone, inside the `mobileHub` of an `AccountSettingsLayout`. */
-export function AccountHubPreferences({ children }: AccountHubPreferencesProps) {
+export function AccountHubPreferences({
+  oidcOrigin,
+  children,
+}: AccountHubPreferencesProps) {
   const locale = useUILocale().accountSettings;
-  const navigate = useAccountNavigate();
+  const ctx = useAccountContext();
+  const navigate = ctx.onNavigate;
+  const resolvedOrigin = oidcOrigin ?? ctx.oidcOrigin;
+  const hasAccountCenter = Boolean(resolvedOrigin?.trim());
 
   return (
     <AccountHubGroup title={locale.hubTitle}>
@@ -121,6 +150,17 @@ export function AccountHubPreferences({ children }: AccountHubPreferencesProps) 
         onClick={() => navigate("/account/appearance")}
       />
       {children}
+      {hasAccountCenter && (
+        <AccountHubRow
+          title={locale.accountCenterTitle}
+          description={locale.accountCenterHint}
+          icon={<ShieldKeyholeBoldDuotone size={18} />}
+          onClick={() => {
+            const url = accountCenterUrl(resolvedOrigin);
+            if (url) window.location.assign(url);
+          }}
+        />
+      )}
     </AccountHubGroup>
   );
 }

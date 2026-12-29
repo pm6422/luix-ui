@@ -1,5 +1,9 @@
 import { skipNextSilentSignIn } from "@/hooks/use-silent-sign-in";
-import { switchAccountUrl } from "@/lib/sign-in-url";
+import {
+  accountCenterUrl,
+  switchAccountUrl,
+  type AccountCenterSection,
+} from "@/lib/sign-in-url";
 
 /** Signs out with a form, because the identity provider may answer with a redirect to its own page. */
 export function signOut(): void {
@@ -20,4 +24,19 @@ export function accountSwitcher(
 ): (() => void) | undefined {
   if (!loginUrl) return undefined;
   return () => window.location.assign(switchAccountUrl(loginUrl));
+}
+
+/**
+ * Opens the identity provider's self-service Account Center in the current window, capturing
+ * `window.location.href` at click time as `return_to`. Nothing without an identity provider origin.
+ */
+export function accountCenterOpener(
+  oidcOrigin: string | null | undefined,
+  section?: AccountCenterSection,
+): (() => void) | undefined {
+  if (!oidcOrigin?.trim()) return undefined;
+  return () => {
+    const url = accountCenterUrl(oidcOrigin, { section });
+    if (url) window.location.assign(url);
+  };
 }

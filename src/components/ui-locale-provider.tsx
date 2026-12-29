@@ -44,6 +44,9 @@ export interface UILocale {
     appearanceDescription: string;
     /** Shown below the title in the menu on a phone. */
     appearanceHint: string;
+    accountCenterTitle: string;
+    /** Shown below the title in the menu on a phone. */
+    accountCenterHint: string;
   };
   themeAppearancePicker: {
     title: string;
@@ -53,6 +56,7 @@ export interface UILocale {
     system: string;
   };
   accountMenu: {
+    manageAccountLabel: string;
     switchAccountLabel: string;
     switchAccountDescription: string;
     signOutDescription: string;
@@ -224,6 +228,8 @@ export const enLocale: UILocale = {
     appearanceTitle: "Appearance",
     appearanceDescription: "Customize the appearance of the application.",
     appearanceHint: "Dark / light / system mode",
+    accountCenterTitle: "Account & Security",
+    accountCenterHint: "Password, MFA, Passkeys & sessions",
   },
   themeAppearancePicker: {
     title: "Theme",
@@ -233,6 +239,7 @@ export const enLocale: UILocale = {
     system: "System",
   },
   accountMenu: {
+    manageAccountLabel: "Account & Security",
     switchAccountLabel: "Switch Account",
     switchAccountDescription: "Sign in with a different account",
     signOutDescription: "Log out from this device securely",
@@ -398,6 +405,8 @@ export const zhCNLocale: UILocale = {
     appearanceTitle: "外观",
     appearanceDescription: "自定义应用的外观。",
     appearanceHint: "深色 / 浅色 / 跟随系统",
+    accountCenterTitle: "账户与安全",
+    accountCenterHint: "密码、MFA、通行密钥与会话",
   },
   themeAppearancePicker: {
     title: "外观主题",
@@ -407,6 +416,7 @@ export const zhCNLocale: UILocale = {
     system: "跟随系统",
   },
   accountMenu: {
+    manageAccountLabel: "账户与安全",
     switchAccountLabel: "切换账号",
     switchAccountDescription: "使用其他账号登录",
     signOutDescription: "安全退出当前设备",

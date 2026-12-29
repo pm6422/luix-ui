@@ -1,7 +1,16 @@
 // Utilities
 export { cn, toBase64 } from "@/lib/utils";
-export { signInUrl, switchAccountUrl } from "@/lib/sign-in-url";
-export { accountSwitcher, signOut } from "@/lib/sign-out";
+export {
+  accountCenterUrl,
+  signInUrl,
+  switchAccountUrl,
+  type AccountCenterSection,
+} from "@/lib/sign-in-url";
+export {
+  accountCenterOpener,
+  accountSwitcher,
+  signOut,
+} from "@/lib/sign-out";
 export { copyText } from "@/lib/clipboard";
 export { useSession, type Session } from "@/hooks/use-session";
 export { usePendingNavigation, type PendingNavigation } from "@/hooks/use-pending-navigation";

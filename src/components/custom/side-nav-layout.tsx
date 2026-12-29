@@ -1,4 +1,5 @@
 import type { MouseEvent, ReactNode } from "react";
+import { ArrowRightUpIcon as ArrowRightUpLinear } from "@solar-icons/react/linear";
 import { BackButton } from "@/components/custom/back-button";
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -11,6 +12,8 @@ export interface SideNavItem {
   icon?: ReactNode;
   /** Other addresses that show the same page. */
   aliases?: string[];
+  /** Leaves navigation to the browser instead of calling `onNavigate`. */
+  external?: boolean;
 }
 
 export interface SideNavLayoutProps {
@@ -85,14 +88,15 @@ export function SideNavLayout({
               !mobileNav && "hidden md:flex",
             )}
           >
-            {items.map(({ title: label, href, icon, aliases }) => {
-              const active = pathname === href || aliases?.includes(pathname);
+            {items.map(({ title: label, href, icon, aliases, external }) => {
+              const active =
+                !external && (pathname === href || aliases?.includes(pathname));
               return (
                 <a
                   key={href}
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  onClick={(event) => follow(event, href)}
+                  onClick={external ? undefined : (event) => follow(event, href)}
                   className={cn(
                     buttonVariants({ variant: "ghost" }),
                     "h-10 shrink-0 justify-start gap-2.5 rounded-xl px-3 md:h-9",
@@ -103,6 +107,12 @@ export function SideNavLayout({
                 >
                   {icon}
                   {label}
+                  {external && (
+                    <ArrowRightUpLinear
+                      size={14}
+                      className="ml-auto shrink-0 opacity-60"
+                    />
+                  )}
                 </a>
               );
             })}
