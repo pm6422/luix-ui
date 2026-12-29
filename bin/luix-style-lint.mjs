@@ -43,6 +43,54 @@ const RULES = [
   },
 ];
 
+const TAG_RULE = {
+  id: "own-corners",
+  message:
+    "Use the default corners of @luixtech/ui for input fields and buttons (rounded-full and rounded-*-none are allowed).",
+};
+const TAG_EXTS = new Set([".tsx", ".jsx"]);
+const TAG_RE = /<(?:Input|SelectTrigger|Textarea|Button|LoadingButton)(?=[\s/>])/g;
+const CORNER_RE =
+  /(?<![\w-])rounded(?:-(?:[trblse]|[tb][lr]|[se][se]))?(?:-(?:xs|sm|md|lg|xl|\dxl|\[[^\]]*\]))?(?![\w-])/g;
+
+/** The index after the string, comment or bracket that starts at i, or i + 1 for other characters. */
+function skip(text, i) {
+  const char = text[i];
+  if (char === '"' || char === "'" || char === "`") {
+    for (i++; i < text.length && text[i] !== char; ) {
+      if (text[i] === "\\") i += 2;
+      else if (char === "`" && text.startsWith("${", i)) i = skip(text, i + 1);
+      else i++;
+    }
+    return i + 1;
+  }
+  if (text.startsWith("/*", i)) {
+    const end = text.indexOf("*/", i + 2);
+    return end < 0 ? text.length : end + 2;
+  }
+  if (text.startsWith("//", i)) {
+    const end = text.indexOf("\n", i);
+    return end < 0 ? text.length : end;
+  }
+  if (char === "{") {
+    for (i++; i < text.length && text[i] !== "}"; ) i = skip(text, i);
+    return i + 1;
+  }
+  return i + 1;
+}
+
+/** The own className of the tag whose attributes start at i, not those of elements in its attributes. */
+function findClassName(text, i) {
+  while (i < text.length && text[i] !== ">") {
+    if (/\s/.test(text[i - 1]) && text.startsWith("className=", i)) {
+      const start = i + "className=".length;
+      return { start, value: text.slice(start, skip(text, start)) };
+    }
+    i = skip(text, i);
+  }
+  return null;
+}
+
 function walk(dir, files = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
@@ -92,6 +140,24 @@ for (const file of files) {
         });
       }
     });
+  }
+
+  if (!TAG_EXTS.has(ext)) continue;
+  for (const tag of content.matchAll(TAG_RE)) {
+    const className = findClassName(content, tag.index + tag[0].length);
+    if (!className) continue;
+    for (const corner of className.value.matchAll(CORNER_RE)) {
+      const idx =
+        content.slice(0, className.start + corner.index).split("\n").length - 1;
+      if (lines[idx].includes("luix-style-ignore")) continue;
+      violations.push({
+        file: rel,
+        line: idx + 1,
+        rule: TAG_RULE.id,
+        matches: [corner[0]],
+        message: TAG_RULE.message,
+      });
+    }
   }
 }
 

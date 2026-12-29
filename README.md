@@ -65,6 +65,14 @@ import { UILocaleProvider, resolveUILocale } from "@luixtech/ui";
 </UILocaleProvider>
 ```
 
+## Style check
+
+`luix-style-lint [directory]` (default `src`) reports colors outside the design tokens, and input fields and buttons with their own corners instead of the default ones. `--warn` only lists them. A line with `luix-style-ignore` is skipped, and so is a file with it at the top.
+
+```json
+"lint:style": "luix-style-lint"
+```
+
 ## Included Modules
 
 - **Theme & Feedback**: `ThemeProvider`, `useTheme`, `Toaster`, `InlineLoading`, `RouteLoading`
