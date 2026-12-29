@@ -85,7 +85,7 @@ export function DataTablePagination<TData>({
             aria-label={locale.firstPage}
             variant="ghost"
             size="icon"
-            className="hidden h-8 w-8 lg:flex rounded-lg bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
+            className="hidden h-8 w-8 lg:flex bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
             onClick={() => table.setPageIndex(0)}
             disabled={!table.getCanPreviousPage()}
           >
@@ -95,7 +95,7 @@ export function DataTablePagination<TData>({
             aria-label={locale.previousPage}
             variant="ghost"
             size="icon"
-            className="h-8 w-8 rounded-lg bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
+            className="h-8 w-8 bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
@@ -105,7 +105,7 @@ export function DataTablePagination<TData>({
             aria-label={locale.nextPage}
             variant="ghost"
             size="icon"
-            className="h-8 w-8 rounded-lg bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
+            className="h-8 w-8 bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
@@ -115,7 +115,7 @@ export function DataTablePagination<TData>({
             aria-label={locale.lastPage}
             variant="ghost"
             size="icon"
-            className="hidden h-8 w-8 lg:flex rounded-lg bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
+            className="hidden h-8 w-8 lg:flex bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
             onClick={() => table.setPageIndex(table.getPageCount() - 1)}
             disabled={!table.getCanNextPage()}
           >

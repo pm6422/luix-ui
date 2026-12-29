@@ -198,7 +198,7 @@ export function LocalSignInCard({
             <LoadingButton
               type="submit"
               loading={submitting}
-              className="h-11 w-full rounded-xl text-sm font-semibold"
+              className="h-11 w-full text-sm font-semibold"
             >
               {locale.submitLabel}
             </LoadingButton>

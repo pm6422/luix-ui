@@ -32,7 +32,7 @@ export function DataTableViewOptions<TData>({
           variant="ghost"
           size="sm"
           className={cn(
-            "hidden h-8 md:flex px-2.5 gap-1.5 text-xs font-medium rounded-lg bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer",
+            "hidden h-8 md:flex px-2.5 gap-1.5 text-xs font-medium bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer",
             className,
           )}
         >

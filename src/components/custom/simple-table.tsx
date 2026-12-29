@@ -207,7 +207,7 @@ export function SimpleTable<T>({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={resolvedSearchPlaceholder}
-                className="h-8 pl-8 pr-7 text-xs rounded-lg"
+                className="h-8 pl-8 pr-7 text-xs"
               />
               {query && (
                 <button
@@ -234,7 +234,7 @@ export function SimpleTable<T>({
                   size="sm"
                   onClick={onRefresh}
                   aria-label={resolvedRefreshLabel}
-                  className="group h-8 w-8 p-0 rounded-lg bg-muted/35 text-muted-foreground hover:bg-muted/65 hover:text-foreground active:scale-95 transition-all"
+                  className="group h-8 w-8 p-0 bg-muted/35 text-muted-foreground hover:bg-muted/65 hover:text-foreground active:scale-95 transition-all"
                 >
                   <RefreshLinear
                     size={15}
@@ -410,7 +410,7 @@ export function SimpleTable<T>({
               size="xs"
               disabled={activePage <= 0}
               onClick={() => setPage(activePage - 1)}
-              className="h-7 w-7 p-0 rounded-lg bg-muted/35 text-muted-foreground hover:bg-muted/65 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
+              className="h-7 w-7 p-0 bg-muted/35 text-muted-foreground hover:bg-muted/65 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
               aria-label={resolvedPrevLabel}
             >
               <AltArrowLeftLinear size={14} />
@@ -424,7 +424,7 @@ export function SimpleTable<T>({
               size="xs"
               disabled={activePage >= totalPages - 1}
               onClick={() => setPage(activePage + 1)}
-              className="h-7 w-7 p-0 rounded-lg bg-muted/35 text-muted-foreground hover:bg-muted/65 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
+              className="h-7 w-7 p-0 bg-muted/35 text-muted-foreground hover:bg-muted/65 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
               aria-label={resolvedNextLabel}
             >
               <AltArrowRightLinear size={14} />

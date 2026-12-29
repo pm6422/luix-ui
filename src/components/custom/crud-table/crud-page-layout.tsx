@@ -228,7 +228,7 @@ export function CrudPageLayout<TData>({
                             variant="ghost"
                             size="icon"
                             disabled={isBatchUpdatingStatus}
-                            className="h-8 w-8 rounded-lg bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer"
+                            className="h-8 w-8 bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer"
                           >
                             <CheckCircleBoldDuotone
                               size={16}
@@ -269,7 +269,7 @@ export function CrudPageLayout<TData>({
                         size="sm"
                         disabled={isBatchDeleting}
                         onClick={handleOpenDeleteConfirm}
-                        className="h-8 px-2.5 text-xs font-semibold gap-1.5 rounded-lg cursor-pointer"
+                        className="h-8 px-2.5 text-xs font-semibold gap-1.5 cursor-pointer"
                       >
                         <TrashBin2BoldDuotone size={15} />
                         <span className="tabular-nums">
@@ -298,7 +298,7 @@ export function CrudPageLayout<TData>({
               variant="ghost"
               size="sm"
               onClick={onRefresh}
-              className="group h-8 px-2.5 gap-1.5 text-xs font-medium rounded-lg bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer"
+              className="group h-8 px-2.5 gap-1.5 text-xs font-medium bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer"
             >
               <RefreshLinear
                 size={14}
@@ -322,7 +322,7 @@ export function CrudPageLayout<TData>({
                   type="button"
                   variant="ghost"
                   size="sm"
-                  className="h-8 px-2.5 gap-1.5 text-xs font-medium rounded-lg bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer"
+                  className="h-8 px-2.5 gap-1.5 text-xs font-medium bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer"
                 >
                   <MenuDotsBoldDuotone size={15} />
                   {resolvedMoreLabel}

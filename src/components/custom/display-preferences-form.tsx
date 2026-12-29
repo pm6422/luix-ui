@@ -206,7 +206,7 @@ export function DisplayPreferencesForm({
           <LoadingButton
             type="submit"
             loading={saving}
-            className="w-full sm:w-auto rounded-xl"
+            className="w-full sm:w-auto"
           >
             {saving ? resolvedSavingLabel : resolvedSaveLabel}
           </LoadingButton>

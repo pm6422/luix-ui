@@ -46,7 +46,7 @@ export function CrudTableToolbar<TData>({
           />
           <Input
             placeholder={searchPlaceholder ?? locale.searchPlaceholder}
-            className="pl-9 h-9 text-xs w-full rounded-xl bg-background/50 border-muted-foreground/20 focus-within:border-primary/40 transition-all shadow-inner"
+            className="pl-9 h-9 text-xs w-full"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             onKeyDown={(e) => {

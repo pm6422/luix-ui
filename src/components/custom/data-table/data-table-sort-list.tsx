@@ -79,8 +79,8 @@ export function DataTableSortList<TData>({
           variant="ghost"
           className={
             sorting.length > 0
-              ? "h-8 px-2.5 gap-1.5 text-xs font-medium rounded-lg bg-muted/65 text-foreground hover:bg-muted/80 active:scale-95 transition-all cursor-pointer"
-              : "h-8 px-2.5 gap-1.5 text-xs font-medium rounded-lg bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer"
+              ? "h-8 px-2.5 gap-1.5 text-xs font-medium bg-muted/65 text-foreground hover:bg-muted/80 active:scale-95 transition-all cursor-pointer"
+              : "h-8 px-2.5 gap-1.5 text-xs font-medium bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer"
           }
         >
           <SortFromTopToBottomBoldDuotone size={16} className="text-muted-foreground" />
