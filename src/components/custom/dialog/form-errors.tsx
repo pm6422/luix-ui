@@ -61,26 +61,24 @@ const FormErrors = <T extends FieldValues>({
 
   return (
     <div
+      role="alert"
       className={cn(
-        "p-2.5 rounded-xl bg-destructive/5 border border-destructive/20 animate-in fade-in slide-in-from-top-2 duration-300",
+        "flex items-start gap-2.5 rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 animate-in fade-in slide-in-from-top-2 duration-300",
         className,
       )}
     >
-      <div className="flex items-center gap-2 mb-1.5 text-destructive">
-        <DangerTriangleBoldDuotone size={18} className="shrink-0" />
-        <h5 className="text-xs font-bold uppercase tracking-wider">{resolvedTitle}</h5>
-      </div>
-
-      <div className="space-y-1.5 ml-1">
-        {errorMessages.map((msg, index) => (
-          <div
-            key={index}
-            className="flex items-center gap-2 text-xs font-medium text-destructive/90 group"
-          >
-            <div className="size-1 rounded-full bg-destructive/40 shrink-0 group-hover:bg-destructive transition-colors" />
-            <span className="leading-tight">{msg}</span>
-          </div>
-        ))}
+      <DangerTriangleBoldDuotone size={18} className="shrink-0 text-destructive" />
+      <div className="min-w-0 flex-1 space-y-1">
+        <h5 className="text-sm font-semibold leading-[18px] text-foreground">
+          {resolvedTitle}
+        </h5>
+        <ul className="list-disc space-y-0.5 pl-4 text-xs leading-relaxed text-foreground/80 marker:text-destructive">
+          {errorMessages.map((msg, index) => (
+            <li key={index} className="break-words">
+              {msg}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

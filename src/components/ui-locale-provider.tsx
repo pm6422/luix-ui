@@ -268,7 +268,7 @@ export const enLocale: UILocale = {
       "Sign-in failed. Please try again or contact an administrator.",
   },
   formErrors: {
-    title: "Validation Errors",
+    title: "Please fix the following errors",
     required: (field) => `${field} is required`,
   },
   formDialog: {
@@ -443,7 +443,7 @@ export const zhCNLocale: UILocale = {
     authenticationFailed: "登录失败，请重试或联系管理员。",
   },
   formErrors: {
-    title: "校验错误",
+    title: "请修正以下错误",
     required: (field) => `${field}为必填项`,
   },
   formDialog: {
@@ -568,6 +568,13 @@ function mergeLocale(base: UILocale, overrides?: UILocaleOverrides): UILocale {
 }
 
 const UILocaleContext = createContext<UILocale>(enLocale);
+const UILocaleTagContext = createContext<string | undefined>(undefined);
+
+function readDocumentLang(): string | undefined {
+  if (typeof document === "undefined") return undefined;
+  const lang = document.documentElement.lang.trim();
+  return lang || undefined;
+}
 
 export interface UILocaleProviderProps {
   /** Built-in locale tag ("en" | "zh-CN"), full UILocale, or partial overrides merged onto English defaults. */
@@ -585,14 +592,21 @@ export function UILocaleProvider({
     }
     return mergeLocale(enLocale, locale);
   }, [locale]);
+  const tag = typeof locale === "string" ? locale : undefined;
 
   return (
     <UILocaleContext.Provider value={value}>
-      {children}
+      <UILocaleTagContext.Provider value={tag}>
+        {children}
+      </UILocaleTagContext.Provider>
     </UILocaleContext.Provider>
   );
 }
 
 export function useUILocale(): UILocale {
   return useContext(UILocaleContext);
+}
+
+export function useUILocaleTag(): string | undefined {
+  return useContext(UILocaleTagContext) ?? readDocumentLang();
 }
