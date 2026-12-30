@@ -1,10 +1,12 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/custom/form-field/controls";
+import { EmptyState, type EmptyStateProps } from "@/components/custom/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 import { CloseCircleIcon as CloseCircleBold } from "@solar-icons/react/bold";
+import { InboxIcon as InboxBoldDuotone } from "@solar-icons/react/bold-duotone";
 import {
   AltArrowDownIcon as AltArrowDownLinear,
   AltArrowLeftIcon as AltArrowLeftLinear,
@@ -63,6 +65,7 @@ export interface SimpleTableProps<T> {
   renderMobileCard?: (row: T) => ReactNode;
   emptyText?: string;
   emptyAction?: ReactNode;
+  emptyIcon?: EmptyStateProps["icon"];
   onRowClick?: (row: T) => void;
   className?: string;
 }
@@ -92,6 +95,7 @@ export function SimpleTable<T>({
   renderMobileCard,
   emptyText,
   emptyAction,
+  emptyIcon = InboxBoldDuotone,
   onRowClick,
   className,
 }: SimpleTableProps<T>) {
@@ -265,10 +269,9 @@ export function SimpleTable<T>({
               </div>
             ))
           ) : pageRows.length === 0 ? (
-            <div className="rounded-xl border border-border/50 bg-card/40 py-10 px-4 text-center space-y-2">
-              <p className="text-xs text-muted-foreground">{resolvedEmptyText}</p>
-              {emptyAction}
-            </div>
+            <EmptyState icon={emptyIcon} action={emptyAction}>
+              {resolvedEmptyText}
+            </EmptyState>
           ) : (
             pageRows.map((row) => (
               <div
@@ -355,16 +358,10 @@ export function SimpleTable<T>({
                 ))
               ) : pageRows.length === 0 ? (
                 <tr>
-                  <td
-                    colSpan={columns.length}
-                    className="px-4 py-12 text-center"
-                  >
-                    <div className="flex flex-col items-center gap-2">
-                      <p className="text-xs text-muted-foreground">
-                        {resolvedEmptyText}
-                      </p>
-                      {emptyAction}
-                    </div>
+                  <td colSpan={columns.length}>
+                    <EmptyState icon={emptyIcon} action={emptyAction}>
+                      {resolvedEmptyText}
+                    </EmptyState>
                   </td>
                 </tr>
               ) : (

@@ -118,6 +118,7 @@ export {
   AuthErrorBanner,
   type AuthErrorBannerProps,
 } from "@/components/custom/auth-error-banner";
+export { EmptyState, type EmptyStateProps } from "@/components/custom/empty-state";
 export {
   Notice,
   type NoticeProps,

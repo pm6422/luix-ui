@@ -2,6 +2,8 @@ import { flexRender } from "@tanstack/react-table";
 import type * as React from "react";
 
 import { DataTablePagination } from "./data-table-pagination";
+import { InboxIcon as InboxBoldDuotone } from "@solar-icons/react/bold-duotone";
+import { EmptyState } from "@/components/custom/empty-state";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
@@ -82,9 +84,11 @@ export function DataTable<TData>({
               <TableRow>
                 <TableCell
                   colSpan={table.getAllColumns().length}
-                  className="h-24 text-center text-muted-foreground/60 font-bold"
+                  className="whitespace-normal"
                 >
-                  {emptyText ?? locale.noResults}
+                  <EmptyState icon={InboxBoldDuotone}>
+                    {emptyText ?? locale.noResults}
+                  </EmptyState>
                 </TableCell>
               </TableRow>
             )}
