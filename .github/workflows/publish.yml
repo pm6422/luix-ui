@@ -32,6 +32,8 @@ jobs:
 
       - name: Notify ntfy on Success
         if: success()
+        # A failed notification must not mark a published version as failed.
+        continue-on-error: true
         env:
           NTFY_CI_URL: ${{ secrets.NTFY_CI_URL }}
         run: |
@@ -54,6 +56,7 @@ jobs:
 
       - name: Notify ntfy on Failure
         if: failure()
+        continue-on-error: true
         env:
           NTFY_CI_URL: ${{ secrets.NTFY_CI_URL }}
         run: |
