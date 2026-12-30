@@ -73,6 +73,7 @@ export {
 } from "@/components/custom/account-identity-card";
 export {
   AccountAppearance,
+  type AccountAppearanceProps,
   AccountHubPreferences,
   AccountSettingsLayout,
   type AccountHubPreferencesProps,
@@ -137,6 +138,13 @@ export {
   PageHeader,
   type PageHeaderProps,
 } from "@/components/custom/page-header";
+export {
+  CheckboxCards,
+  RadioCards,
+  type CheckboxCardsProps,
+  type ChoiceCardOption,
+  type RadioCardsProps,
+} from "@/components/custom/choice-cards";
 export {
   ThemeAppearancePicker,
   type ThemeAppearancePickerProps,

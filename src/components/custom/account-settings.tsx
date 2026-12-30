@@ -10,7 +10,10 @@ import {
   SideNavSection,
   type SideNavItem,
 } from "@/components/custom/side-nav-layout";
-import { ThemeAppearancePicker } from "@/components/custom/theme-appearance-picker";
+import {
+  ThemeAppearancePicker,
+  type ThemeAppearancePickerProps,
+} from "@/components/custom/theme-appearance-picker";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { leavePage } from "@/lib/leave-page";
 import { accountCenterUrl } from "@/lib/sign-in-url";
@@ -102,8 +105,13 @@ export function AccountSettingsLayout({
   );
 }
 
+export interface AccountAppearanceProps {
+  /** The look of the theme picker, see `ThemeAppearancePicker`. */
+  themePicker?: ThemeAppearancePickerProps["variant"];
+}
+
 /** The page `/account/appearance`, inside an `AccountSettingsLayout`. */
-export function AccountAppearance() {
+export function AccountAppearance({ themePicker }: AccountAppearanceProps) {
   const locale = useUILocale().accountSettings;
   const { onNavigate: navigate } = useAccountContext();
 
@@ -113,7 +121,7 @@ export function AccountAppearance() {
       description={locale.appearanceDescription}
       onBack={() => navigate("/account")}
     >
-      <ThemeAppearancePicker />
+      <ThemeAppearancePicker variant={themePicker} />
     </SideNavSection>
   );
 }

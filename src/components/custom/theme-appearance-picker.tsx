@@ -1,6 +1,12 @@
 import type { ReactNode } from "react";
 import { CheckCircleIcon as CheckCircleBold } from "@solar-icons/react/bold";
+import {
+  choiceCardClass,
+  choiceMarkClass,
+  choiceTitleClass,
+} from "@/components/custom/choice-cards";
 import { useTheme, type Theme } from "@/components/theme-provider";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +18,8 @@ export interface ThemeAppearancePickerProps {
     light?: string;
     system?: string;
   };
+  /** `cards` looks like `RadioCards`; `framed` has a border around the selected preview. */
+  variant?: "framed" | "cards";
   className?: string;
 }
 
@@ -77,6 +85,7 @@ export function ThemeAppearancePicker({
   title,
   description,
   labels,
+  variant = "framed",
   className,
 }: ThemeAppearancePickerProps) {
   const { theme, setTheme } = useTheme();
@@ -88,6 +97,52 @@ export function ThemeAppearancePicker({
     light: labels?.light ?? locale.light,
     system: labels?.system ?? locale.system,
   };
+
+  if (variant === "cards") {
+    return (
+      <div className={cn("space-y-3", className)}>
+        <div className="space-y-0.5">
+          {resolvedTitle && (
+            <div className="text-sm font-bold text-foreground">{resolvedTitle}</div>
+          )}
+          {resolvedDescription && (
+            <p className="text-xs text-muted-foreground">{resolvedDescription}</p>
+          )}
+        </div>
+        <RadioGroup
+          value={theme}
+          onValueChange={(next) => setTheme(next as Theme)}
+          aria-label={resolvedTitle}
+          className="max-w-lg grid-cols-3 gap-2 sm:gap-2.5"
+        >
+          {THEME_OPTIONS.map((option) => {
+            const isSelected = theme === option.value;
+            return (
+              <label
+                key={option.value}
+                // The halves of the "system" preview must not get the margin of `space-y`.
+                className={cn(
+                  "block p-2 sm:p-2.5 [&_.absolute]:m-0",
+                  choiceCardClass(isSelected),
+                )}
+              >
+                {option.renderMockup()}
+                <span className="mt-2.5 flex items-center gap-2 px-0.5">
+                  <RadioGroupItem
+                    value={option.value}
+                    className={cn(choiceMarkClass, "mt-0")}
+                  />
+                  <span className={cn("truncate text-xs", choiceTitleClass(isSelected))}>
+                    {optionLabels[option.value]}
+                  </span>
+                </span>
+              </label>
+            );
+          })}
+        </RadioGroup>
+      </div>
+    );
+  }
 
   return (
     <div className={cn("space-y-2", className)}>
