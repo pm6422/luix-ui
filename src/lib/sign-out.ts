@@ -1,3 +1,4 @@
+import { leavePage } from "@/lib/leave-page";
 import { skipNextSilentSignIn } from "@/hooks/use-silent-sign-in";
 import {
   accountCenterUrl,
@@ -7,12 +8,14 @@ import {
 
 /** Signs out with a form, because the identity provider may answer with a redirect to its own page. */
 export function signOut(): void {
-  skipNextSilentSignIn();
-  const form = document.createElement("form");
-  form.method = "POST";
-  form.action = "/api/auth/logout";
-  document.body.appendChild(form);
-  form.submit();
+  leavePage(() => {
+    skipNextSilentSignIn();
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = "/api/auth/logout";
+    document.body.appendChild(form);
+    form.submit();
+  });
 }
 
 /**
@@ -23,7 +26,7 @@ export function accountSwitcher(
   loginUrl: string | null,
 ): (() => void) | undefined {
   if (!loginUrl) return undefined;
-  return () => window.location.assign(switchAccountUrl(loginUrl));
+  return () => leavePage(switchAccountUrl(loginUrl));
 }
 
 /**
@@ -37,6 +40,6 @@ export function accountCenterOpener(
   if (!oidcOrigin?.trim()) return undefined;
   return () => {
     const url = accountCenterUrl(oidcOrigin, { section });
-    if (url) window.location.assign(url);
+    if (url) leavePage(url);
   };
 }

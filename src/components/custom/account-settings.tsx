@@ -12,6 +12,7 @@ import {
 } from "@/components/custom/side-nav-layout";
 import { ThemeAppearancePicker } from "@/components/custom/theme-appearance-picker";
 import { useUILocale } from "@/components/ui-locale-provider";
+import { leavePage } from "@/lib/leave-page";
 import { accountCenterUrl } from "@/lib/sign-in-url";
 
 interface AccountContextValue {
@@ -157,7 +158,7 @@ export function AccountHubPreferences({
           icon={<ShieldKeyholeBoldDuotone size={18} />}
           onClick={() => {
             const url = accountCenterUrl(resolvedOrigin);
-            if (url) window.location.assign(url);
+            if (url) leavePage(url);
           }}
         />
       )}

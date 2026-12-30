@@ -11,6 +11,7 @@ export {
   accountSwitcher,
   signOut,
 } from "@/lib/sign-out";
+export { leavePage } from "@/lib/leave-page";
 export { copyText } from "@/lib/clipboard";
 export { useSession, type Session } from "@/hooks/use-session";
 export { usePendingNavigation, type PendingNavigation } from "@/hooks/use-pending-navigation";

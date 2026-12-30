@@ -76,7 +76,7 @@ import { UILocaleProvider, resolveUILocale } from "@luixtech/ui";
 ## Included Modules
 
 - **Theme & Feedback**: `ThemeProvider`, `useTheme`, `Toaster`, `InlineLoading`, `RouteLoading`
-- **Sign-in & Account**: `useSession` (current user, sign-in settings, end of the session, silent sign-in), `useSilentSignIn`, `usePendingNavigation` (loading state of sign-in links; hides the page first in apps on the iOS home screen), `signInUrl`, `signOut`, `accountSwitcher`, `AuthErrorBanner`, `ServerUnreachable`, `LocalSignInCard`, `AccountMenu`, `AccountSettingsLayout`, `AccountAppearance`, `AccountHubPreferences`, `DisplayPreferencesForm`
+- **Sign-in & Account**: `useSession` (current user, sign-in settings, end of the session, silent sign-in), `useSilentSignIn`, `usePendingNavigation` (loading state of sign-in links; hides the page first in apps on the iOS home screen), `leavePage` (leaves for another site with the same fade), `signInUrl`, `signOut`, `accountSwitcher`, `AuthErrorBanner`, `ServerUnreachable`, `LocalSignInCard`, `AccountMenu`, `AccountSettingsLayout`, `AccountAppearance`, `AccountHubPreferences`, `DisplayPreferencesForm`
 - **Helpers**: `copyText` (returns whether it worked), `getErrorMessage(err, fallback?)`, `formatDateTime`, `formatUserTime(value, user, mode?)`
 - **Dialogs**: `BaseDialog`, `FormDialog`, `FormErrors`, `ConfirmDialog`, `ConfirmPopover`
 - **Forms**: `LoadingButton`, `NumericStepperInput`, `MultiSelect`, `RequiredFormLabel`, `FormFieldInput`, `FormFieldSelect`, `FormFieldSwitch`, `FormFieldCombobox`, `FormFieldMultiSelect`

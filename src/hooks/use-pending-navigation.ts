@@ -1,10 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { isIOSStandalone } from "@/lib/ios-standalone";
-
-/** Slightly longer than the fade in tokens.css, so that the page is fully hidden before leaving. */
-const FADE_MS = 200;
-/** Makes the page usable again if the navigation was cancelled, as no event reports that. */
-const RESTORE_MS = 10_000;
+import { cancelLeaving, leavePage, RESTORE_MS } from "@/lib/leave-page";
 
 export interface PendingNavigation {
   /** Stays false in an app on the iOS home screen, where the whole page is hidden instead. */
@@ -12,17 +8,11 @@ export interface PendingNavigation {
   onNavigate: (event: MouseEvent<HTMLAnchorElement>) => void;
 }
 
-function setPageHidden(hidden: boolean): void {
-  document.documentElement.toggleAttribute("data-leaving", hidden);
-}
-
 /**
  * Tracks a full-page link navigation so Sign In links can show immediate loading feedback
  * and prevent double clicks, while resetting cleanly when returning via browser Back / bfcache.
  *
- * In an app on the iOS home screen, iOS adds browser bars as soon as the sign-in leaves the site,
- * while the old page is still visible. Its height and safe areas change and its content would jump,
- * so there the page fades out before it is left.
+ * In an app on the iOS home screen the page fades out instead, see `leavePage`.
  */
 export function usePendingNavigation(): PendingNavigation {
   const [pending, setPending] = useState(false);
@@ -32,7 +22,6 @@ export function usePendingNavigation(): PendingNavigation {
   const reset = useCallback(() => {
     window.clearTimeout(timer.current);
     leaving.current = false;
-    setPageHidden(false);
     setPending(false);
   }, []);
 
@@ -41,7 +30,7 @@ export function usePendingNavigation(): PendingNavigation {
     return () => {
       window.removeEventListener("pageshow", reset);
       window.clearTimeout(timer.current);
-      if (leaving.current) setPageHidden(false);
+      if (leaving.current) cancelLeaving();
       leaving.current = false;
     };
   }, [reset]);
@@ -63,18 +52,13 @@ export function usePendingNavigation(): PendingNavigation {
         return;
       }
       leaving.current = true;
-      if (!isIOSStandalone()) {
+      timer.current = window.setTimeout(reset, RESTORE_MS);
+      if (isIOSStandalone()) {
+        event.preventDefault();
+        leavePage(event.currentTarget.href);
+      } else {
         setPending(true);
-        timer.current = window.setTimeout(reset, RESTORE_MS);
-        return;
       }
-      event.preventDefault();
-      const { href } = event.currentTarget;
-      setPageHidden(true);
-      timer.current = window.setTimeout(() => {
-        timer.current = window.setTimeout(reset, RESTORE_MS);
-        window.location.assign(href);
-      }, FADE_MS);
     },
     [reset],
   );
