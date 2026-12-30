@@ -14,7 +14,7 @@ export interface LoadingButtonProps
 
 const LoadingDots = () => (
   <span
-    className="relative ml-1.5 inline-flex items-center justify-center gap-0.5"
+    className="relative inline-flex items-center justify-center gap-0.5"
     aria-hidden="true"
   >
     {[0, 1, 2].map((i) => (
@@ -53,7 +53,8 @@ const LoadingButton = React.forwardRef<HTMLButtonElement, LoadingButtonProps>(
         aria-busy={loading || undefined}
         {...props}
       >
-        <span className="inline-flex items-center">
+        {/* The gap of the button, which only applies to its direct children. */}
+        <span className="inline-flex items-center gap-[inherit]">
           <Slottable>{children}</Slottable>
           {loading && <LoadingDots />}
         </span>
