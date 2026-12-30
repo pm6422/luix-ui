@@ -54,12 +54,10 @@ const SELECTED_CLASSES: Record<ChoiceCardTone, string> = {
   rose: "bg-rose-500/15 dark:bg-rose-500/20",
 };
 
-const BLUE_MARK =
-  "data-[state=checked]:border-blue-500 data-[state=checked]:bg-blue-500 dark:data-[state=checked]:bg-blue-500";
-
+// Blue is the default of `Checkbox` and `RadioGroupItem`.
 const MARK_CLASSES: Record<ChoiceCardTone, string> = {
-  neutral: BLUE_MARK,
-  blue: BLUE_MARK,
+  neutral: "",
+  blue: "",
   emerald:
     "data-[state=checked]:border-emerald-500 data-[state=checked]:bg-emerald-500 dark:data-[state=checked]:bg-emerald-500",
   amber:
@@ -70,7 +68,7 @@ const MARK_CLASSES: Record<ChoiceCardTone, string> = {
 /** The dot or check mark; the default blue is the same in all apps, not the brand colour of one. */
 export function choiceMarkClass(tone: ChoiceCardTone = "neutral") {
   return cn(
-    "mt-0.5 cursor-pointer border-foreground/30 shadow-none data-[state=checked]:text-white [&_svg.lucide-circle]:fill-white",
+    "mt-0.5 cursor-pointer border-foreground/30 shadow-none",
     MARK_CLASSES[tone],
   );
 }

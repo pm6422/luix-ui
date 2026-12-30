@@ -1,6 +1,6 @@
 import { type CrudColumn } from "@/lib/table-features";
+import { CheckIcon } from "lucide-react";
 import {
-  CheckSquareIcon as CheckSquareBoldDuotone,
   CloseCircleIcon as CloseCircleBoldDuotone,
 } from "@solar-icons/react/bold-duotone";
 import { AddCircleIcon as AddCircleLinear } from "@solar-icons/react/linear";
@@ -168,13 +168,13 @@ export function DataTableFacetedFilter<TData, TValue>({
                   >
                     <div
                       className={cn(
-                        "flex h-4 w-4 items-center justify-center rounded-sm border border-primary/40",
+                        "flex h-4 w-4 items-center justify-center rounded-[4px] border",
                         isSelected
-                          ? "bg-primary text-primary-foreground border-primary"
-                          : "opacity-50"
+                          ? "border-blue-500 bg-blue-500"
+                          : "border-input dark:bg-input/30",
                       )}
                     >
-                      {isSelected && <CheckSquareBoldDuotone size={13} />}
+                      {isSelected && <CheckIcon className="size-3.5 text-white" />}
                     </div>
                     {option.icon && (
                       <option.icon className="mr-1 h-3.5 w-3.5 text-muted-foreground" />

@@ -295,18 +295,16 @@ const MultiSelect: React.ForwardRefRenderFunction<
                   >
                     <div
                       className={cn(
-                        "mr-2 flex size-4 items-center justify-center rounded-sm border border-primary",
+                        "mr-2 flex size-4 items-center justify-center rounded-[4px] border",
                         isSelected
-                          ? "bg-primary dark:bg-primary"
-                          : "opacity-50 dark:opacity-70",
+                          ? "border-blue-500 bg-blue-500"
+                          : "border-input dark:bg-input/30",
                       )}
                     >
                       <Check
                         className={cn(
-                          "size-4",
-                          isSelected
-                            ? "text-white dark:text-primary-foreground"
-                            : "text-transparent",
+                          "size-3.5",
+                          isSelected ? "text-white" : "text-transparent",
                         )}
                       />
                     </div>

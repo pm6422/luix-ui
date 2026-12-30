@@ -123,7 +123,7 @@ const ComboboxFormField = <TFieldValues extends FieldValues>({
                           {option.label}
                           <CheckCircleBoldDuotone
                             className={cn(
-                              "ml-auto size-4 text-primary",
+                              "ml-auto size-4 text-blue-500",
                               field.value === option.value
                                 ? "opacity-100"
                                 : "opacity-0",
