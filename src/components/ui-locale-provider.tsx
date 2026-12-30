@@ -14,6 +14,11 @@ export interface UILocale {
   backButton: {
     label: string;
   };
+  copyButton: {
+    label: string;
+    copied: string;
+    failed: string;
+  };
   dialog: {
     close: string;
   };
@@ -200,6 +205,11 @@ export const enLocale: UILocale = {
   backButton: {
     label: "Back",
   },
+  copyButton: {
+    label: "Copy",
+    copied: "Copied to clipboard",
+    failed: "Copy failed. Please copy manually.",
+  },
   dialog: {
     close: "Close",
   },
@@ -376,6 +386,11 @@ export const zhCNLocale: UILocale = {
   },
   backButton: {
     label: "返回",
+  },
+  copyButton: {
+    label: "复制",
+    copied: "已复制到剪贴板",
+    failed: "复制失败，请手动复制",
   },
   dialog: {
     close: "关闭",

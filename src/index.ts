@@ -14,6 +14,7 @@ export {
 } from "@/lib/sign-out";
 export { leavePage } from "@/lib/leave-page";
 export { copyText } from "@/lib/clipboard";
+export { useCopied } from "@/hooks/use-copied";
 export { useSession, type Session } from "@/hooks/use-session";
 export { usePendingNavigation, type PendingNavigation } from "@/hooks/use-pending-navigation";
 export { useSilentSignIn } from "@/hooks/use-silent-sign-in";
@@ -118,6 +119,12 @@ export {
   AuthErrorBanner,
   type AuthErrorBannerProps,
 } from "@/components/custom/auth-error-banner";
+export {
+  CopyButton,
+  CopyStatusIcon,
+  type CopyButtonProps,
+  type CopyStatusIconProps,
+} from "@/components/custom/copy-button";
 export { SearchInput, type SearchInputProps } from "@/components/custom/search-input";
 export { EmptyState, type EmptyStateProps } from "@/components/custom/empty-state";
 export {
