@@ -80,7 +80,7 @@ import { UILocaleProvider, resolveUILocale } from "@luixtech/ui";
 - **Helpers**: `copyText` (returns whether it worked), `getErrorMessage(err, fallback?)`, `formatDateTime`, `formatUserTime(value, user, mode?)`
 - **Dialogs**: `BaseDialog`, `FormDialog`, `FormErrors`, `ConfirmDialog`, `ConfirmPopover`
 - **Forms**: `LoadingButton`, `NumericStepperInput`, `MultiSelect`, `RequiredFormLabel`, `FormFieldInput`, `FormFieldSelect`, `FormFieldSwitch`, `FormFieldCombobox`, `FormFieldMultiSelect`
-- **Navigation & Display**: `TopNav`, `MobileNav` (both take the router's `Link` as `linkComponent`), `BackButton`, `DateTimeDisplay`, `DetailCard`, `StatusBadge`, `LuixTechFooter`
+- **Navigation & Display**: `TopNav`, `MobileNav` (both take the router's `Link` as `linkComponent`), `BackButton`, `DateTimeDisplay`, `DetailCard`, `Notice` (message inside a page or dialog; `tone`: `blue` explains, `emerald` success, `amber` warning, `rose` error), `StatusBadge`, `LuixTechFooter`
 - **Data Table & CRUD (`@luixtech/ui/table`)**: `DataTable`, `CrudPageLayout`, `CrudTableToolbar`, `DataTableColumnHeader`, `DataTableFacetedFilter`, `DataTablePagination`, `DataTableRowActions`, `DataTableSortList`, `DataTableViewOptions`, `crudTableFeatures`
 - **Base Primitives (`ui/*`)**: shadcn/ui + Radix primitives (`Button`, `Dialog`, `Input`, `Select`, `Table`, `Tabs`, `Tooltip`, etc.)
 

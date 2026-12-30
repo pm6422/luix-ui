@@ -119,6 +119,11 @@ export {
   type AuthErrorBannerProps,
 } from "@/components/custom/auth-error-banner";
 export {
+  Notice,
+  type NoticeProps,
+  type NoticeTone,
+} from "@/components/custom/notice";
+export {
   BackButton,
   getBackButtonClassName,
   type BackButtonProps,
