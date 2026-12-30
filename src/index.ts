@@ -143,6 +143,7 @@ export {
   RadioCards,
   type CheckboxCardsProps,
   type ChoiceCardOption,
+  type ChoiceCardTone,
   type RadioCardsProps,
 } from "@/components/custom/choice-cards";
 export {

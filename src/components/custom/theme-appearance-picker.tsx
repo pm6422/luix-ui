@@ -61,11 +61,8 @@ const THEME_OPTIONS: Array<{
     value: "system",
     renderMockup: () => (
       <div className="relative w-full space-y-1.5 overflow-hidden rounded-lg p-1 sm:space-y-2 sm:p-1.5 md:p-2">
-        <div className="absolute inset-0 bg-[#ecedef]" />
-        <div
-          className="absolute inset-0 bg-slate-950"
-          style={{ clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}
-        />
+        {/* One layer for both halves, so no light edge shines through next to the dark one. */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom_right,#ecedef_calc(50%-0.5px),var(--color-slate-950)_calc(50%+0.5px))]" />
         <div className="relative space-y-1.5 sm:space-y-2">
           <div className="space-y-1.5 rounded-md bg-white/90 p-1 shadow-xs sm:space-y-2 sm:p-1.5 md:p-2 dark:bg-slate-800/90">
             <div className="h-1.5 w-3/5 rounded-full bg-gray-200 sm:h-2 dark:bg-slate-400" />
@@ -120,21 +117,28 @@ export function ThemeAppearancePicker({
             return (
               <label
                 key={option.value}
-                // The halves of the "system" preview must not get the margin of `space-y`.
+                // The background of the "system" preview must not get the margin of `space-y`.
                 className={cn(
-                  "block p-2 sm:p-2.5 [&_.absolute]:m-0",
+                  "relative block p-2 sm:p-2.5 [&_.absolute]:m-0",
                   choiceCardClass(isSelected),
                 )}
               >
                 {option.renderMockup()}
-                <span className="mt-2.5 flex items-center gap-2 px-0.5">
-                  <RadioGroupItem
-                    value={option.value}
-                    className={cn(choiceMarkClass, "mt-0")}
-                  />
-                  <span className={cn("truncate text-xs", choiceTitleClass(isSelected))}>
-                    {optionLabels[option.value]}
-                  </span>
+                {/* On top of the preview, so its border has to be visible on light and dark. */}
+                <RadioGroupItem
+                  value={option.value}
+                  className={cn(
+                    choiceMarkClass(),
+                    "absolute top-3.5 right-3.5 mt-0 border-slate-400 sm:top-5 sm:right-5",
+                  )}
+                />
+                <span
+                  className={cn(
+                    "mt-2 block truncate text-center text-xs",
+                    choiceTitleClass(isSelected),
+                  )}
+                >
+                  {optionLabels[option.value]}
                 </span>
               </label>
             );

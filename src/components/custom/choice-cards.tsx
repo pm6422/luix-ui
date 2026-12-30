@@ -1,45 +1,89 @@
 import type { ReactNode } from "react";
+import type { BadgeTone } from "@/components/custom/status-badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
+
+/** The same names as for `StatusBadge`. */
+export type ChoiceCardTone = BadgeTone;
 
 export interface ChoiceCardOption<T extends string = string> {
   value: T;
   title: ReactNode;
   description?: ReactNode;
   icon?: ReactNode;
+  /** Overrides the `tone` of the group for this card. */
+  tone?: ChoiceCardTone;
+  /** Overrides the `markTone` of the group for this card. */
+  markTone?: ChoiceCardTone;
 }
 
 interface ChoiceCardsBaseProps<T extends string> {
   options: ReadonlyArray<ChoiceCardOption<T>>;
   ariaLabel: string;
   disabled?: boolean;
+  /** The background of a selected card. Default: `neutral` (grey). */
+  tone?: ChoiceCardTone;
+  /** The colour of the mark of a selected card. Default: the same as `tone`; blue for `neutral`. */
+  markTone?: ChoiceCardTone;
   className?: string;
 }
 
-export interface RadioCardsProps<T extends string> extends ChoiceCardsBaseProps<T> {
+export interface RadioCardsProps<
+  T extends string,
+> extends ChoiceCardsBaseProps<T> {
   /** Empty while nothing is selected. */
   value: T | "";
   onChange: (value: T) => void;
 }
 
-export interface CheckboxCardsProps<T extends string> extends ChoiceCardsBaseProps<T> {
+export interface CheckboxCardsProps<
+  T extends string,
+> extends ChoiceCardsBaseProps<T> {
   value: readonly T[];
   onChange: (value: T[]) => void;
 }
 
 const GRID = "grid grid-cols-1 gap-2.5 sm:grid-cols-2";
 
-/** The dot or check mark; the blue is the same in all apps, not the brand colour of one. */
-export const choiceMarkClass =
-  "mt-0.5 cursor-pointer border-foreground/30 shadow-none data-[state=checked]:border-blue-500 data-[state=checked]:bg-blue-500 data-[state=checked]:text-white dark:data-[state=checked]:bg-blue-500 [&_svg.lucide-circle]:fill-white";
+const SELECTED_CLASSES: Record<ChoiceCardTone, string> = {
+  neutral: "bg-foreground/[0.1]",
+  blue: "bg-blue-500/15 dark:bg-blue-500/20",
+  emerald: "bg-emerald-500/15 dark:bg-emerald-500/20",
+  amber: "bg-amber-500/15 dark:bg-amber-500/20",
+  rose: "bg-rose-500/15 dark:bg-rose-500/20",
+};
+
+const BLUE_MARK =
+  "data-[state=checked]:border-blue-500 data-[state=checked]:bg-blue-500 dark:data-[state=checked]:bg-blue-500";
+
+const MARK_CLASSES: Record<ChoiceCardTone, string> = {
+  neutral: BLUE_MARK,
+  blue: BLUE_MARK,
+  emerald:
+    "data-[state=checked]:border-emerald-500 data-[state=checked]:bg-emerald-500 dark:data-[state=checked]:bg-emerald-500",
+  amber:
+    "data-[state=checked]:border-amber-500 data-[state=checked]:bg-amber-500 dark:data-[state=checked]:bg-amber-500",
+  rose: "data-[state=checked]:border-rose-500 data-[state=checked]:bg-rose-500 dark:data-[state=checked]:bg-rose-500",
+};
+
+/** The dot or check mark; the default blue is the same in all apps, not the brand colour of one. */
+export function choiceMarkClass(tone: ChoiceCardTone = "neutral") {
+  return cn(
+    "mt-0.5 cursor-pointer border-foreground/30 shadow-none data-[state=checked]:text-white [&_svg.lucide-circle]:fill-white",
+    MARK_CLASSES[tone],
+  );
+}
 
 /** The background of a card: no border, a stronger tint when selected. */
-export function choiceCardClass(selected: boolean) {
+export function choiceCardClass(
+  selected: boolean,
+  tone: ChoiceCardTone = "neutral",
+) {
   return cn(
     "group min-w-0 cursor-pointer rounded-xl transition-colors",
     selected
-      ? "bg-foreground/[0.1]"
+      ? SELECTED_CLASSES[tone]
       : "bg-foreground/[0.03] hover:bg-foreground/[0.06]",
   );
 }
@@ -58,18 +102,20 @@ function ChoiceCard({
   option,
   selected,
   disabled,
+  tone,
   children,
 }: {
   option: ChoiceCardOption;
   selected: boolean;
   disabled?: boolean;
+  tone?: ChoiceCardTone;
   children: ReactNode;
 }) {
   return (
     <label
       className={cn(
         "flex items-start gap-3 p-3.5",
-        choiceCardClass(selected),
+        choiceCardClass(selected, tone),
         disabled && "pointer-events-none opacity-60",
       )}
     >
@@ -100,6 +146,8 @@ export function RadioCards<T extends string>({
   onChange,
   ariaLabel,
   disabled,
+  tone,
+  markTone,
   className,
 }: RadioCardsProps<T>) {
   return (
@@ -116,8 +164,14 @@ export function RadioCards<T extends string>({
           option={option}
           selected={option.value === value}
           disabled={disabled}
+          tone={option.tone ?? tone}
         >
-          <RadioGroupItem value={option.value} className={choiceMarkClass} />
+          <RadioGroupItem
+            value={option.value}
+            className={choiceMarkClass(
+              option.markTone ?? markTone ?? option.tone ?? tone,
+            )}
+          />
         </ChoiceCard>
       ))}
     </RadioGroup>
@@ -131,6 +185,8 @@ export function CheckboxCards<T extends string>({
   onChange,
   ariaLabel,
   disabled,
+  tone,
+  markTone,
   className,
 }: CheckboxCardsProps<T>) {
   return (
@@ -143,6 +199,7 @@ export function CheckboxCards<T extends string>({
             option={option}
             selected={selected}
             disabled={disabled}
+            tone={option.tone ?? tone}
           >
             <Checkbox
               checked={selected}
@@ -158,7 +215,9 @@ export function CheckboxCards<T extends string>({
                     ),
                 )
               }
-              className={choiceMarkClass}
+              className={choiceMarkClass(
+                option.markTone ?? markTone ?? option.tone ?? tone,
+              )}
             />
           </ChoiceCard>
         );
