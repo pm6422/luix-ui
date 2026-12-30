@@ -21,6 +21,7 @@ interface Props<TFieldValues extends FieldValues> {
   switchClassName?: string;
   formItemClassName?: string;
   hide?: boolean;
+  hideMessage?: boolean;
 }
 
 const SwitchFormField = <TFieldValues extends FieldValues>({
@@ -34,6 +35,7 @@ const SwitchFormField = <TFieldValues extends FieldValues>({
   switchClassName,
   formItemClassName,
   hide = false,
+  hideMessage = true,
 }: Props<TFieldValues>) =>
   !hide && (
     <FormField
@@ -56,7 +58,7 @@ const SwitchFormField = <TFieldValues extends FieldValues>({
             </FormControl>
             {description && <FormDescription>{description}</FormDescription>}
           </div>
-          <FormMessage />
+          {!hideMessage && <FormMessage />}
         </FormItem>
       )}
     />

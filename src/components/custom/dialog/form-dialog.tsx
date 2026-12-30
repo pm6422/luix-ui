@@ -145,6 +145,7 @@ const FormDialog = <T extends FieldValues>({
       <Form {...form}>
         <form
           id={formId}
+          noValidate
           onSubmit={form.handleSubmit(onSubmit)}
           className="flex flex-col gap-4"
         >
