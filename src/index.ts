@@ -208,6 +208,7 @@ export {
   default as FormDialog,
   type FormDialogProps,
 } from "@/components/custom/dialog/form-dialog";
+export { FormError, type FormErrorProps } from "@/components/custom/dialog/form-error";
 export {
   default as FormErrors,
   type FormErrorsProps,

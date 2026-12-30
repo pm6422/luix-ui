@@ -4,11 +4,8 @@ import {
   FieldValues,
   UseFormReturn,
 } from "react-hook-form";
-import {
-  DangerTriangleIcon as DangerTriangleBoldDuotone,
-} from "@solar-icons/react/bold-duotone";
 import { useUILocale } from "@/components/ui-locale-provider";
-import { cn } from "@/lib/utils";
+import { FormErrorBox } from "./form-error";
 
 export interface FormErrorsProps<T extends FieldValues> {
   form: UseFormReturn<T>;
@@ -60,27 +57,18 @@ const FormErrors = <T extends FieldValues>({
   if (errorMessages.length === 0) return null;
 
   return (
-    <div
-      role="alert"
-      className={cn(
-        "flex items-start gap-2.5 rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 animate-in fade-in slide-in-from-top-2 duration-300",
-        className,
-      )}
-    >
-      <DangerTriangleBoldDuotone size={18} className="shrink-0 text-destructive" />
-      <div className="min-w-0 flex-1 space-y-1">
-        <h5 className="text-sm font-semibold leading-[18px] text-foreground">
-          {resolvedTitle}
-        </h5>
-        <ul className="list-disc space-y-0.5 pl-4 text-xs leading-relaxed text-foreground/80 marker:text-destructive">
-          {errorMessages.map((msg, index) => (
-            <li key={index} className="break-words">
-              {msg}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    <FormErrorBox className={className}>
+      <h5 className="text-sm font-semibold leading-[18px] text-foreground">
+        {resolvedTitle}
+      </h5>
+      <ul className="list-disc space-y-0.5 pl-4 text-xs leading-relaxed text-foreground/80 marker:text-destructive">
+        {errorMessages.map((msg, index) => (
+          <li key={index} className="break-words">
+            {msg}
+          </li>
+        ))}
+      </ul>
+    </FormErrorBox>
   );
 };
 
