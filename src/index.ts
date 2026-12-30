@@ -118,6 +118,7 @@ export {
   AuthErrorBanner,
   type AuthErrorBannerProps,
 } from "@/components/custom/auth-error-banner";
+export { SearchInput, type SearchInputProps } from "@/components/custom/search-input";
 export { EmptyState, type EmptyStateProps } from "@/components/custom/empty-state";
 export {
   Notice,

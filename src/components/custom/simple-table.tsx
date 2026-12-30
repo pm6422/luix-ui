@@ -1,18 +1,16 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/custom/form-field/controls";
+import { SearchInput } from "@/components/custom/search-input";
 import { EmptyState, type EmptyStateProps } from "@/components/custom/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
-import { CloseCircleIcon as CloseCircleBold } from "@solar-icons/react/bold";
 import { InboxIcon as InboxBoldDuotone } from "@solar-icons/react/bold-duotone";
 import {
   AltArrowDownIcon as AltArrowDownLinear,
   AltArrowLeftIcon as AltArrowLeftLinear,
   AltArrowRightIcon as AltArrowRightLinear,
   AltArrowUpIcon as AltArrowUpLinear,
-  MagnifierIcon as MagniferLinear,
   RefreshIcon as RefreshLinear,
 } from "@solar-icons/react/linear";
 
@@ -100,10 +98,8 @@ export function SimpleTable<T>({
   className,
 }: SimpleTableProps<T>) {
   const locale = useUILocale().simpleTable;
-  const resolvedSearchPlaceholder = searchPlaceholder ?? locale.searchPlaceholder;
   const resolvedEmptyText = emptyText ?? locale.emptyText;
   const resolvedRefreshLabel = refreshLabel ?? locale.refreshLabel;
-  const resolvedClearSearchLabel = clearSearchLabel ?? locale.clearSearchLabel;
   const resolvedPrevLabel = previousPageLabel ?? locale.previousPageLabel;
   const resolvedNextLabel = nextPageLabel ?? locale.nextPageLabel;
   const resolvedFormatRange = formatRange ?? locale.formatRange;
@@ -202,28 +198,13 @@ export function SimpleTable<T>({
       {showToolbar && (
         <div className="flex flex-wrap items-center gap-2">
           {showSearch && (
-            <div className="relative w-full sm:w-64">
-              <MagniferLinear
-                size={15}
-                className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"
-              />
-              <Input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={resolvedSearchPlaceholder}
-                className="h-8 pl-8 pr-7 text-xs"
-              />
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => setQuery("")}
-                  aria-label={resolvedClearSearchLabel}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <CloseCircleBold size={14} />
-                </button>
-              )}
-            </div>
+            <SearchInput
+              value={query}
+              onChange={setQuery}
+              placeholder={searchPlaceholder}
+              clearLabel={clearSearchLabel}
+              className="sm:w-64"
+            />
           )}
 
           {filters}
@@ -238,7 +219,7 @@ export function SimpleTable<T>({
                   size="sm"
                   onClick={onRefresh}
                   aria-label={resolvedRefreshLabel}
-                  className="group h-8 w-8 p-0 bg-muted/35 text-muted-foreground hover:bg-muted/65 hover:text-foreground active:scale-95 transition-all"
+                  className="group h-9 w-9 p-0 bg-muted/35 text-muted-foreground hover:bg-muted/65 hover:text-foreground active:scale-95 transition-all"
                 >
                   <RefreshLinear
                     size={15}

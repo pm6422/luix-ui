@@ -1,10 +1,9 @@
 import type * as React from "react";
 import { type CrudTable } from "@/lib/table-features";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/custom/form-field/controls";
+import { SearchInput } from "@/components/custom/search-input";
 import {
   CloseCircleIcon as CloseCircleBoldDuotone,
-  MinimalisticMagnifierIcon as MinimalisticMagniferBoldDuotone,
 } from "@solar-icons/react/bold-duotone";
 import { DataTableSortList } from "@/components/custom/data-table/data-table-sort-list";
 import { DataTableViewOptions } from "@/components/custom/data-table/data-table-view-options";
@@ -39,36 +38,13 @@ export function CrudTableToolbar<TData>({
   return (
     <div className="flex flex-col sm:flex-row sm:items-center justify-between w-full gap-2">
       <div className="flex flex-col sm:flex-row sm:items-center gap-2 flex-1 w-full">
-        <div className="relative w-full sm:w-[180px] lg:w-[260px] shrink-0">
-          <MinimalisticMagniferBoldDuotone
-            size={16}
-            className="absolute left-2.5 top-2.5 text-muted-foreground pointer-events-none"
-          />
-          <Input
-            placeholder={searchPlaceholder ?? locale.searchPlaceholder}
-            className="pl-9 h-9 text-xs w-full"
-            value={search}
-            onChange={(e) => onSearchChange(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                onSearchSubmit(search);
-              }
-            }}
-          />
-          {search && (
-            <button
-              type="button"
-              aria-label={locale.clearSearchLabel}
-              onClick={() => {
-                onSearchChange("");
-                onSearchSubmit("");
-              }}
-              className="absolute right-2.5 top-2.5 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-            >
-              <CloseCircleBoldDuotone size={16} />
-            </button>
-          )}
-        </div>
+        <SearchInput
+          value={search}
+          onChange={onSearchChange}
+          onSearch={onSearchSubmit}
+          placeholder={searchPlaceholder}
+          className="sm:w-[180px] lg:w-[260px] shrink-0"
+        />
 
         <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
           {typeof filterPopover === "function"
