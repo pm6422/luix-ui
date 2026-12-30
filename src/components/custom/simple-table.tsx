@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Input } from "@/components/custom/form-field/controls";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";

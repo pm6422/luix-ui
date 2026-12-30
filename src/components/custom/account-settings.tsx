@@ -14,7 +14,8 @@ import {
   ThemeAppearancePicker,
   type ThemeAppearancePickerProps,
 } from "@/components/custom/theme-appearance-picker";
-import { useUILocale } from "@/components/ui-locale-provider";
+import { useTheme } from "@/components/theme-provider";
+import { useUILocale, useUILocaleTag } from "@/components/ui-locale-provider";
 import { leavePage } from "@/lib/leave-page";
 import { accountCenterUrl } from "@/lib/sign-in-url";
 
@@ -61,8 +62,10 @@ export function AccountSettingsLayout({
   children,
 }: AccountSettingsLayoutProps) {
   const locale = useUILocale().accountSettings;
+  const { theme } = useTheme();
+  const lang = useUILocaleTag();
   const isHub = /^\/account\/?$/.test(pathname);
-  const accountUrl = accountCenterUrl(oidcOrigin);
+  const accountUrl = accountCenterUrl(oidcOrigin, { theme, lang });
 
   return (
     <AccountContext.Provider value={{ onNavigate, oidcOrigin }}>
@@ -139,6 +142,8 @@ export function AccountHubPreferences({
   children,
 }: AccountHubPreferencesProps) {
   const locale = useUILocale().accountSettings;
+  const { theme } = useTheme();
+  const lang = useUILocaleTag();
   const ctx = useAccountContext();
   const navigate = ctx.onNavigate;
   const resolvedOrigin = oidcOrigin ?? ctx.oidcOrigin;
@@ -165,7 +170,7 @@ export function AccountHubPreferences({
           description={locale.accountCenterHint}
           icon={<ShieldKeyholeBoldDuotone size={18} />}
           onClick={() => {
-            const url = accountCenterUrl(resolvedOrigin);
+            const url = accountCenterUrl(resolvedOrigin, { theme, lang });
             if (url) leavePage(url);
           }}
         />

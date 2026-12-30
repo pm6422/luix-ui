@@ -6,7 +6,8 @@ import {
   choiceTitleClass,
 } from "@/components/custom/choice-cards";
 import { useTheme, type Theme } from "@/components/theme-provider";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { RadioGroupItem } from "@/components/custom/form-field/controls";
+import { RadioGroup } from "@/components/ui/radio-group";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 

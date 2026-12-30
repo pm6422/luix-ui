@@ -1,5 +1,6 @@
 import type { Control, FieldValues, Path } from "react-hook-form";
 import { cn } from "@/lib/utils";
+import { SelectItem, SelectTrigger } from "@/components/custom/form-field/controls";
 import {
   FormControl,
   FormDescription,
@@ -9,13 +10,7 @@ import {
 } from "@/components/ui/form";
 import { RequiredFormLabel } from "../required-form-label";
 import { formControlClassName } from "./control-styles";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Select, SelectContent, SelectValue } from "@/components/ui/select";
 import { Key } from "react";
 
 interface Props<TFieldValues extends FieldValues> {

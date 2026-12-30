@@ -1,15 +1,10 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { SelectItem, SelectTrigger } from "@/components/custom/form-field/controls";
 import { Form } from "@/components/ui/form";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Select, SelectContent, SelectValue } from "@/components/ui/select";
 import { AccountIdentityCard } from "@/components/custom/account-identity-card";
 import FormFieldCombobox from "@/components/custom/form-field/combobox";
 import { LoadingButton } from "@/components/custom/loading-button";

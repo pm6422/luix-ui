@@ -84,6 +84,8 @@ import { UILocaleProvider, resolveUILocale } from "@luixtech/ui";
 - **Data Table & CRUD (`@luixtech/ui/table`)**: `DataTable`, `CrudPageLayout`, `CrudTableToolbar`, `DataTableColumnHeader`, `DataTableFacetedFilter`, `DataTablePagination`, `DataTableRowActions`, `DataTableSortList`, `DataTableViewOptions`, `crudTableFeatures`
 - **Base Primitives (`ui/*`)**: shadcn/ui + Radix primitives (`Button`, `Dialog`, `Input`, `Select`, `Table`, `Tabs`, `Tooltip`, etc.)
 
+Do not style the shadcn files in `src/components/ui`; keep them as shadcn delivers them, so they can be updated. Our look belongs into a wrapper in `src/components/custom` (for inputs, selects, checkboxes, switches and menu marks: `form-field/controls.tsx`), which `src/index.ts` exports under the original name. Components of the library import the wrapper, not the original. `action-bar` and `input-group` are our own.
+
 ## Publishing
 
 Push a `v*` tag (e.g. `git tag v0.1.0 && git push --tags`) to trigger `.github/workflows/publish.yml`, or run locally:

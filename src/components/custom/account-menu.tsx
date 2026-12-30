@@ -20,7 +20,8 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { ConfirmDialog } from "@/components/custom/confirm-dialog";
 import { DefaultAvatar } from "@/components/custom/default-avatar";
-import { useUILocale } from "@/components/ui-locale-provider";
+import { useTheme } from "@/components/theme-provider";
+import { useUILocale, useUILocaleTag } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
 export interface AccountMenuUser {
@@ -79,9 +80,11 @@ export function AccountMenu({
   contentClassName,
 }: AccountMenuProps) {
   const locale = useUILocale().accountMenu;
+  const { theme } = useTheme();
+  const lang = useUILocaleTag();
   const visibleItems = items.filter((item) => !item.hidden);
   const handleManageAccount =
-    onManageAccount ?? accountCenterOpener(oidcOrigin);
+    onManageAccount ?? accountCenterOpener(oidcOrigin, { theme, lang });
   const resolvedMenuAriaLabel = menuAriaLabel ?? locale.menuAriaLabel;
   const resolvedProfileAlt = profileAlt ?? locale.profileAlt;
   const resolvedSignOutLabel = signOutLabel ?? locale.signOutLabel;

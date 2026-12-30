@@ -2,10 +2,10 @@ import {
   Tuning2Icon as Tuning2BoldDuotone,
 } from "@solar-icons/react/bold-duotone";
 import { type CrudColumn } from "@/lib/table-features";
+import { DropdownMenuCheckboxItem } from "@/components/custom/form-field/controls";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
-  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuLabel,
   DropdownMenuSeparator,

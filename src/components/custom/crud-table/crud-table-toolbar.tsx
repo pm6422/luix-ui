@@ -1,7 +1,7 @@
 import type * as React from "react";
 import { type CrudTable } from "@/lib/table-features";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Input } from "@/components/custom/form-field/controls";
 import {
   CloseCircleIcon as CloseCircleBoldDuotone,
   MinimalisticMagnifierIcon as MinimalisticMagniferBoldDuotone,

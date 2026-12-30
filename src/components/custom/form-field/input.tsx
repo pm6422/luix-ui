@@ -9,8 +9,7 @@ import {
   FormItem,
   FormMessage,
 } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { Input, Textarea } from "@/components/custom/form-field/controls";
 import { RequiredFormLabel } from "../required-form-label";
 import { formControlClassName } from "./control-styles";
 

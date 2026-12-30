@@ -4,6 +4,7 @@ import {
   accountCenterUrl,
   switchAccountUrl,
   type AccountCenterSection,
+  type AccountCenterUrlOptions,
 } from "@/lib/sign-in-url";
 
 /** Signs out with a form, because the identity provider may answer with a redirect to its own page. */
@@ -35,11 +36,13 @@ export function accountSwitcher(
  */
 export function accountCenterOpener(
   oidcOrigin: string | null | undefined,
-  section?: AccountCenterSection,
+  options?: AccountCenterSection | Omit<AccountCenterUrlOptions, "returnTo">,
 ): (() => void) | undefined {
   if (!oidcOrigin?.trim()) return undefined;
+  const resolved =
+    typeof options === "string" ? { section: options } : options;
   return () => {
-    const url = accountCenterUrl(oidcOrigin, { section });
+    const url = accountCenterUrl(oidcOrigin, resolved);
     if (url) leavePage(url);
   };
 }

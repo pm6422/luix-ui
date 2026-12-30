@@ -5,6 +5,7 @@ export {
   signInUrl,
   switchAccountUrl,
   type AccountCenterSection,
+  type AccountCenterUrlOptions,
 } from "@/lib/sign-in-url";
 export {
   accountCenterOpener,
@@ -38,6 +39,7 @@ export {
 export {
   UILocaleProvider,
   useUILocale,
+  useUILocaleTag,
   enLocale,
   zhCNLocale,
   resolveUILocale,
@@ -213,7 +215,22 @@ export { default as FormFieldSwitch } from "@/components/custom/form-field/switc
 export { default as FormFieldCombobox } from "@/components/custom/form-field/combobox";
 export { default as FormFieldMultiSelect } from "@/components/custom/form-field/multi-select";
 
-// Base UI Primitives (shadcn/ui)
+// The shadcn components with our look; these win over the originals of the same name below.
+export {
+  Checkbox,
+  ContextMenuCheckboxItem,
+  ContextMenuRadioItem,
+  DropdownMenuCheckboxItem,
+  DropdownMenuRadioItem,
+  Input,
+  RadioGroupItem,
+  SelectItem,
+  SelectTrigger,
+  Switch,
+  Textarea,
+} from "@/components/custom/form-field/controls";
+
+// Base UI Primitives (shadcn/ui); keep these files as shadcn delivers them.
 export * from "@/components/ui/action-bar";
 export * from "@/components/ui/alert";
 export * from "@/components/ui/alert-dialog";

@@ -7,7 +7,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { RequiredFormLabel } from "../required-form-label";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@/components/custom/form-field/controls";
 import { Key } from "react";
 
 interface Props<TFieldValues extends FieldValues> {

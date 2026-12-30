@@ -9,7 +9,7 @@ import {
 } from "@solar-icons/react/bold-duotone";
 import { LoadingButton } from "@/components/custom/loading-button";
 import { useUILocale } from "@/components/ui-locale-provider";
-import { Input } from "@/components/ui/input";
+import { Input } from "@/components/custom/form-field/controls";
 import { Label } from "@/components/ui/label";
 import { getErrorMessage } from "@/lib/handle-error";
 import { cn } from "@/lib/utils";

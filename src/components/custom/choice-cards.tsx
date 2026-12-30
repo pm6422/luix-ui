@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { BadgeTone } from "@/components/custom/status-badge";
-import { Checkbox } from "@/components/ui/checkbox";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Checkbox, RadioGroupItem } from "@/components/custom/form-field/controls";
+import { RadioGroup } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
 
 /** The same names as for `StatusBadge`. */

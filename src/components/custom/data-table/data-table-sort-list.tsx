@@ -7,6 +7,7 @@ import {
 } from "@solar-icons/react/bold-duotone";
 import * as React from "react";
 
+import { SelectItem, SelectTrigger } from "@/components/custom/form-field/controls";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,13 +15,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Select, SelectContent, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { useUILocale } from "@/components/ui-locale-provider";
 

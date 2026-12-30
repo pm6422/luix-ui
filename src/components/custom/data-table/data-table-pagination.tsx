@@ -6,12 +6,11 @@ import {
 } from "@solar-icons/react/linear";
 import { type CrudTable } from "@/lib/table-features";
 
+import { SelectItem, SelectTrigger } from "@/components/custom/form-field/controls";
 import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
-  SelectItem,
-  SelectTrigger,
   SelectValue,
   SelectGroup,
 } from "@/components/ui/select";
