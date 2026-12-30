@@ -16,7 +16,7 @@ export function FormErrorBox({
     <div
       role="alert"
       className={cn(
-        "flex items-start gap-2.5 rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 animate-in fade-in slide-in-from-top-2 duration-300",
+        "flex items-start gap-2.5 rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 text-red-700 dark:text-red-400 animate-in fade-in slide-in-from-top-2 duration-300",
         className,
       )}
     >
@@ -37,7 +37,7 @@ export function FormError({ message, className }: FormErrorProps) {
   if (!message) return null;
   return (
     <FormErrorBox className={className}>
-      <p className="text-xs leading-[18px] break-words whitespace-pre-wrap text-foreground">
+      <p className="text-xs leading-[18px] break-words whitespace-pre-wrap">
         {message}
       </p>
     </FormErrorBox>
