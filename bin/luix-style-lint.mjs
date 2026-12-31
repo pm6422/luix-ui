@@ -53,6 +53,29 @@ const TAG_RE = /<(?:Input|SelectTrigger|Textarea|Button|LoadingButton)(?=[\s/>])
 const CORNER_RE =
   /(?<![\w-])rounded(?:-(?:[trblse]|[tb][lr]|[se][se]))?(?:-(?:xs|sm|md|lg|xl|\dxl|\[[^\]]*\]))?(?![\w-])/g;
 
+const ICON_LIBRARY_RULE = {
+  id: "icon-library",
+  message: "Use the icons of @phosphor-icons/react.",
+};
+const ICON_LIBRARY_RE =
+  /\bfrom\s*["'](?:@solar-icons\/react|solar-icon-set|lucide-react)(?:\/[^"']*)?["']/g;
+
+const ADD_ICON_RULE = {
+  id: "add-icon",
+  message: 'Use <PlusIcon weight="regular" /> for adding and creating.',
+};
+const ADD_ICON_RE = /\bPlus(?:Circle|Square)Icon\b/g;
+
+const ICON_WEIGHT_RULE = {
+  id: "icon-weight",
+  message:
+    'Icons made of lines need weight="regular" (or "bold" for tiny marks), as the default "fill" turns many of them into solid shapes.',
+};
+const PHOSPHOR_IMPORT_RE =
+  /import\s*\{([^}]*)\}\s*from\s*["']@phosphor-icons\/react["']/g;
+const LINE_ICON_RE =
+  /^(?:Plus|Minus|X|Checks?|List|ListChecks|ListBullets|Link|LinkSimple|CircleNotch|Waveform|Fingerprint|ChartLine(?:Up|Down)?|DotsThree(?:Vertical)?|DotsSix(?:Vertical)?|MagnifyingGlass(?:Plus|Minus)?|Sort(?:Ascending|Descending)|Trend(?:Up|Down)|Caret(?:Double)?(?:Up|Down|Left|Right)|CaretUpDown|Arrows?(?!.*(?:Circle|Fat))[A-Z]\w*)Icon$/;
+
 /** The index after the string, comment or bracket that starts at i, or i + 1 for other characters. */
 function skip(text, i) {
   const char = text[i];
@@ -79,16 +102,47 @@ function skip(text, i) {
   return i + 1;
 }
 
-/** The own className of the tag whose attributes start at i, not those of elements in its attributes. */
-function findClassName(text, i) {
+/** An own attribute of the tag whose attributes start at i, not those of elements in its attributes. */
+function findAttribute(text, i, name) {
   while (i < text.length && text[i] !== ">") {
-    if (/\s/.test(text[i - 1]) && text.startsWith("className=", i)) {
-      const start = i + "className=".length;
+    if (/\s/.test(text[i - 1]) && text.startsWith(`${name}=`, i)) {
+      const start = i + name.length + 1;
       return { start, value: text.slice(start, skip(text, start)) };
     }
     i = skip(text, i);
   }
   return null;
+}
+
+/** Icons of another library, add buttons with another icon than the plus, and line icons without a weight. */
+function findIconProblems(content) {
+  const problems = [];
+  const add = (rule, index, match) => problems.push({ rule, index, match });
+
+  for (const found of content.matchAll(ICON_LIBRARY_RE)) {
+    add(ICON_LIBRARY_RULE, found.index, found[0]);
+  }
+
+  const names = new Set();
+  // Blanks of the same length keep the positions, so that imports are not reported.
+  const code = content.replace(PHOSPHOR_IMPORT_RE, (statement, list) => {
+    for (const name of list.split(",")) names.add(name.trim());
+    return statement.replace(/[^\n]/g, " ");
+  });
+
+  for (const found of code.matchAll(ADD_ICON_RE)) {
+    if (names.has(found[0])) add(ADD_ICON_RULE, found.index, found[0]);
+  }
+  for (const found of code.matchAll(/<(\w+Icon)(?=[\s/>])/g)) {
+    if (
+      names.has(found[1]) &&
+      LINE_ICON_RE.test(found[1]) &&
+      !findAttribute(code, found.index + found[0].length, "weight")
+    ) {
+      add(ICON_WEIGHT_RULE, found.index, found[1]);
+    }
+  }
+  return problems;
 }
 
 function walk(dir, files = []) {
@@ -142,9 +196,27 @@ for (const file of files) {
     });
   }
 
+  if (ext === ".tsx" || ext === ".ts" || ext === ".jsx" || ext === ".js") {
+    for (const { rule, index, match } of findIconProblems(content)) {
+      const idx = content.slice(0, index).split("\n").length - 1;
+      if (lines[idx].includes("luix-style-ignore")) continue;
+      violations.push({
+        file: rel,
+        line: idx + 1,
+        rule: rule.id,
+        matches: [match],
+        message: rule.message,
+      });
+    }
+  }
+
   if (!TAG_EXTS.has(ext)) continue;
   for (const tag of content.matchAll(TAG_RE)) {
-    const className = findClassName(content, tag.index + tag[0].length);
+    const className = findAttribute(
+      content,
+      tag.index + tag[0].length,
+      "className",
+    );
     if (!className) continue;
     for (const corner of className.value.matchAll(CORNER_RE)) {
       const idx =
