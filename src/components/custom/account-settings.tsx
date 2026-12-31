@@ -1,8 +1,8 @@
 import { createContext, useContext, type ReactNode } from "react";
 import {
-  GearSixIcon,
   PaletteIcon,
   ShieldCheckIcon,
+  SlidersHorizontalIcon,
 } from "@phosphor-icons/react";
 import { AccountHubGroup, AccountHubRow } from "@/components/custom/account-hub";
 import {
@@ -77,7 +77,7 @@ export function AccountSettingsLayout({
             title: locale.displayPreferencesTitle,
             href: "/account",
             aliases: ["/account/", "/account/settings"],
-            icon: <GearSixIcon size={18} />,
+            icon: <SlidersHorizontalIcon size={18} />,
           },
           {
             title: locale.appearanceTitle,
@@ -154,7 +154,7 @@ export function AccountHubPreferences({
       <AccountHubRow
         title={locale.displayPreferencesTitle}
         description={locale.displayPreferencesHint}
-        icon={<GearSixIcon size={18} />}
+        icon={<SlidersHorizontalIcon size={18} />}
         onClick={() => navigate("/account/settings")}
       />
       <AccountHubRow
