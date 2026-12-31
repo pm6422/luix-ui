@@ -136,6 +136,10 @@ export {
   type CopyButtonProps,
   type CopyStatusIconProps,
 } from "@/components/custom/copy-button";
+export {
+  DragHandleIcon,
+  type DragHandleIconProps,
+} from "@/components/custom/drag-handle-icon";
 export { SearchInput, type SearchInputProps } from "@/components/custom/search-input";
 export { ErrorText, type ErrorTextProps } from "@/components/custom/error-text";
 export { EmptyState, type EmptyStateProps } from "@/components/custom/empty-state";
