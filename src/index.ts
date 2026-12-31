@@ -26,6 +26,7 @@ export { useTimeZones } from "@/hooks/use-time-zones";
 export { usePendingNavigation, type PendingNavigation } from "@/hooks/use-pending-navigation";
 export { useSilentSignIn } from "@/hooks/use-silent-sign-in";
 export { getErrorMessage } from "@/lib/handle-error";
+export { retryTemporaryError } from "@/lib/retry-temporary-error";
 export {
   formatDateTime,
   formatUserTime,
