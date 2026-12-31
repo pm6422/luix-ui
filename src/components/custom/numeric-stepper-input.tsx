@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { Minus, Plus } from "lucide-react";
+import { MinusIcon, PlusIcon } from "@phosphor-icons/react";
 import React, { useState, useEffect, useRef } from "react";
 
 export interface NumericStepperInputProps<
@@ -169,7 +169,7 @@ function NumericStepperInputInner<T extends number | string = number | string>(
           )}
           aria-label="Decrease"
         >
-          <Minus size={14} className="stroke-[2.5]" />
+          <MinusIcon size={14} weight="bold" />
         </button>
 
         <div className="relative flex h-full flex-1 min-w-0 items-center justify-center px-1">
@@ -214,7 +214,7 @@ function NumericStepperInputInner<T extends number | string = number | string>(
           )}
           aria-label="Increase"
         >
-          <Plus size={14} className="stroke-[2.5]" />
+          <PlusIcon size={14} weight="bold" />
         </button>
       </div>
     );

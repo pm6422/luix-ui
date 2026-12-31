@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
-import {
-  DangerTriangleIcon as DangerTriangleBoldDuotone,
-} from "@solar-icons/react/bold-duotone";
+import { WarningIcon } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
 /** The red box of `FormError` and `FormErrors`; its border matches the one of invalid fields. */
@@ -20,7 +18,7 @@ export function FormErrorBox({
         className,
       )}
     >
-      <DangerTriangleBoldDuotone size={18} className="shrink-0 text-destructive" />
+      <WarningIcon size={18} weight="fill" className="shrink-0 text-destructive" />
       <div className="min-w-0 flex-1 space-y-1">{children}</div>
     </div>
   );

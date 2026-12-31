@@ -1,6 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import { CheckCircleIcon as CheckCircleBoldDuotone } from "@solar-icons/react/bold-duotone";
-import { CopyIcon as CopyLinear } from "@solar-icons/react/linear";
+import { CheckCircleIcon, CopyIcon } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { ActionIconButton } from "@/components/custom/action-icon-button";
 import { Button } from "@/components/ui/button";
@@ -22,12 +21,17 @@ export function CopyStatusIcon({
   className,
 }: CopyStatusIconProps) {
   return copied ? (
-    <CheckCircleBoldDuotone
+    <CheckCircleIcon
       size={size}
+      weight="fill"
       className={cn("shrink-0", className, "text-emerald-500!")}
     />
   ) : (
-    <CopyLinear size={size} className={cn("shrink-0", className)} />
+    <CopyIcon
+      size={size}
+      weight="regular"
+      className={cn("shrink-0", className)}
+    />
   );
 }
 

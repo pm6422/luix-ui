@@ -1,7 +1,5 @@
 import * as React from "react";
-import {
-  AltArrowLeftIcon as AltArrowLeftLinear,
-} from "@solar-icons/react/linear";
+import { CaretLeftIcon } from "@phosphor-icons/react";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
@@ -52,8 +50,9 @@ export const BackButton = React.forwardRef<HTMLButtonElement, BackButtonProps>(
     const resolvedLabel = label ?? locale.label;
     const content = (
       <>
-        <AltArrowLeftLinear
+        <CaretLeftIcon
           size={iconSize}
+          weight="regular"
           className="shrink-0 transition-transform group-hover:-translate-x-0.5"
         />
         {variant !== "icon" && resolvedLabel && (

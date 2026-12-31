@@ -1,11 +1,11 @@
 import { useTheme } from "@/components/theme-provider";
 import { Toaster as Sonner } from "sonner";
 import {
-  CheckCircleIcon as CheckCircleBoldDuotone,
-  DangerTriangleIcon as DangerTriangleBoldDuotone,
-  InfoCircleIcon as InfoCircleBoldDuotone,
-} from "@solar-icons/react/bold-duotone";
-import { RefreshIcon as RefreshLinear } from "@solar-icons/react/linear";
+  CheckCircleIcon,
+  CircleNotchIcon,
+  InfoIcon,
+  WarningIcon,
+} from "@phosphor-icons/react";
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
@@ -24,32 +24,37 @@ function Toaster({ ...props }: ToasterProps) {
       mobileOffset={{ top: TOP_OFFSET, left: 16, right: 16 }}
       icons={{
         success: (
-          <CheckCircleBoldDuotone
+          <CheckCircleIcon
             size={19}
+            weight="fill"
             className="shrink-0 text-emerald-500 dark:text-emerald-400"
           />
         ),
         error: (
-          <DangerTriangleBoldDuotone
+          <WarningIcon
             size={19}
+            weight="fill"
             className="shrink-0 text-rose-500 dark:text-rose-400"
           />
         ),
         info: (
-          <InfoCircleBoldDuotone
+          <InfoIcon
             size={19}
+            weight="fill"
             className="shrink-0 text-blue-500 dark:text-blue-400"
           />
         ),
         warning: (
-          <DangerTriangleBoldDuotone
+          <WarningIcon
             size={19}
+            weight="fill"
             className="shrink-0 text-amber-500 dark:text-amber-400"
           />
         ),
         loading: (
-          <RefreshLinear
+          <CircleNotchIcon
             size={18}
+            weight="regular"
             className="shrink-0 animate-spin text-blue-500 dark:text-blue-400"
           />
         ),

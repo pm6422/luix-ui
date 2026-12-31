@@ -1,10 +1,15 @@
 import type { ComponentType } from "react";
+import type { IconWeight } from "@phosphor-icons/react";
 import { badgeText, isNavActive, type NavItem, type NavLink } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 export interface MobileNavProps {
   items: (NavItem & {
-    icon: ComponentType<{ size?: number; className?: string }>;
+    icon: ComponentType<{
+      size?: number;
+      weight?: IconWeight;
+      className?: string;
+    }>;
   })[];
   pathname: string;
   linkComponent: NavLink;
@@ -53,6 +58,7 @@ export function MobileNav({
               <div className="relative mb-0.5">
                 <Icon
                   size={22}
+                  weight={active ? "fill" : "regular"}
                   className={cn(
                     "transition-all duration-200 group-active:scale-90",
                     active && "scale-105",

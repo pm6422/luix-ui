@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import {
-  Logout2Icon as Logout2BoldDuotone,
-  ShieldKeyholeIcon as ShieldKeyholeBoldDuotone,
-  UsersGroupRoundedIcon as UsersGroupRoundedBoldDuotone,
-} from "@solar-icons/react/bold-duotone";
-import { ArrowRightUpIcon as ArrowRightUpLinear } from "@solar-icons/react/linear";
+  ArrowUpRightIcon,
+  ShieldCheckIcon,
+  SignOutIcon,
+  UsersIcon,
+} from "@phosphor-icons/react";
 import { accountCenterOpener } from "@/lib/sign-out";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -172,13 +172,15 @@ export function AccountMenu({
             onSelect={handleManageAccount}
             className="cursor-pointer font-medium text-xs"
           >
-            <ShieldKeyholeBoldDuotone
+            <ShieldCheckIcon
               size={16}
+              weight="regular"
               className="mr-2 text-primary"
             />
             <span className="truncate">{locale.manageAccountLabel}</span>
-            <ArrowRightUpLinear
+            <ArrowUpRightIcon
               size={14}
+              weight="regular"
               className="ml-auto shrink-0 text-muted-foreground"
             />
           </DropdownMenuItem>
@@ -188,8 +190,9 @@ export function AccountMenu({
             onSelect={onSwitchAccount}
             className="cursor-pointer font-medium text-xs"
           >
-            <UsersGroupRoundedBoldDuotone
+            <UsersIcon
               size={16}
+              weight="regular"
               className="mr-2 text-primary"
             />
             <span className="truncate">{locale.switchAccountLabel}</span>
@@ -207,7 +210,7 @@ export function AccountMenu({
             className="cursor-pointer font-medium text-xs text-rose-500 hover:text-rose-500 focus:text-rose-500"
             onSelect={(e) => e.preventDefault()}
           >
-            <Logout2BoldDuotone size={16} className="mr-2 text-rose-500" />
+            <SignOutIcon size={16} weight="regular" className="mr-2 text-rose-500" />
             {resolvedSignOutLabel}
           </DropdownMenuItem>
         </ConfirmDialog>

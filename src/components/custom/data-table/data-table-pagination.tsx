@@ -1,9 +1,9 @@
 import {
-  AltArrowLeftIcon as AltArrowLeftLinear,
-  AltArrowRightIcon as AltArrowRightLinear,
-  DoubleAltArrowLeftIcon as DoubleAltArrowLeftLinear,
-  DoubleAltArrowRightIcon as DoubleAltArrowRightLinear,
-} from "@solar-icons/react/linear";
+  CaretDoubleLeftIcon,
+  CaretDoubleRightIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
+} from "@phosphor-icons/react";
 import { type CrudTable } from "@/lib/table-features";
 
 import { SelectItem, SelectTrigger } from "@/components/custom/form-field/controls";
@@ -88,7 +88,7 @@ export function DataTablePagination<TData>({
             onClick={() => table.setPageIndex(0)}
             disabled={!table.getCanPreviousPage()}
           >
-            <DoubleAltArrowLeftLinear size={15} />
+            <CaretDoubleLeftIcon size={15} weight="regular" />
           </Button>
           <Button
             aria-label={locale.previousPage}
@@ -98,7 +98,7 @@ export function DataTablePagination<TData>({
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            <AltArrowLeftLinear size={15} />
+            <CaretLeftIcon size={15} weight="regular" />
           </Button>
           <Button
             aria-label={locale.nextPage}
@@ -108,7 +108,7 @@ export function DataTablePagination<TData>({
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
-            <AltArrowRightLinear size={15} />
+            <CaretRightIcon size={15} weight="regular" />
           </Button>
           <Button
             aria-label={locale.lastPage}
@@ -118,7 +118,7 @@ export function DataTablePagination<TData>({
             onClick={() => table.setPageIndex(table.getPageCount() - 1)}
             disabled={!table.getCanNextPage()}
           >
-            <DoubleAltArrowRightLinear size={15} />
+            <CaretDoubleRightIcon size={15} weight="regular" />
           </Button>
         </div>
       </div>

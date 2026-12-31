@@ -1,12 +1,12 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import {
-  DangerCircleIcon as DangerCircleBoldDuotone,
-  EyeClosedIcon as EyeClosedBoldDuotone,
-  EyeIcon as EyeBoldDuotone,
-  LockKeyholeIcon as LockKeyholeBoldDuotone,
-  ShieldKeyholeIcon as ShieldKeyholeBoldDuotone,
-  UserCircleIcon as UserCircleBoldDuotone,
-} from "@solar-icons/react/bold-duotone";
+  EyeIcon,
+  EyeSlashIcon,
+  LockKeyIcon,
+  ShieldStarIcon,
+  UserCircleIcon,
+  WarningCircleIcon,
+} from "@phosphor-icons/react";
 import { LoadingButton } from "@/components/custom/loading-button";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { Input } from "@/components/custom/form-field/controls";
@@ -122,7 +122,7 @@ export function LocalSignInCard({
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 rounded-full bg-current opacity-20 blur-xl"
             />
-            <ShieldKeyholeBoldDuotone size={40} className="relative" />
+            <ShieldStarIcon size={40} weight="duotone" className="relative" />
           </span>
           <p className="min-w-0 text-base leading-relaxed font-medium text-foreground/85">
             {description ?? locale.description}
@@ -134,7 +134,7 @@ export function LocalSignInCard({
             role="alert"
             className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-600 dark:text-rose-300"
           >
-            <DangerCircleBoldDuotone size={16} className="mt-0.5 shrink-0" />
+            <WarningCircleIcon size={16} weight="fill" className="mt-0.5 shrink-0" />
             <span>{error}</span>
           </div>
         )}
@@ -147,7 +147,7 @@ export function LocalSignInCard({
           <SignInField
             id="username"
             label={locale.usernameLabel}
-            icon={<UserCircleBoldDuotone size={20} />}
+            icon={<UserCircleIcon size={20} weight="regular" />}
           >
             <Input
               id="username"
@@ -163,7 +163,7 @@ export function LocalSignInCard({
           <SignInField
             id="password"
             label={locale.passwordLabel}
-            icon={<LockKeyholeBoldDuotone size={20} />}
+            icon={<LockKeyIcon size={20} weight="regular" />}
           >
             <Input
               id="password"
@@ -188,9 +188,9 @@ export function LocalSignInCard({
               className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground/70 transition-colors hover:bg-muted/70 hover:text-foreground"
             >
               {showPassword ? (
-                <EyeClosedBoldDuotone size={18} />
+                <EyeSlashIcon size={18} weight="regular" />
               ) : (
-                <EyeBoldDuotone size={18} />
+                <EyeIcon size={18} weight="regular" />
               )}
             </button>
           </SignInField>

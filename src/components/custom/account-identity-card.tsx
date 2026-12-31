@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from "react";
 import {
-  LetterIcon as LetterBoldDuotone,
-  ShieldCheckIcon as ShieldCheckBoldDuotone,
-  VerifiedCheckIcon as VerifiedCheckBoldDuotone,
-} from "@solar-icons/react/bold-duotone";
+  EnvelopeSimpleIcon,
+  SealCheckIcon,
+  ShieldCheckIcon,
+} from "@phosphor-icons/react";
 import { Avatar } from "@/components/ui/avatar";
 import { DefaultAvatar } from "@/components/custom/default-avatar";
 import { useUILocale } from "@/components/ui-locale-provider";
@@ -138,7 +138,7 @@ export function AccountIdentityCard({
               >
                 {isAdmin && (
                   <span className="inline-flex shrink-0 text-emerald-500">
-                    <ShieldCheckBoldDuotone size={12} />
+                    <ShieldCheckIcon size={12} weight="fill" />
                   </span>
                 )}
                 {resolvedRoleLabel}
@@ -149,14 +149,14 @@ export function AccountIdentityCard({
             <div className="flex min-w-0 items-center gap-3">
               {email && (
                 <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
-                  <LetterBoldDuotone size={15} className="shrink-0 opacity-70" />
+                  <EnvelopeSimpleIcon size={15} weight="regular" className="shrink-0 opacity-70" />
                   <span className="truncate">{email}</span>
                   {isOidc && (
                     <span
                       title={loc.verifiedByPassport}
                       className="inline-flex shrink-0 text-emerald-500"
                     >
-                      <VerifiedCheckBoldDuotone size={15} />
+                      <SealCheckIcon size={15} weight="fill" />
                     </span>
                   )}
                 </div>

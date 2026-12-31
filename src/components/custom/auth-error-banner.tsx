@@ -1,6 +1,4 @@
-import {
-  DangerTriangleIcon as DangerTriangleBoldDuotone,
-} from "@solar-icons/react/bold-duotone";
+import { WarningIcon } from "@phosphor-icons/react";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
@@ -39,8 +37,9 @@ export function AuthErrorBanner({
         className,
       )}
     >
-      <DangerTriangleBoldDuotone
+      <WarningIcon
         size={15}
+        weight="fill"
         className="shrink-0 text-rose-500"
       />
       <span>{message}</span>

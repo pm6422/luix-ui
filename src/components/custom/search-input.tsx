@@ -1,6 +1,5 @@
 import { useRef, type ComponentProps } from "react";
-import { CloseCircleIcon as CloseCircleBold } from "@solar-icons/react/bold";
-import { MagnifierIcon as MagnifierLinear } from "@solar-icons/react/linear";
+import { MagnifyingGlassIcon, XCircleIcon } from "@phosphor-icons/react";
 import { Input } from "@/components/custom/form-field/controls";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
@@ -35,8 +34,9 @@ export function SearchInput({
 
   return (
     <div className={cn("relative w-full min-w-0", className)}>
-      <MagnifierLinear
+      <MagnifyingGlassIcon
         size={16}
+        weight="regular"
         className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted-foreground"
       />
       <Input
@@ -72,7 +72,7 @@ export function SearchInput({
           }}
           className="absolute top-0 right-0 inline-flex h-full w-8 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
         >
-          <CloseCircleBold size={16} />
+          <XCircleIcon size={16} weight="fill" />
         </button>
       )}
     </div>

@@ -1,9 +1,9 @@
 import { createContext, useContext, type ReactNode } from "react";
 import {
-  PaletteIcon as PaletteBoldDuotone,
-  SettingsIcon as SettingsBoldDuotone,
-  ShieldKeyholeIcon as ShieldKeyholeBoldDuotone,
-} from "@solar-icons/react/bold-duotone";
+  GearSixIcon,
+  PaletteIcon,
+  ShieldCheckIcon,
+} from "@phosphor-icons/react";
 import { AccountHubGroup, AccountHubRow } from "@/components/custom/account-hub";
 import {
   SideNavLayout,
@@ -65,6 +65,11 @@ export function AccountSettingsLayout({
   const { theme } = useTheme();
   const lang = useUILocaleTag();
   const isHub = /^\/account\/?$/.test(pathname);
+  const isPrefs =
+    pathname === "/account" ||
+    pathname === "/account/" ||
+    pathname === "/account/settings";
+  const isAppearance = pathname === "/account/appearance";
   const accountUrl = accountCenterUrl(oidcOrigin, { theme, lang });
 
   return (
@@ -77,12 +82,17 @@ export function AccountSettingsLayout({
             title: locale.displayPreferencesTitle,
             href: "/account",
             aliases: ["/account/", "/account/settings"],
-            icon: <SettingsBoldDuotone size={18} />,
+            icon: <GearSixIcon size={18} weight={isPrefs ? "fill" : "regular"} />,
           },
           {
             title: locale.appearanceTitle,
             href: "/account/appearance",
-            icon: <PaletteBoldDuotone size={18} />,
+            icon: (
+              <PaletteIcon
+                size={18}
+                weight={isAppearance ? "fill" : "regular"}
+              />
+            ),
           },
           ...items,
           ...(accountUrl
@@ -90,7 +100,7 @@ export function AccountSettingsLayout({
                 {
                   title: locale.accountCenterTitle,
                   href: accountUrl,
-                  icon: <ShieldKeyholeBoldDuotone size={18} />,
+                  icon: <ShieldCheckIcon size={18} weight="regular" />,
                   external: true,
                 },
               ]
@@ -154,13 +164,13 @@ export function AccountHubPreferences({
       <AccountHubRow
         title={locale.displayPreferencesTitle}
         description={locale.displayPreferencesHint}
-        icon={<SettingsBoldDuotone size={18} />}
+        icon={<GearSixIcon size={18} weight="regular" />}
         onClick={() => navigate("/account/settings")}
       />
       <AccountHubRow
         title={locale.appearanceTitle}
         description={locale.appearanceHint}
-        icon={<PaletteBoldDuotone size={18} />}
+        icon={<PaletteIcon size={18} weight="regular" />}
         onClick={() => navigate("/account/appearance")}
       />
       {children}
@@ -168,7 +178,7 @@ export function AccountHubPreferences({
         <AccountHubRow
           title={locale.accountCenterTitle}
           description={locale.accountCenterHint}
-          icon={<ShieldKeyholeBoldDuotone size={18} />}
+          icon={<ShieldCheckIcon size={18} weight="regular" />}
           onClick={() => {
             const url = accountCenterUrl(resolvedOrigin, { theme, lang });
             if (url) leavePage(url);

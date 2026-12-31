@@ -8,12 +8,7 @@ import {
 } from "@/components/ui/form";
 import { RequiredFormLabel } from "../required-form-label";
 import * as React from "react";
-import {
-  CheckCircleIcon as CheckCircleBoldDuotone,
-} from "@solar-icons/react/bold-duotone";
-import {
-  AltArrowDownIcon as AltArrowDownLinear,
-} from "@solar-icons/react/linear";
+import { CaretDownIcon, CheckCircleIcon } from "@phosphor-icons/react";
 import { Key } from "react";
 import { cn } from "@/lib/utils";
 import { useUILocale } from "@/components/ui-locale-provider";
@@ -98,7 +93,7 @@ const ComboboxFormField = <TFieldValues extends FieldValues>({
                       ? options.find((option) => option.value === field.value)
                           ?.label
                       : placeholder || locale.placeholder}
-                    <AltArrowDownLinear className="size-4 opacity-50" />
+                    <CaretDownIcon weight="regular" className="size-4 opacity-50" />
                   </Button>
                 </PopoverTrigger>
               </FormControl>
@@ -121,7 +116,8 @@ const ComboboxFormField = <TFieldValues extends FieldValues>({
                           }}
                         >
                           {option.label}
-                          <CheckCircleBoldDuotone
+                          <CheckCircleIcon
+                            weight="fill"
                             className={cn(
                               "ml-auto size-4 text-blue-500",
                               field.value === option.value

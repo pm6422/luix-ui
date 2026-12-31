@@ -1,6 +1,4 @@
-import {
-  Tuning2Icon as Tuning2BoldDuotone,
-} from "@solar-icons/react/bold-duotone";
+import { SlidersHorizontalIcon } from "@phosphor-icons/react";
 import { type CrudColumn } from "@/lib/table-features";
 import { DropdownMenuCheckboxItem } from "@/components/custom/form-field/controls";
 import { Button } from "@/components/ui/button";
@@ -36,7 +34,7 @@ export function DataTableViewOptions<TData>({
             className,
           )}
         >
-          <Tuning2BoldDuotone size={16} />
+          <SlidersHorizontalIcon size={16} weight="regular" />
           {locale.view}
         </Button>
       </DropdownMenuTrigger>

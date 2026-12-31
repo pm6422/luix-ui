@@ -1,10 +1,8 @@
 import {
-  EyeClosedIcon as EyeClosedBoldDuotone,
-} from "@solar-icons/react/bold-duotone";
-import {
-  AltArrowDownIcon as AltArrowDownLinear,
-  AltArrowUpIcon as AltArrowUpLinear,
-} from "@solar-icons/react/linear";
+  CaretDownIcon,
+  CaretUpIcon,
+  EyeSlashIcon,
+} from "@phosphor-icons/react";
 import { type CrudColumn } from "@/lib/table-features";
 import { Button } from "@/components/ui/button";
 import {
@@ -47,27 +45,27 @@ export function DataTableColumnHeader<TData, TValue>({
           >
             <span>{title}</span>
             {column.getIsSorted() === "desc" ? (
-              <AltArrowDownLinear size={13} className="ml-1.5" />
+              <CaretDownIcon size={13} weight="regular" className="ml-1.5" />
             ) : column.getIsSorted() === "asc" ? (
-              <AltArrowUpLinear size={13} className="ml-1.5" />
+              <CaretUpIcon size={13} weight="regular" className="ml-1.5" />
             ) : (
-              <AltArrowDownLinear size={13} className="ml-1.5 opacity-30" />
+              <CaretDownIcon size={13} weight="regular" className="ml-1.5 opacity-30" />
             )}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start">
           <DropdownMenuItem onClick={() => column.toggleSorting(false)} className="text-xs font-semibold">
-            <AltArrowUpLinear size={14} className="mr-2 text-primary" />
+            <CaretUpIcon size={14} weight="regular" className="mr-2 text-primary" />
             {locale.asc}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => column.toggleSorting(true)} className="text-xs font-semibold">
-            <AltArrowDownLinear size={14} className="mr-2 text-primary" />
+            <CaretDownIcon size={14} weight="regular" className="mr-2 text-primary" />
             {locale.desc}
           </DropdownMenuItem>
           {column.getCanHide() && <DropdownMenuSeparator />}
           {column.getCanHide() && (
             <DropdownMenuItem onClick={() => column.toggleVisibility(false)} className="text-xs font-semibold">
-              <EyeClosedBoldDuotone size={14} className="mr-2 text-muted-foreground" />
+              <EyeSlashIcon size={14} weight="regular" className="mr-2 text-muted-foreground" />
               {locale.hide}
             </DropdownMenuItem>
           )}

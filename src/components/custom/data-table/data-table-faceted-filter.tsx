@@ -1,9 +1,9 @@
 import { type CrudColumn } from "@/lib/table-features";
-import { CheckIcon } from "lucide-react";
 import {
-  CloseCircleIcon as CloseCircleBoldDuotone,
-} from "@solar-icons/react/bold-duotone";
-import { AddCircleIcon as AddCircleLinear } from "@solar-icons/react/linear";
+  CheckIcon,
+  PlusCircleIcon,
+  XCircleIcon,
+} from "@phosphor-icons/react";
 import * as React from "react";
 
 import { Badge } from "@/components/ui/badge";
@@ -106,10 +106,10 @@ export function DataTableFacetedFilter<TData, TValue>({
               className="rounded-sm opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               onClick={onReset}
             >
-              <CloseCircleBoldDuotone size={16} className="text-foreground/75" />
+              <XCircleIcon size={16} weight="regular" className="text-foreground/75" />
             </div>
           ) : (
-            <AddCircleLinear size={16} className="text-muted-foreground" />
+            <PlusCircleIcon size={16} weight="regular" className="text-muted-foreground" />
           )}
           <span>{title}</span>
           {selectedValues?.size > 0 && (
@@ -174,7 +174,7 @@ export function DataTableFacetedFilter<TData, TValue>({
                           : "border-input dark:bg-input/30",
                       )}
                     >
-                      {isSelected && <CheckIcon className="size-3.5 text-white" />}
+                      {isSelected && <CheckIcon weight="bold" className="size-3.5 text-white" />}
                     </div>
                     {option.icon && (
                       <option.icon className="mr-1 h-3.5 w-3.5 text-muted-foreground" />

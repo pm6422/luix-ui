@@ -1,4 +1,4 @@
-import { Loader2 } from "lucide-react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
@@ -35,8 +35,9 @@ export function InlineLoading({
         className,
       )}
     >
-      <Loader2
+      <CircleNotchIcon
         size={iconSize}
+        weight="regular"
         className={cn("animate-spin text-primary shrink-0", spinnerClassName)}
       />
       {resolvedText && (

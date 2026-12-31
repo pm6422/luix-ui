@@ -21,12 +21,12 @@ import { DataTable } from "@/components/custom/data-table/data-table";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { CrudTableToolbar } from "./crud-table-toolbar";
 import {
-  CheckCircleIcon as CheckCircleBoldDuotone,
-  CloseCircleIcon as CloseCircleBoldDuotone,
-  MenuDotsIcon as MenuDotsBoldDuotone,
-  TrashBin2Icon as TrashBin2BoldDuotone,
-} from "@solar-icons/react/bold-duotone";
-import { RefreshIcon as RefreshLinear } from "@solar-icons/react/linear";
+  ArrowsClockwiseIcon,
+  CheckCircleIcon,
+  DotsThreeIcon,
+  TrashIcon,
+  XCircleIcon,
+} from "@phosphor-icons/react";
 
 export interface CrudPageLayoutProps<TData> {
   title: string;
@@ -215,7 +215,7 @@ export function CrudPageLayout<TData>({
                     </strong>{" "}
                     selected
                   </span>
-                  <CloseCircleBoldDuotone size={15} />
+                  <XCircleIcon size={15} weight="regular" />
                 </Button>
 
                 {onBatchUpdateStatus && (
@@ -230,8 +230,9 @@ export function CrudPageLayout<TData>({
                             disabled={isBatchUpdatingStatus}
                             className="h-8 w-8 bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer"
                           >
-                            <CheckCircleBoldDuotone
+                            <CheckCircleIcon
                               size={16}
+                              weight="regular"
                               className="text-primary"
                             />
                           </Button>
@@ -271,7 +272,7 @@ export function CrudPageLayout<TData>({
                         onClick={handleOpenDeleteConfirm}
                         className="h-8 px-2.5 text-xs font-semibold gap-1.5 cursor-pointer"
                       >
-                        <TrashBin2BoldDuotone size={15} />
+                        <TrashIcon size={15} weight="regular" />
                         <span className="tabular-nums">
                           {locale.deleteCount(selectedIds.length)}
                         </span>
@@ -300,8 +301,9 @@ export function CrudPageLayout<TData>({
               onClick={onRefresh}
               className="group h-8 px-2.5 gap-1.5 text-xs font-medium bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer"
             >
-              <RefreshLinear
+              <ArrowsClockwiseIcon
                 size={14}
+                weight="regular"
                 className={cn(
                   "shrink-0",
                   loading
@@ -324,7 +326,7 @@ export function CrudPageLayout<TData>({
                   size="sm"
                   className="h-8 px-2.5 gap-1.5 text-xs font-medium bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer"
                 >
-                  <MenuDotsBoldDuotone size={15} />
+                  <DotsThreeIcon size={15} weight="bold" />
                   {resolvedMoreLabel}
                 </Button>
               </DropdownMenuTrigger>

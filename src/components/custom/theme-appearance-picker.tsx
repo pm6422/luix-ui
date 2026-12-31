@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CheckCircleIcon as CheckCircleBold } from "@solar-icons/react/bold";
+import { CheckCircleIcon } from "@phosphor-icons/react";
 import {
   choiceCardClass,
   choiceMarkClass,
@@ -180,7 +180,7 @@ export function ThemeAppearancePicker({
                       : "pointer-events-none scale-0 opacity-0",
                   )}
                 >
-                  <CheckCircleBold size={18} />
+                  <CheckCircleIcon size={18} weight="fill" />
                 </div>
                 {option.renderMockup()}
               </div>

@@ -25,7 +25,7 @@ export default defineConfig({
     "cn",
     "lucide-react",
     "react-hook-form",
-    "@solar-icons/react",
+    "@phosphor-icons/react",
     "sonner",
     "zod",
   ],

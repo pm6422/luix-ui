@@ -1,7 +1,5 @@
 import React, { useState } from "react";
-import {
-  TrashBin2Icon as TrashBin2BoldDuotone,
-} from "@solar-icons/react/bold-duotone";
+import { TrashIcon } from "@phosphor-icons/react";
 import { type CrudRow } from "@/lib/table-features";
 import { Button } from "@/components/ui/button";
 import { ConfirmPopover } from "@/components/custom/confirm-popover";
@@ -87,7 +85,7 @@ export function DataTableRowActions<TData>({
           onOpenChange={handleOpenChange}
         >
           <Button variant="secondary" className="flex size-8 p-0 text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer">
-            <TrashBin2BoldDuotone size={16} />
+            <TrashIcon size={16} weight="regular" />
             <span className="sr-only">{locale.deleteLabel}</span>
           </Button>
         </ConfirmPopover>
