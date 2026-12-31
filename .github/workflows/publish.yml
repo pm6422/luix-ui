@@ -16,8 +16,10 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - name: Record start time
-        run: echo "START_TIME=$(date +%s)" >> "$GITHUB_ENV"
+      - name: Record start time and version
+        run: |
+          echo "START_TIME=$(date +%s)" >> "$GITHUB_ENV"
+          echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
 
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,49 +34,27 @@ jobs:
 
       - name: Notify ntfy on Success
         if: success()
-        # A failed notification must not mark a published version as failed.
-        continue-on-error: true
-        env:
-          NTFY_CI_URL: ${{ secrets.NTFY_CI_URL }}
-        run: |
-          if [[ -z "$NTFY_CI_URL" ]]; then
-            echo "NTFY_CI_URL secret is not set; skipping ntfy notification."
-            exit 0
-          fi
-          VERSION="${GITHUB_REF_NAME#v}"
-          DURATION="$(( ($(date +%s) - START_TIME) / 60 ))m $(( ($(date +%s) - START_TIME) % 60 ))s"
-          curl -fsS \
-            -H "Title: @luixtech/ui v${VERSION} Published" \
-            -H "Priority: default" \
-            -H "Tags: package,green_circle" \
-            -H "Icon: https://luixtech.com/icon-512.png" \
-            -H "Actions: view, View on npm, https://www.npmjs.com/package/@luixtech/ui/v/${VERSION}" \
-            --data-binary @- "$NTFY_CI_URL" <<EOF
-          Package: @luixtech/ui@${VERSION}
-          Published to npm registry with provenance.
-          Duration: ${DURATION}
-          EOF
+        uses: pm6422/luix-actions/notify@v1
+        with:
+          ntfy-url: ${{ secrets.NTFY_CI_URL }}
+          status: success
+          title: "@luixtech/ui v${{ env.VERSION }} Published"
+          tags: package,green_circle
+          icon-url: https://luixtech.com/icon-512.png
+          link-label: View on npm
+          link-url: https://www.npmjs.com/package/@luixtech/ui/v/${{ env.VERSION }}
+          message: |-
+            Package: @luixtech/ui@${{ env.VERSION }}
+            Published to npm registry with provenance.
+          start-time: ${{ env.START_TIME }}
 
       - name: Notify ntfy on Failure
         if: failure()
-        continue-on-error: true
-        env:
-          NTFY_CI_URL: ${{ secrets.NTFY_CI_URL }}
-        run: |
-          if [[ -z "$NTFY_CI_URL" ]]; then
-            echo "NTFY_CI_URL secret is not set; skipping ntfy notification."
-            exit 0
-          fi
-          VERSION="${GITHUB_REF_NAME#v}"
-          DURATION="$(( ($(date +%s) - START_TIME) / 60 ))m $(( ($(date +%s) - START_TIME) % 60 ))s"
-          curl -fsS \
-            -H "Title: @luixtech/ui Publish Failed" \
-            -H "Priority: high" \
-            -H "Tags: red_circle" \
-            -H "Icon: https://luixtech.com/icon-512.png" \
-            -H "Actions: view, View Logs, ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            --data-binary @- "$NTFY_CI_URL" <<EOF
-          Release ${VERSION:-unknown} failed to publish to npm.
-          Duration: ${DURATION}
-          Check GitHub Actions logs for details.
-          EOF
+        uses: pm6422/luix-actions/notify@v1
+        with:
+          ntfy-url: ${{ secrets.NTFY_CI_URL }}
+          status: failure
+          title: "@luixtech/ui Publish Failed"
+          icon-url: https://luixtech.com/icon-512.png
+          message: Release ${{ env.VERSION || 'unknown' }} failed to publish to npm.
+          start-time: ${{ env.START_TIME }}
