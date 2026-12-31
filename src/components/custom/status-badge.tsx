@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ComponentProps } from "react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -12,17 +12,18 @@ const TONE_CLASSES: Record<BadgeTone, string> = {
   neutral: "bg-muted text-muted-foreground",
 };
 
-export interface StatusBadgeProps {
+export interface StatusBadgeProps extends ComponentProps<"span"> {
   tone?: BadgeTone;
-  children: ReactNode;
-  className?: string;
 }
 
-/** A small label for a state, for example of a job. */
+/**
+ * A small label for a state, for example of a job. It passes on all other props, so it can be the
+ * trigger of a dialog or tooltip.
+ */
 export function StatusBadge({
   tone = "neutral",
-  children,
   className,
+  ...props
 }: StatusBadgeProps) {
   return (
     <Badge
@@ -32,8 +33,7 @@ export function StatusBadge({
         TONE_CLASSES[tone],
         className,
       )}
-    >
-      {children}
-    </Badge>
+      {...props}
+    />
   );
 }
