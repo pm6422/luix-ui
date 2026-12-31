@@ -22,6 +22,10 @@ export interface UILocale {
   dialog: {
     close: string;
   };
+  errorText: {
+    message: string;
+    retryLabel: string;
+  };
   serverUnreachable: {
     message: string;
     retryLabel: string;
@@ -215,6 +219,10 @@ export const enLocale: UILocale = {
   dialog: {
     close: "Close",
   },
+  errorText: {
+    message: "Something went wrong.",
+    retryLabel: "Try again",
+  },
   serverUnreachable: {
     message: "The server cannot be reached.",
     retryLabel: "Try again",
@@ -399,6 +407,10 @@ export const zhCNLocale: UILocale = {
   },
   dialog: {
     close: "关闭",
+  },
+  errorText: {
+    message: "出错了。",
+    retryLabel: "重试",
   },
   serverUnreachable: {
     message: "无法连接服务器。",
