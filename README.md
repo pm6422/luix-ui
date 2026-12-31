@@ -35,30 +35,22 @@ export function App() {
 
 ## Icons
 
-Components use [`@phosphor-icons/react`](https://www.npmjs.com/package/@phosphor-icons/react) (MIT), which npm installs as a peer dependency. `ThemeProvider` wraps children in `<IconContext.Provider value={{ weight: "fill" }}>`, so follow the shared weight convention:
+Icons come from [`@phosphor-icons/react`](https://www.npmjs.com/package/@phosphor-icons/react) (MIT), a peer dependency. `ThemeProvider` sets the default weight `fill`:
 
-- **`fill` (default)**: toolbars, tables, menus, form inputs, navigation items, selected indicators, and semantic status feedback (`Notice`, `ConfirmDialog`, `Toaster`, `CopyStatusIcon`, etc.).
-- **`regular`**: pure linear/structural strokes (carets, arrows, `+`, `−`, `×`, checkmarks, spinners, magnifying glass, link, sort, fingerprint, waveform, list, drag handles) and unselected toggle states (e.g. unfavorited star).
-- **`duotone`**: `EmptyState` icons and large hero badges (e.g. `LocalSignInCard`).
-- **`bold`**: micro structural marks (dialog close `X`, numeric stepper `−` / `+`, checkmarks, `DotsThree`).
-- **Add and create actions**: always `<PlusIcon weight="regular" size={16} />`, not `PlusCircleIcon` or `PlusSquareIcon`. Without `weight="regular"` the `fill` default draws a solid square.
+| Weight | Use |
+| :--- | :--- |
+| `fill` (default) | Actions, menus, navigation, status |
+| `regular` | Line icons (arrows, carets, `+`, `−`, `×`, check marks, spinners, search, link, sort, lists, drag handles) and toggles that are off |
+| `bold` | Very small marks, such as the `X` of dialogs |
+| `duotone` | Large icons; `EmptyState` sets it itself |
 
-```tsx
-import { CaretRightIcon, UserIcon } from "@phosphor-icons/react";
+Buttons that add something use `<PlusIcon weight="regular" size={16} />`. With `fill` it would be a solid square.
 
-<UserIcon size={18} />
-<CaretRightIcon size={14} weight="regular" />
-```
+## Languages
 
-`EmptyState` and `MobileNav` natively accept Phosphor icons and apply `duotone` and `fill` respectively.
-
-## Localization (i18n)
-
-Wrap your app with `UILocaleProvider` to localize all built-in labels across custom components (`ThemeAppearancePicker`, `AccountMenu`, `ConfirmDialog`, `SimpleTable`, `FormDialog`, `FormErrors`, `DataTable`, `CrudPageLayout`, etc.). Built-in locales include `"en"` (default) and `"zh-CN"`, and partial overrides are also supported:
+Built-in texts are in English (default) and Chinese (`zh-CN`); single texts can be overridden:
 
 ```tsx
-import { UILocaleProvider, resolveUILocale } from "@luixtech/ui";
-
 <UILocaleProvider locale={resolveUILocale(currentLang)}>
   <App />
 </UILocaleProvider>
@@ -66,13 +58,15 @@ import { UILocaleProvider, resolveUILocale } from "@luixtech/ui";
 
 ## Style check
 
-`luix-style-lint [directory]` (default `src`) reports colors outside the design tokens, input fields and buttons with their own corners instead of the default ones, icons of other libraries, `PlusCircleIcon` and `PlusSquareIcon`, and line icons without a `weight`. `--warn` only lists them. A line with `luix-style-ignore` is skipped, and so is a file with it at the top.
+`luix-style-lint [directory]` (default `src`) reports:
 
-```json
-"lint:style": "luix-style-lint"
-```
+- colors outside the design tokens
+- input fields and buttons with their own corners
+- icons of other libraries, `PlusCircleIcon` and `PlusSquareIcon`, and line icons without a `weight`
 
-## Included Modules
+`--warn` only lists them. `luix-style-ignore` in a line skips the line, at the top of a file the whole file.
+
+## Components
 
 - **Theme & Feedback**: `ThemeProvider`, `useTheme`, `Toaster`, `InlineLoading`, `RouteLoading`
 - **Sign-in & Account**: `useSession` (current user, sign-in settings, end of the session, silent sign-in), `useSilentSignIn`, `usePendingNavigation` (loading state of sign-in links; hides the page first in apps on the iOS home screen), `leavePage` (leaves for another site with the same fade), `signInUrl`, `signOut`, `accountSwitcher`, `AuthErrorBanner`, `ServerUnreachable`, `LocalSignInCard`, `AccountMenu`, `AccountSettingsLayout`, `AccountAppearance`, `AccountHubPreferences`, `DisplayPreferencesForm`
@@ -84,13 +78,18 @@ import { UILocaleProvider, resolveUILocale } from "@luixtech/ui";
 - **Data Table & CRUD (`@luixtech/ui/table`)**: `DataTable`, `CrudPageLayout`, `CrudTableToolbar`, `DataTableColumnHeader`, `DataTableFacetedFilter`, `DataTablePagination`, `DataTableRowActions`, `DataTableSortList`, `DataTableViewOptions`, `crudTableFeatures`
 - **Base Primitives (`ui/*`)**: shadcn/ui + Radix primitives (`Button`, `Dialog`, `Input`, `Select`, `Table`, `Tabs`, `Tooltip`, etc.)
 
-Do not style the shadcn files in `src/components/ui`; keep them as shadcn delivers them, so they can be updated. Our look belongs into a wrapper in `src/components/custom` (for inputs, selects, checkboxes, switches and menu marks: `form-field/controls.tsx`), which `src/index.ts` exports under the original name. Components of the library import the wrapper, not the original. `action-bar` and `input-group` are our own.
+## Development
 
-## Publishing
-
-Push a `v*` tag (e.g. `git tag v0.1.0 && git push --tags`) to trigger `.github/workflows/publish.yml`, or run locally:
+Do not style the shadcn files in `src/components/ui`, so they can be updated. Our look belongs into a wrapper in `src/components/custom` (for inputs, selects, checkboxes, switches and menu marks: `form-field/controls.tsx`), which `src/index.ts` exports under the original name. Components of the library import the wrapper. `action-bar` and `input-group` are our own.
 
 ```bash
+npm run typecheck
 npm run build
-npm publish --access public
+```
+
+To publish, raise the version and push its tag; GitHub Actions does the rest:
+
+```bash
+npm version patch
+git push --follow-tags
 ```
