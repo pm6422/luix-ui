@@ -94,6 +94,10 @@ export {
   type ServerUnreachableProps,
 } from "@/components/custom/server-unreachable";
 export {
+  SignInButton,
+  type SignInButtonProps,
+} from "@/components/custom/sign-in-button";
+export {
   LocalSignInCard,
   type LocalSignInCardProps,
 } from "@/components/custom/local-sign-in-card";

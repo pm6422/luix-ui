@@ -30,6 +30,10 @@ export interface UILocale {
     message: string;
     retryLabel: string;
   };
+  signInButton: {
+    label: string;
+    pendingLabel: string;
+  };
   localSignIn: {
     title: string;
     description: string;
@@ -227,6 +231,10 @@ export const enLocale: UILocale = {
     message: "The server cannot be reached.",
     retryLabel: "Try again",
   },
+  signInButton: {
+    label: "Sign In",
+    pendingLabel: "Signing In...",
+  },
   localSignIn: {
     title: "Sign In",
     description: "Sign in with the local account of this application.",
@@ -415,6 +423,10 @@ export const zhCNLocale: UILocale = {
   serverUnreachable: {
     message: "无法连接服务器。",
     retryLabel: "重试",
+  },
+  signInButton: {
+    label: "登录",
+    pendingLabel: "正在跳转...",
   },
   localSignIn: {
     title: "登录",
