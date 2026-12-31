@@ -25,3 +25,7 @@ export {
   CrudTableToolbar,
   type CrudTableToolbarProps,
 } from "@/components/custom/crud-table/crud-table-toolbar";
+export {
+  useClientCrudTable,
+  type UseClientCrudTableOptions,
+} from "@/hooks/use-client-crud-table";

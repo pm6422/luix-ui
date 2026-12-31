@@ -180,6 +180,8 @@ export interface UILocale {
     batchDeleteTitle: string;
     batchDeleteMessage: (count: number, entity: string) => string;
     deleteConfirmText: string;
+    deleted: (entity: string) => string;
+    batchDeleted: (count: number, entity: string) => string;
   };
 }
 
@@ -372,6 +374,9 @@ export const enLocale: UILocale = {
     batchDeleteMessage: (count, entity) =>
       `Are you sure you want to delete ${count} selected ${entity.toLowerCase()}(s)? This action cannot be undone.`,
     deleteConfirmText: "Delete",
+    deleted: (entity) => `${entity} deleted`,
+    batchDeleted: (count, entity) =>
+      `Deleted ${count} ${entity.toLowerCase()}(s)`,
   },
 };
 
@@ -552,6 +557,8 @@ export const zhCNLocale: UILocale = {
     batchDeleteMessage: (count, entity) =>
       `确定要删除所选的 ${count} 项${entity}吗？此操作无法撤销。`,
     deleteConfirmText: "删除",
+    deleted: (entity) => `已删除${entity}`,
+    batchDeleted: (count, entity) => `已删除 ${count} 项${entity}`,
   },
 };
 
