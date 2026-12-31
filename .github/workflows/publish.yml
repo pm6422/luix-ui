@@ -47,6 +47,7 @@ jobs:
             -H "Title: @luixtech/ui v${VERSION} Published" \
             -H "Priority: default" \
             -H "Tags: package,green_circle" \
+            -H "Icon: https://luixtech.com/icon-512.png" \
             -H "Actions: view, View on npm, https://www.npmjs.com/package/@luixtech/ui/v/${VERSION}" \
             --data-binary @- "$NTFY_CI_URL" <<EOF
           Package: @luixtech/ui@${VERSION}
@@ -70,6 +71,7 @@ jobs:
             -H "Title: @luixtech/ui Publish Failed" \
             -H "Priority: high" \
             -H "Tags: red_circle" \
+            -H "Icon: https://luixtech.com/icon-512.png" \
             -H "Actions: view, View Logs, ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             --data-binary @- "$NTFY_CI_URL" <<EOF
           Release ${VERSION:-unknown} failed to publish to npm.
