@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import {
   CaretUpDownIcon,
   CheckIcon,
-  PlusCircleIcon,
+  PlusIcon,
   XCircleIcon,
   XIcon,
 } from "@phosphor-icons/react";
@@ -282,7 +282,7 @@ const MultiSelect: React.ForwardRefRenderFunction<
                 className="flex items-center justify-center gap-1 my-1"
               >
                 <Button variant="ghost" className="flex-1 justify-center gap-2">
-                  <PlusCircleIcon className="size-5" />
+                  <PlusIcon weight="regular" size={16} />
                   {query}
                 </Button>
               </CommandEmpty>

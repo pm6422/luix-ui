@@ -41,6 +41,7 @@ Components use [`@phosphor-icons/react`](https://www.npmjs.com/package/@phosphor
 - **`regular`**: pure linear/structural strokes (carets, arrows, `+`, `−`, `×`, checkmarks, spinners, magnifying glass, link, sort, fingerprint, waveform, list, drag handles) and unselected toggle states (e.g. unfavorited star).
 - **`duotone`**: `EmptyState` icons and large hero badges (e.g. `LocalSignInCard`).
 - **`bold`**: micro structural marks (dialog close `X`, numeric stepper `−` / `+`, checkmarks, `DotsThree`).
+- **Add and create actions**: always `<PlusIcon weight="regular" size={16} />`, not `PlusCircleIcon` or `PlusSquareIcon`. Without `weight="regular"` the `fill` default draws a solid square.
 
 ```tsx
 import { CaretRightIcon, UserIcon } from "@phosphor-icons/react";
