@@ -60,7 +60,7 @@ export function CrudTableToolbar<TData>({
               className="h-8 px-2 lg:px-3 text-xs gap-1.5 font-medium text-muted-foreground hover:text-foreground transition-colors shrink-0 cursor-pointer"
             >
               {resetLabel ?? locale.resetLabel}
-              <XCircleIcon size={15} weight="regular" />
+              <XCircleIcon size={15} />
             </Button>
           )}
         </div>

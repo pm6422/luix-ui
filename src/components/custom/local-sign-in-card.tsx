@@ -147,7 +147,7 @@ export function LocalSignInCard({
           <SignInField
             id="username"
             label={locale.usernameLabel}
-            icon={<UserCircleIcon size={20} weight="regular" />}
+            icon={<UserCircleIcon size={20} />}
           >
             <Input
               id="username"
@@ -163,7 +163,7 @@ export function LocalSignInCard({
           <SignInField
             id="password"
             label={locale.passwordLabel}
-            icon={<LockKeyIcon size={20} weight="regular" />}
+            icon={<LockKeyIcon size={20} />}
           >
             <Input
               id="password"
@@ -188,9 +188,9 @@ export function LocalSignInCard({
               className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground/70 transition-colors hover:bg-muted/70 hover:text-foreground"
             >
               {showPassword ? (
-                <EyeSlashIcon size={18} weight="regular" />
+                <EyeSlashIcon size={18} />
               ) : (
-                <EyeIcon size={18} weight="regular" />
+                <EyeIcon size={18} />
               )}
             </button>
           </SignInField>

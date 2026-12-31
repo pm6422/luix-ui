@@ -174,7 +174,6 @@ export function AccountMenu({
           >
             <ShieldCheckIcon
               size={16}
-              weight="regular"
               className="mr-2 text-primary"
             />
             <span className="truncate">{locale.manageAccountLabel}</span>
@@ -192,7 +191,6 @@ export function AccountMenu({
           >
             <UsersIcon
               size={16}
-              weight="regular"
               className="mr-2 text-primary"
             />
             <span className="truncate">{locale.switchAccountLabel}</span>
@@ -210,7 +208,7 @@ export function AccountMenu({
             className="cursor-pointer font-medium text-xs text-rose-500 hover:text-rose-500 focus:text-rose-500"
             onSelect={(e) => e.preventDefault()}
           >
-            <SignOutIcon size={16} weight="regular" className="mr-2 text-rose-500" />
+            <SignOutIcon size={16} className="mr-2 text-rose-500" />
             {resolvedSignOutLabel}
           </DropdownMenuItem>
         </ConfirmDialog>

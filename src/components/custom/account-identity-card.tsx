@@ -149,7 +149,7 @@ export function AccountIdentityCard({
             <div className="flex min-w-0 items-center gap-3">
               {email && (
                 <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
-                  <EnvelopeSimpleIcon size={15} weight="regular" className="shrink-0 opacity-70" />
+                  <EnvelopeSimpleIcon size={15} className="shrink-0 opacity-70" />
                   <span className="truncate">{email}</span>
                   {isOidc && (
                     <span

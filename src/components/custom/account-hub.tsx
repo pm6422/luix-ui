@@ -125,7 +125,7 @@ export function AccountHubSignOut({
         <AccountHubRow
           title={locale.switchAccountLabel}
           description={locale.switchAccountDescription}
-          icon={<UsersIcon size={18} weight="regular" />}
+          icon={<UsersIcon size={18} />}
           onClick={onSwitchAccount}
         />
       )}
@@ -146,7 +146,7 @@ export function AccountHubSignOut({
           className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-rose-500/10 active:bg-rose-500/20"
         >
           <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-500">
-            <SignOutIcon size={18} weight="regular" />
+            <SignOutIcon size={18} />
           </span>
           <span className="flex min-w-0 flex-col">
             <span className="truncate text-xs font-bold text-rose-500">

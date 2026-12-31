@@ -65,11 +65,6 @@ export function AccountSettingsLayout({
   const { theme } = useTheme();
   const lang = useUILocaleTag();
   const isHub = /^\/account\/?$/.test(pathname);
-  const isPrefs =
-    pathname === "/account" ||
-    pathname === "/account/" ||
-    pathname === "/account/settings";
-  const isAppearance = pathname === "/account/appearance";
   const accountUrl = accountCenterUrl(oidcOrigin, { theme, lang });
 
   return (
@@ -82,17 +77,12 @@ export function AccountSettingsLayout({
             title: locale.displayPreferencesTitle,
             href: "/account",
             aliases: ["/account/", "/account/settings"],
-            icon: <GearSixIcon size={18} weight={isPrefs ? "fill" : "regular"} />,
+            icon: <GearSixIcon size={18} />,
           },
           {
             title: locale.appearanceTitle,
             href: "/account/appearance",
-            icon: (
-              <PaletteIcon
-                size={18}
-                weight={isAppearance ? "fill" : "regular"}
-              />
-            ),
+            icon: <PaletteIcon size={18} />,
           },
           ...items,
           ...(accountUrl
@@ -100,7 +90,7 @@ export function AccountSettingsLayout({
                 {
                   title: locale.accountCenterTitle,
                   href: accountUrl,
-                  icon: <ShieldCheckIcon size={18} weight="regular" />,
+                  icon: <ShieldCheckIcon size={18} />,
                   external: true,
                 },
               ]
@@ -164,13 +154,13 @@ export function AccountHubPreferences({
       <AccountHubRow
         title={locale.displayPreferencesTitle}
         description={locale.displayPreferencesHint}
-        icon={<GearSixIcon size={18} weight="regular" />}
+        icon={<GearSixIcon size={18} />}
         onClick={() => navigate("/account/settings")}
       />
       <AccountHubRow
         title={locale.appearanceTitle}
         description={locale.appearanceHint}
-        icon={<PaletteIcon size={18} weight="regular" />}
+        icon={<PaletteIcon size={18} />}
         onClick={() => navigate("/account/appearance")}
       />
       {children}
@@ -178,7 +168,7 @@ export function AccountHubPreferences({
         <AccountHubRow
           title={locale.accountCenterTitle}
           description={locale.accountCenterHint}
-          icon={<ShieldCheckIcon size={18} weight="regular" />}
+          icon={<ShieldCheckIcon size={18} />}
           onClick={() => {
             const url = accountCenterUrl(resolvedOrigin, { theme, lang });
             if (url) leavePage(url);

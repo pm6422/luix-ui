@@ -58,7 +58,7 @@ export function MobileNav({
               <div className="relative mb-0.5">
                 <Icon
                   size={22}
-                  weight={active ? "fill" : "regular"}
+                  weight="fill"
                   className={cn(
                     "transition-all duration-200 group-active:scale-90",
                     active && "scale-105",

@@ -141,7 +141,7 @@ export function DataTableSortList<TData>({
                       onClick={() => onRemoveSort(sort.id)}
                       className="h-8 w-8 text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 shrink-0 cursor-pointer"
                     >
-                      <TrashIcon size={15} weight="regular" />
+                      <TrashIcon size={15} />
                     </Button>
 
                     <div className="h-8 w-8 flex items-center justify-center border border-border/40 rounded-md text-muted-foreground/60 shrink-0 bg-muted/20">

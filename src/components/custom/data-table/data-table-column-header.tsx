@@ -65,7 +65,7 @@ export function DataTableColumnHeader<TData, TValue>({
           {column.getCanHide() && <DropdownMenuSeparator />}
           {column.getCanHide() && (
             <DropdownMenuItem onClick={() => column.toggleVisibility(false)} className="text-xs font-semibold">
-              <EyeSlashIcon size={14} weight="regular" className="mr-2 text-muted-foreground" />
+              <EyeSlashIcon size={14} className="mr-2 text-muted-foreground" />
               {locale.hide}
             </DropdownMenuItem>
           )}

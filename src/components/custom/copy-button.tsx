@@ -29,7 +29,6 @@ export function CopyStatusIcon({
   ) : (
     <CopyIcon
       size={size}
-      weight="regular"
       className={cn("shrink-0", className)}
     />
   );

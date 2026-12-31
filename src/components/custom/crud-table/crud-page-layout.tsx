@@ -215,7 +215,7 @@ export function CrudPageLayout<TData>({
                     </strong>{" "}
                     selected
                   </span>
-                  <XCircleIcon size={15} weight="regular" />
+                  <XCircleIcon size={15} />
                 </Button>
 
                 {onBatchUpdateStatus && (
@@ -232,7 +232,6 @@ export function CrudPageLayout<TData>({
                           >
                             <CheckCircleIcon
                               size={16}
-                              weight="regular"
                               className="text-primary"
                             />
                           </Button>
@@ -272,7 +271,7 @@ export function CrudPageLayout<TData>({
                         onClick={handleOpenDeleteConfirm}
                         className="h-8 px-2.5 text-xs font-semibold gap-1.5 cursor-pointer"
                       >
-                        <TrashIcon size={15} weight="regular" />
+                        <TrashIcon size={15} />
                         <span className="tabular-nums">
                           {locale.deleteCount(selectedIds.length)}
                         </span>

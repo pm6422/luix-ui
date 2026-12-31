@@ -6,6 +6,8 @@ import {
   ReactNode,
 } from "react";
 
+import { IconContext } from "@phosphor-icons/react";
+
 export type Theme = "dark" | "light" | "system";
 
 export type ThemeProviderProps = {
@@ -23,6 +25,8 @@ const initialState: ThemeProviderState = {
   theme: "dark",
   setTheme: () => null,
 };
+
+const DEFAULT_ICON_CONTEXT = { weight: "fill" as const };
 
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
@@ -84,7 +88,9 @@ export function ThemeProvider({
 
   return (
     <ThemeProviderContext.Provider {...props} value={value}>
-      {children}
+      <IconContext.Provider value={DEFAULT_ICON_CONTEXT}>
+        {children}
+      </IconContext.Provider>
     </ThemeProviderContext.Provider>
   );
 }

@@ -218,7 +218,6 @@ const MultiSelect: React.ForwardRefRenderFunction<
                           : value
                         : option?.label}
                       <XCircleIcon
-                        weight="regular"
                         className="ml-1 size-4"
                         onClick={(event) => {
                           event.stopPropagation();
@@ -283,7 +282,7 @@ const MultiSelect: React.ForwardRefRenderFunction<
                 className="flex items-center justify-center gap-1 my-1"
               >
                 <Button variant="ghost" className="flex-1 justify-center gap-2">
-                  <PlusCircleIcon weight="regular" className="size-5" />
+                  <PlusCircleIcon className="size-5" />
                   {query}
                 </Button>
               </CommandEmpty>

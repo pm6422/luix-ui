@@ -35,20 +35,21 @@ export function App() {
 
 ## Icons
 
-Components use [`@phosphor-icons/react`](https://www.npmjs.com/package/@phosphor-icons/react) (MIT), which npm installs as a peer dependency. Follow the shared weight convention:
+Components use [`@phosphor-icons/react`](https://www.npmjs.com/package/@phosphor-icons/react) (MIT), which npm installs as a peer dependency. `ThemeProvider` wraps children in `<IconContext.Provider value={{ weight: "fill" }}>`, so follow the shared weight convention:
 
-- **`regular` (default)**: toolbars, tables, menus, form inputs, arrows, and unselected navigation items.
-- **`fill`**: active navigation items, selected indicators, and semantic status feedback (`Notice`, `ConfirmDialog`, `Toaster`, `CopyStatusIcon`, etc.).
+- **`fill` (default)**: toolbars, tables, menus, form inputs, navigation items, selected indicators, and semantic status feedback (`Notice`, `ConfirmDialog`, `Toaster`, `CopyStatusIcon`, etc.).
+- **`regular`**: pure linear/structural strokes (carets, arrows, `+`, `−`, `×`, checkmarks, spinners, magnifying glass, link, sort, fingerprint, waveform, list, drag handles) and unselected toggle states (e.g. unfavorited star).
 - **`duotone`**: `EmptyState` icons and large hero badges (e.g. `LocalSignInCard`).
 - **`bold`**: micro structural marks (dialog close `X`, numeric stepper `−` / `+`, checkmarks, `DotsThree`).
 
 ```tsx
-import { UserIcon } from "@phosphor-icons/react";
+import { CaretRightIcon, UserIcon } from "@phosphor-icons/react";
 
-<UserIcon size={18} weight="regular" />
+<UserIcon size={18} />
+<CaretRightIcon size={14} weight="regular" />
 ```
 
-`EmptyState` and `MobileNav` natively accept Phosphor icons and apply `duotone` and `active ? "fill" : "regular"` respectively.
+`EmptyState` and `MobileNav` natively accept Phosphor icons and apply `duotone` and `fill` respectively.
 
 ## Localization (i18n)
 

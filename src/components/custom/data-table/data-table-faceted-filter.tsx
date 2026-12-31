@@ -106,10 +106,10 @@ export function DataTableFacetedFilter<TData, TValue>({
               className="rounded-sm opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               onClick={onReset}
             >
-              <XCircleIcon size={16} weight="regular" className="text-foreground/75" />
+              <XCircleIcon size={16} className="text-foreground/75" />
             </div>
           ) : (
-            <PlusCircleIcon size={16} weight="regular" className="text-muted-foreground" />
+            <PlusCircleIcon size={16} className="text-muted-foreground" />
           )}
           <span>{title}</span>
           {selectedValues?.size > 0 && (

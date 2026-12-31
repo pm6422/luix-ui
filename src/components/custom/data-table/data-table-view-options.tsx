@@ -34,7 +34,7 @@ export function DataTableViewOptions<TData>({
             className,
           )}
         >
-          <SlidersHorizontalIcon size={16} weight="regular" />
+          <SlidersHorizontalIcon size={16} />
           {locale.view}
         </Button>
       </DropdownMenuTrigger>
