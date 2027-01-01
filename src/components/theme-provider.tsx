@@ -30,6 +30,13 @@ const DEFAULT_ICON_CONTEXT = { weight: "fill" as const };
 
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
+let activeTheme: Theme | undefined;
+
+/** The chosen theme, including "system", for code outside of components. Undefined without a provider. */
+export function getActiveTheme(): Theme | undefined {
+  return activeTheme;
+}
+
 function readStoredTheme(storageKey: string, fallback: Theme): Theme {
   if (typeof window === "undefined") return fallback;
   try {
@@ -52,6 +59,8 @@ export function ThemeProvider({
   const [theme, setThemeState] = useState<Theme>(() =>
     readStoredTheme(storageKey, defaultTheme),
   );
+  // Set while rendering, because the sign-in links below read it during the same rendering.
+  activeTheme = theme;
 
   useEffect(() => {
     const root = window.document.documentElement;

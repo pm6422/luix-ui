@@ -1,11 +1,25 @@
-import type { Theme } from "@/components/theme-provider";
+import { getActiveTheme, type Theme } from "@/components/theme-provider";
 
 /** Errors after which the same account would only be refused again. */
 const REFUSED = new Set(["access_denied", "account_disabled"]);
 
+/** Adds the theme and language of the application, so that the sign-in page looks the same. */
+function withAppearance(loginUrl: string, prompt?: string): string {
+  if (!loginUrl) return loginUrl;
+  const params = new URLSearchParams();
+  if (prompt) params.set("prompt", prompt);
+  const theme = inferTheme();
+  const lang = inferDocumentLang();
+  if (theme) params.set("theme", theme);
+  if (lang) params.set("lang", lang);
+  const query = params.toString();
+  if (!query) return loginUrl;
+  return `${loginUrl}${loginUrl.includes("?") ? "&" : "?"}${query}`;
+}
+
 /** The address that asks for an account, even if somebody is signed in to the identity provider. */
 export function switchAccountUrl(loginUrl: string): string {
-  return `${loginUrl}${loginUrl.includes("?") ? "&" : "?"}prompt=login`;
+  return withAppearance(loginUrl, "login");
 }
 
 export type AccountCenterSection = "profile" | "security" | "sessions";
@@ -17,7 +31,9 @@ export interface AccountCenterUrlOptions {
   lang?: string;
 }
 
-function inferDocumentTheme(): Theme | undefined {
+function inferTheme(): Theme | undefined {
+  const active = getActiveTheme();
+  if (active) return active;
   if (typeof document === "undefined") return undefined;
   const { classList } = document.documentElement;
   if (classList.contains("dark")) return "dark";
@@ -47,7 +63,7 @@ export function accountCenterUrl(
   const returnTo =
     options?.returnTo ??
     (typeof window !== "undefined" ? window.location.href : undefined);
-  const theme = options?.theme ?? inferDocumentTheme();
+  const theme = options?.theme ?? inferTheme();
   const lang = options?.lang?.trim() || inferDocumentLang();
   const params = new URLSearchParams();
   if (returnTo) params.set("return_to", returnTo);
@@ -59,10 +75,11 @@ export function accountCenterUrl(
 
 /**
  * The address of a sign-in button. It uses the account that is signed in to the identity
- * provider, unless the application has just refused that account.
+ * provider, unless the application has just refused that account. It also carries the theme and
+ * language of the application, like `accountCenterUrl`.
  */
 export function signInUrl(loginUrl: string, errorCode?: string | null): string {
   return errorCode && REFUSED.has(errorCode)
     ? switchAccountUrl(loginUrl)
-    : loginUrl;
+    : withAppearance(loginUrl);
 }
