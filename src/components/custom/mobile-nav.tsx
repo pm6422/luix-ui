@@ -17,7 +17,10 @@ export interface MobileNavProps {
   className?: string;
 }
 
-/** The menu at the bottom of the screen on phones. */
+/**
+ * The menu at the bottom of the screen on phones, in the style of the iOS tab bar: a floating glass capsule
+ * with a selection that slides to the tapped item.
+ */
 export function MobileNav({
   items,
   pathname,
@@ -25,64 +28,61 @@ export function MobileNav({
   badgeTone = "amber",
   className,
 }: MobileNavProps) {
+  const activeIndex = items.findIndex(({ href }) =>
+    isNavActive(pathname, href),
+  );
+
   return (
     <nav
+      // With few items the capsule stays as narrow as in iOS instead of filling the screen.
+      style={{ maxWidth: `min(32rem, ${items.length * 6.5}rem)` }}
       className={cn(
-        "fixed inset-x-2 bottom-[calc(env(safe-area-inset-bottom,0px)+0.625rem)] z-50 mx-auto h-15 max-w-lg rounded-2xl border border-border bg-card/95 font-sans shadow-lg shadow-black/5 backdrop-blur-xl sm:inset-x-4 md:hidden dark:shadow-black/40",
+        "fixed inset-x-3 bottom-[max(0.75rem,calc(env(safe-area-inset-bottom,0px)-0.75rem))] z-50 mx-auto rounded-full bg-card/65 p-1 font-sans shadow-xl shadow-black/10 ring-1 ring-foreground/10 ring-inset inset-shadow-sm inset-shadow-white/15 backdrop-blur-xl backdrop-saturate-180 select-none md:hidden dark:bg-accent/55 dark:shadow-black/50",
         className,
       )}
     >
-      <div
-        className="grid h-full w-full items-center px-1"
-        style={{
-          gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))`,
-        }}
-      >
-        {items.map(({ title, href, icon: Icon, badge = 0 }) => {
-          const active = isNavActive(pathname, href);
-          return (
-            <Link
-              key={href}
-              to={href}
-              aria-current={active ? "page" : undefined}
-              className={cn(
-                "group relative inline-flex min-w-0 touch-manipulation flex-col items-center justify-center rounded-2xl px-0.5 py-1.5 transition-all duration-200 active:scale-95",
-                active
-                  ? "text-foreground"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {active && (
-                <span className="absolute -inset-x-0.5 inset-y-0.5 -z-10 rounded-xl bg-accent animate-in fade-in zoom-in-95 duration-200" />
-              )}
-              <div className="relative mb-0.5">
-                <Icon
-                  size={22}
-                  weight="fill"
+      <div className="relative flex h-13.5">
+        {activeIndex >= 0 && (
+          <span
+            aria-hidden
+            style={{
+              width: `${100 / items.length}%`,
+              transform: `translateX(${activeIndex * 100}%)`,
+            }}
+            className="absolute inset-y-0 left-0 rounded-full bg-foreground/10 transition-transform duration-400 ease-[cubic-bezier(0.3,1.25,0.5,1)] motion-reduce:transition-none"
+          />
+        )}
+        {items.map(({ title, href, icon: Icon, badge = 0 }, index) => (
+          <Link
+            key={href}
+            to={href}
+            aria-current={index === activeIndex ? "page" : undefined}
+            className={cn(
+              "group relative flex min-w-0 flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 rounded-full transition-colors duration-200 [-webkit-tap-highlight-color:transparent]",
+              index === activeIndex ? "text-blue-500" : "text-foreground/75",
+            )}
+          >
+            <span className="relative transition-transform duration-200 group-active:scale-90">
+              <Icon size={24} weight="fill" />
+              {badge > 0 && (
+                <span
                   className={cn(
-                    "transition-all duration-200 group-active:scale-90",
-                    active && "scale-105",
+                    "absolute -top-1 -right-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] leading-none font-bold tabular-nums",
+                    badgeTone === "rose"
+                      ? "bg-rose-500 text-white"
+                      : "bg-amber-500 text-background",
                   )}
-                />
-                {badge > 0 && (
-                  <span
-                    className={cn(
-                      "absolute -right-2 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold leading-none tabular-nums",
-                      badgeTone === "rose"
-                        ? "bg-rose-500 text-white"
-                        : "bg-amber-500 text-background",
-                    )}
-                  >
-                    {badgeText(badge)}
-                  </span>
-                )}
-              </div>
-              <span className="mt-0.5 w-full truncate text-center text-[10px] font-bold leading-none tracking-tight">
-                {title}
-              </span>
-            </Link>
-          );
-        })}
+                >
+                  {badgeText(badge)}
+                </span>
+              )}
+            </span>
+            {/* The line height leaves room for letters such as "g", which "truncate" would cut off. */}
+            <span className="w-full truncate text-center text-[10px] leading-3.5 font-semibold">
+              {title}
+            </span>
+          </Link>
+        ))}
       </div>
     </nav>
   );
