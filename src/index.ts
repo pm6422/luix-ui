@@ -103,7 +103,12 @@ export {
   type LocalSignInCardProps,
 } from "@/components/custom/local-sign-in-card";
 export { TopNav, type TopNavProps } from "@/components/custom/top-nav";
-export { MobileNav, type MobileNavProps } from "@/components/custom/mobile-nav";
+export {
+  MobileNav,
+  type MobileNavButtonItem,
+  type MobileNavLinkItem,
+  type MobileNavProps,
+} from "@/components/custom/mobile-nav";
 export { isNavActive, type NavItem, type NavLink } from "@/lib/nav";
 export {
   StatusBadge,
