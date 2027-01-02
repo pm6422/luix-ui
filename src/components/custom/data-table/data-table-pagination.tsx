@@ -7,7 +7,7 @@ import {
 import { type CrudTable } from "@/lib/table-features";
 
 import { SelectItem, SelectTrigger } from "@/components/custom/form-field/controls";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/custom/button";
 import {
   Select,
   SelectContent,

@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils";
 export type BadgeTone = "emerald" | "amber" | "rose" | "blue" | "neutral";
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  emerald: "bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400",
-  amber: "bg-amber-500/10 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300",
-  rose: "bg-rose-500/10 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400",
-  blue: "bg-blue-500/10 dark:bg-blue-500/20 text-blue-700 dark:text-blue-400",
+  emerald: "bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-500",
+  amber: "bg-amber-500/10 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400",
+  rose: "bg-rose-500/10 dark:bg-rose-500/15 text-rose-700 dark:text-rose-500",
+  blue: "bg-blue-500/10 dark:bg-blue-500/15 text-blue-700 dark:text-blue-500",
   neutral: "bg-muted text-muted-foreground",
 };
 

@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { type VariantProps } from "class-variance-authority";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/custom/button";
 import { cn } from "@/lib/utils";
 
 export interface LoadingButtonProps

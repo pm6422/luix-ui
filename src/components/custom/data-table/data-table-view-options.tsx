@@ -1,7 +1,7 @@
 import { RiEqualizer2Fill } from "@remixicon/react";
 import { type CrudColumn } from "@/lib/table-features";
 import { DropdownMenuCheckboxItem } from "@/components/custom/form-field/controls";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/custom/button";
 import {
   DropdownMenu,
   DropdownMenuContent,

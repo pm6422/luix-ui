@@ -132,7 +132,7 @@ export function AccountIdentityCard({
                 className={cn(
                   "inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase",
                   isAdmin
-                    ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                    ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-500"
                     : "bg-foreground/5 text-muted-foreground",
                 )}
               >

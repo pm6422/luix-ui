@@ -13,7 +13,7 @@ import { Key } from "react";
 import { cn } from "@/lib/utils";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { formControlClassName } from "./control-styles";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/custom/button";
 import { Option } from "@/components/custom/multi-select";
 import {
   Command,

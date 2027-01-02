@@ -7,7 +7,7 @@ import {
   BaseDialog,
   type BaseDialogSize,
 } from "@/components/custom/dialog/base-dialog";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/custom/button";
 import { LoadingButton } from "@/components/custom/loading-button";
 import { toast } from "sonner";
 import { useUILocale } from "@/components/ui-locale-provider";

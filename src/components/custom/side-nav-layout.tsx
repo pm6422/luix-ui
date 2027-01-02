@@ -1,7 +1,7 @@
 import type { MouseEvent, ReactNode } from "react";
 import { RiArrowRightUpLine } from "@remixicon/react";
 import { BackButton } from "@/components/custom/back-button";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/custom/button";
 import { Separator } from "@/components/ui/separator";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";

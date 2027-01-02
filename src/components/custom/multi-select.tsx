@@ -11,7 +11,7 @@ import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 import { formControlClassName } from "@/components/custom/form-field/control-styles";
 import { Separator } from "@/components/ui/separator";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/custom/button";
 import { Badge } from "@/components/ui/badge";
 import {
   Popover,

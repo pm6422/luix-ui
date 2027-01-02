@@ -2,7 +2,7 @@ import type * as React from "react";
 import { useState } from "react";
 import { type CrudTable, type CrudRow } from "@/lib/table-features";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/custom/button";
 import { Badge } from "@/components/ui/badge";
 import { ConfirmDialog } from "@/components/custom/confirm-dialog";
 import {

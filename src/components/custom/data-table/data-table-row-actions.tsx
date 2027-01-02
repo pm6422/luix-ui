@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { RiDeleteBin6Fill } from "@remixicon/react";
 import { type CrudRow } from "@/lib/table-features";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/custom/button";
 import { ConfirmPopover } from "@/components/custom/confirm-popover";
 import { toast } from "sonner";
 import { useUILocale } from "@/components/ui-locale-provider";

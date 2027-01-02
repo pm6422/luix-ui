@@ -1,6 +1,6 @@
 import type * as React from "react";
 import { type CrudTable } from "@/lib/table-features";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/custom/button";
 import { SearchInput } from "@/components/custom/search-input";
 import { RiCloseCircleFill } from "@remixicon/react";
 import { DataTableSortList } from "@/components/custom/data-table/data-table-sort-list";

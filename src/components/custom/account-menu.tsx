@@ -7,7 +7,7 @@ import {
 } from "@remixicon/react";
 import { accountCenterOpener } from "@/lib/sign-out";
 import { Avatar } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/custom/button";
 import {
   DropdownMenu,
   DropdownMenuContent,

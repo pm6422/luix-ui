@@ -4,7 +4,7 @@ import {
   RiEyeOffFill,
 } from "@remixicon/react";
 import { type CrudColumn } from "@/lib/table-features";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/custom/button";
 import {
   DropdownMenu,
   DropdownMenuContent,

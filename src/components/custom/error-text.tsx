@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/custom/button";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { getErrorMessage } from "@/lib/handle-error";
 

@@ -5,7 +5,7 @@ import * as React from "react";
 
 import { SelectItem, SelectTrigger } from "@/components/custom/form-field/controls";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/custom/button";
 import {
   Popover,
   PopoverContent,

@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { RiCheckboxCircleFill, RiFileCopyFill } from "@remixicon/react";
 import { toast } from "sonner";
 import { ActionIconButton } from "@/components/custom/action-icon-button";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/custom/button";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { useCopied } from "@/hooks/use-copied";
 import { copyText } from "@/lib/clipboard";

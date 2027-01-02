@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/custom/button";
 import { SearchInput } from "@/components/custom/search-input";
 import { EmptyState, type EmptyStateProps } from "@/components/custom/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";

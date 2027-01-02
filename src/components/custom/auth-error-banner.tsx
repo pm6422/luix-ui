@@ -33,7 +33,7 @@ export function AuthErrorBanner({
     <div
       role="alert"
       className={cn(
-        "flex max-w-md items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-2 text-xs font-bold text-rose-600 backdrop-blur-md dark:text-rose-400",
+        "flex max-w-md items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-2 text-xs font-bold text-rose-600 backdrop-blur-md dark:text-rose-500",
         className,
       )}
     >
