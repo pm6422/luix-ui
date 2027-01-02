@@ -132,7 +132,7 @@ export function LocalSignInCard({
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-600 dark:text-rose-300"
+            className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-600 dark:text-rose-400"
           >
             <RiErrorWarningFill size={16} className="mt-0.5 shrink-0" />
             <span>{error}</span>
