@@ -135,7 +135,7 @@ export function DataTableSortList<TData>({
                       variant="outline"
                       size="icon"
                       onClick={() => onRemoveSort(sort.id)}
-                      className="h-8 w-8 text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 shrink-0 cursor-pointer"
+                      className="h-8 w-8 text-rose-500 hover:text-rose-500 hover:bg-rose-500/10 shrink-0 cursor-pointer"
                     >
                       <RiDeleteBin6Fill size={15} />
                     </Button>

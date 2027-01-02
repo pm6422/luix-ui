@@ -84,7 +84,7 @@ export function DataTableRowActions<TData>({
           open={delConfirmPopoverOpen}
           onOpenChange={handleOpenChange}
         >
-          <Button variant="secondary" className="flex size-8 p-0 text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer">
+          <Button variant="secondary" className="flex size-8 p-0 text-rose-500 hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer">
             <RiDeleteBin6Fill size={16} />
             <span className="sr-only">{locale.deleteLabel}</span>
           </Button>
