@@ -10,12 +10,12 @@ export type NoticeTone = "blue" | "emerald" | "amber" | "rose";
 
 const TONES = {
   blue: {
-    box: "border-blue-500/20 bg-blue-500/10 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300",
+    box: "border-blue-500/20 bg-blue-500/10 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400",
     icon: "text-blue-500",
     Icon: RiInformationFill,
   },
   emerald: {
-    box: "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
+    box: "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400",
     icon: "text-emerald-500",
     Icon: RiCheckboxCircleFill,
   },
@@ -25,7 +25,7 @@ const TONES = {
     Icon: RiAlertFill,
   },
   rose: {
-    box: "border-rose-500/20 bg-rose-500/10 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300",
+    box: "border-rose-500/20 bg-rose-500/10 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400",
     icon: "text-rose-500",
     Icon: RiAlertFill,
   },
