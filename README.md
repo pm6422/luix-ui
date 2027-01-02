@@ -35,16 +35,14 @@ export function App() {
 
 ## Icons
 
-Icons come from [`@phosphor-icons/react`](https://www.npmjs.com/package/@phosphor-icons/react) (MIT), a peer dependency. `ThemeProvider` sets the default weight `fill`:
+Icons come from [`@remixicon/react`](https://www.npmjs.com/package/@remixicon/react), a peer dependency. They may be used in apps, but not as a logo or app icon ([license](https://github.com/Remix-Design/RemixIcon/blob/master/License)).
 
-| Weight | Use |
+| Name | Use |
 | :--- | :--- |
-| `fill` (default) | Actions, menus, navigation, status |
-| `regular` | Line icons (arrows, carets, `+`, `−`, `×`, check marks, spinners, search, link, sort, lists, drag handles) and toggles that are off |
-| `bold` | Very small marks, such as the `X` of dialogs |
-| `duotone` | Large icons; `EmptyState` sets it itself |
+| `Ri…Fill` | Default: actions, menus, navigation, status, large icons |
+| `Ri…Line` | Arrows, carets, `+`, `−`, `×`, check marks, spinners, search, and toggles that are off |
 
-Buttons that add something use `<PlusIcon weight="regular" size={16} />`. With `fill` it would be a solid square.
+Without `size` an icon is 24px. Buttons that add something use `<RiAddLine size={16} />`.
 
 ## Languages
 
@@ -62,7 +60,7 @@ Built-in texts are in English (default) and Chinese (`zh-CN`); single texts can 
 
 - colors outside the design tokens
 - input fields and buttons with their own corners
-- icons of other libraries, `PlusCircleIcon` and `PlusSquareIcon`, and line icons without a `weight`
+- icons of other libraries, and `RiAddCircle…` and `RiAddBox…` (adding uses `RiAddLine`)
 
 `--warn` only lists them. `luix-style-ignore` in a line skips the line, at the top of a file the whole file.
 

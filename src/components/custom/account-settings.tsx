@@ -1,9 +1,9 @@
 import { createContext, useContext, type ReactNode } from "react";
 import {
-  PaletteIcon,
-  ShieldCheckIcon,
-  SlidersHorizontalIcon,
-} from "@phosphor-icons/react";
+  RiEqualizer2Fill,
+  RiPaletteFill,
+  RiShieldCheckFill,
+} from "@remixicon/react";
 import { AccountHubGroup, AccountHubRow } from "@/components/custom/account-hub";
 import {
   SideNavLayout,
@@ -77,12 +77,12 @@ export function AccountSettingsLayout({
             title: locale.displayPreferencesTitle,
             href: "/account",
             aliases: ["/account/", "/account/settings"],
-            icon: <SlidersHorizontalIcon size={18} />,
+            icon: <RiEqualizer2Fill size={18} />,
           },
           {
             title: locale.appearanceTitle,
             href: "/account/appearance",
-            icon: <PaletteIcon size={18} />,
+            icon: <RiPaletteFill size={18} />,
           },
           ...items,
           ...(accountUrl
@@ -90,7 +90,7 @@ export function AccountSettingsLayout({
                 {
                   title: locale.accountCenterTitle,
                   href: accountUrl,
-                  icon: <ShieldCheckIcon size={18} />,
+                  icon: <RiShieldCheckFill size={18} />,
                   external: true,
                 },
               ]
@@ -154,13 +154,13 @@ export function AccountHubPreferences({
       <AccountHubRow
         title={locale.displayPreferencesTitle}
         description={locale.displayPreferencesHint}
-        icon={<SlidersHorizontalIcon size={18} />}
+        icon={<RiEqualizer2Fill size={18} />}
         onClick={() => navigate("/account/settings")}
       />
       <AccountHubRow
         title={locale.appearanceTitle}
         description={locale.appearanceHint}
-        icon={<PaletteIcon size={18} />}
+        icon={<RiPaletteFill size={18} />}
         onClick={() => navigate("/account/appearance")}
       />
       {children}
@@ -168,7 +168,7 @@ export function AccountHubPreferences({
         <AccountHubRow
           title={locale.accountCenterTitle}
           description={locale.accountCenterHint}
-          icon={<ShieldCheckIcon size={18} />}
+          icon={<RiShieldCheckFill size={18} />}
           onClick={() => {
             const url = accountCenterUrl(resolvedOrigin, { theme, lang });
             if (url) leavePage(url);

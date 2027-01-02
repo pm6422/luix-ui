@@ -1,10 +1,6 @@
 import type { ColumnSort } from "@tanstack/react-table";
 import { type CrudTable } from "@/lib/table-features";
-import {
-  DotsSixVerticalIcon,
-  SortAscendingIcon,
-  TrashIcon,
-} from "@phosphor-icons/react";
+import { RiDeleteBin6Fill, RiDraggable, RiSortDesc } from "@remixicon/react";
 import * as React from "react";
 
 import { SelectItem, SelectTrigger } from "@/components/custom/form-field/controls";
@@ -78,7 +74,7 @@ export function DataTableSortList<TData>({
               : "h-8 px-2.5 gap-1.5 text-xs font-medium bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer"
           }
         >
-          <SortAscendingIcon size={16} weight="regular" className="text-muted-foreground" />
+          <RiSortDesc size={16} className="text-muted-foreground" />
           <span>{locale.sort}</span>
           {sorting.length > 0 && (
             <>
@@ -141,11 +137,11 @@ export function DataTableSortList<TData>({
                       onClick={() => onRemoveSort(sort.id)}
                       className="h-8 w-8 text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 shrink-0 cursor-pointer"
                     >
-                      <TrashIcon size={15} />
+                      <RiDeleteBin6Fill size={15} />
                     </Button>
 
                     <div className="h-8 w-8 flex items-center justify-center border border-border/40 rounded-md text-muted-foreground/60 shrink-0 bg-muted/20">
-                      <DotsSixVerticalIcon size={14} weight="regular" className="cursor-grab" />
+                      <RiDraggable size={14} className="cursor-grab" />
                     </div>
                   </div>
                 );

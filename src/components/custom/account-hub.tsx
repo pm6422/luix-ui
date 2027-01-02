@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import {
-  CaretRightIcon,
-  SignOutIcon,
-  UsersIcon,
-} from "@phosphor-icons/react";
+  RiArrowRightSLine,
+  RiGroupFill,
+  RiLogoutBoxRFill,
+} from "@remixicon/react";
 import { ConfirmDialog } from "@/components/custom/confirm-dialog";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
@@ -86,9 +86,8 @@ export function AccountHubRow({
       </div>
       <div className="flex shrink-0 items-center gap-2">
         {trailing}
-        <CaretRightIcon
+        <RiArrowRightSLine
           size={14}
-          weight="regular"
           className="text-muted-foreground/40 transition-colors group-hover:text-foreground"
         />
       </div>
@@ -125,7 +124,7 @@ export function AccountHubSignOut({
         <AccountHubRow
           title={locale.switchAccountLabel}
           description={locale.switchAccountDescription}
-          icon={<UsersIcon size={18} />}
+          icon={<RiGroupFill size={18} />}
           onClick={onSwitchAccount}
         />
       )}
@@ -146,7 +145,7 @@ export function AccountHubSignOut({
           className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-rose-500/10 active:bg-rose-500/20"
         >
           <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-500">
-            <SignOutIcon size={18} />
+            <RiLogoutBoxRFill size={18} />
           </span>
           <span className="flex min-w-0 flex-col">
             <span className="truncate text-xs font-bold text-rose-500">

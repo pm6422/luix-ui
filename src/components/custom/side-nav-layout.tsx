@@ -1,5 +1,5 @@
 import type { MouseEvent, ReactNode } from "react";
-import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import { RiArrowRightUpLine } from "@remixicon/react";
 import { BackButton } from "@/components/custom/back-button";
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -108,9 +108,8 @@ export function SideNavLayout({
                   {icon}
                   {label}
                   {external && (
-                    <ArrowUpRightIcon
+                    <RiArrowRightUpLine
                       size={14}
-                      weight="regular"
                       className="ml-auto shrink-0 opacity-60"
                     />
                   )}

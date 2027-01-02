@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import { CheckCircleIcon, CopyIcon } from "@phosphor-icons/react";
+import { RiCheckboxCircleFill, RiFileCopyFill } from "@remixicon/react";
 import { toast } from "sonner";
 import { ActionIconButton } from "@/components/custom/action-icon-button";
 import { Button } from "@/components/ui/button";
@@ -21,13 +21,12 @@ export function CopyStatusIcon({
   className,
 }: CopyStatusIconProps) {
   return copied ? (
-    <CheckCircleIcon
+    <RiCheckboxCircleFill
       size={size}
-      weight="fill"
       className={cn("shrink-0", className, "text-emerald-500!")}
     />
   ) : (
-    <CopyIcon
+    <RiFileCopyFill
       size={size}
       className={cn("shrink-0", className)}
     />

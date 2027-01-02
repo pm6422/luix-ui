@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from "react";
 import {
-  EnvelopeSimpleIcon,
-  SealCheckIcon,
-  ShieldCheckIcon,
-} from "@phosphor-icons/react";
+  RiMailFill,
+  RiShieldCheckFill,
+  RiVerifiedBadgeFill,
+} from "@remixicon/react";
 import { Avatar } from "@/components/ui/avatar";
 import { DefaultAvatar } from "@/components/custom/default-avatar";
 import { useUILocale } from "@/components/ui-locale-provider";
@@ -138,7 +138,7 @@ export function AccountIdentityCard({
               >
                 {isAdmin && (
                   <span className="inline-flex shrink-0 text-emerald-500">
-                    <ShieldCheckIcon size={12} weight="fill" />
+                    <RiShieldCheckFill size={12} />
                   </span>
                 )}
                 {resolvedRoleLabel}
@@ -149,14 +149,14 @@ export function AccountIdentityCard({
             <div className="flex min-w-0 items-center gap-3">
               {email && (
                 <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
-                  <EnvelopeSimpleIcon size={15} className="shrink-0 opacity-70" />
+                  <RiMailFill size={15} className="shrink-0 opacity-70" />
                   <span className="truncate">{email}</span>
                   {isOidc && (
                     <span
                       title={loc.verifiedByPassport}
                       className="inline-flex shrink-0 text-emerald-500"
                     >
-                      <SealCheckIcon size={15} weight="fill" />
+                      <RiVerifiedBadgeFill size={15} />
                     </span>
                   )}
                 </div>

@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import {
-  CheckCircleIcon,
-  InfoIcon,
-  WarningIcon,
-} from "@phosphor-icons/react";
+  RiAlertFill,
+  RiCheckboxCircleFill,
+  RiInformationFill,
+} from "@remixicon/react";
 import { cn } from "@/lib/utils";
 
 export type NoticeTone = "blue" | "emerald" | "amber" | "rose";
@@ -12,22 +12,22 @@ const TONES = {
   blue: {
     box: "border-blue-500/20 bg-blue-500/10 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300",
     icon: "text-blue-500",
-    Icon: InfoIcon,
+    Icon: RiInformationFill,
   },
   emerald: {
     box: "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
     icon: "text-emerald-500",
-    Icon: CheckCircleIcon,
+    Icon: RiCheckboxCircleFill,
   },
   amber: {
     box: "border-amber-500/20 bg-amber-500/10 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300",
     icon: "text-amber-500",
-    Icon: WarningIcon,
+    Icon: RiAlertFill,
   },
   rose: {
     box: "border-rose-500/20 bg-rose-500/10 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300",
     icon: "text-rose-500",
-    Icon: WarningIcon,
+    Icon: RiAlertFill,
   },
 };
 
@@ -60,7 +60,7 @@ export function Notice({
       )}
     >
       <div className="flex min-w-0 flex-1 items-start gap-2.5">
-        <Icon size={18} weight="fill" className={cn("shrink-0", icon)} />
+        <Icon size={18} className={cn("shrink-0", icon)} />
         <div className="min-w-0 flex-1 space-y-1">
           {title && (
             <div className="text-sm font-semibold leading-[18px]">

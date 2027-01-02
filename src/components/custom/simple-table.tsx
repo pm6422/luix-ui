@@ -6,13 +6,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 import {
-  ArrowsClockwiseIcon,
-  CaretDownIcon,
-  CaretLeftIcon,
-  CaretRightIcon,
-  CaretUpIcon,
-  TrayIcon,
-} from "@phosphor-icons/react";
+  RiArrowDownSLine,
+  RiArrowLeftSLine,
+  RiArrowRightSLine,
+  RiArrowUpSLine,
+  RiInboxFill,
+  RiRefreshLine,
+} from "@remixicon/react";
 
 export interface SimpleColumn<T> {
   key: string;
@@ -93,7 +93,7 @@ export function SimpleTable<T>({
   renderMobileCard,
   emptyText,
   emptyAction,
-  emptyIcon = TrayIcon,
+  emptyIcon = RiInboxFill,
   onRowClick,
   className,
 }: SimpleTableProps<T>) {
@@ -221,9 +221,8 @@ export function SimpleTable<T>({
                   aria-label={resolvedRefreshLabel}
                   className="group h-9 w-9 p-0 bg-muted/35 text-muted-foreground hover:bg-muted/65 hover:text-foreground active:scale-95 transition-all"
                 >
-                  <ArrowsClockwiseIcon
+                  <RiRefreshLine
                     size={15}
-                    weight="regular"
                     className={
                       refreshing
                         ? "animate-spin"
@@ -308,15 +307,13 @@ export function SimpleTable<T>({
                         {col.header}
                         {isSorted &&
                           (sort.dir === "asc" ? (
-                            <CaretUpIcon
+                            <RiArrowUpSLine
                               size={12}
-                              weight="regular"
                               className="text-foreground"
                             />
                           ) : (
-                            <CaretDownIcon
+                            <RiArrowDownSLine
                               size={12}
-                              weight="regular"
                               className="text-foreground"
                             />
                           ))}
@@ -394,7 +391,7 @@ export function SimpleTable<T>({
               className="h-7 w-7 p-0 bg-muted/35 text-muted-foreground hover:bg-muted/65 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
               aria-label={resolvedPrevLabel}
             >
-              <CaretLeftIcon size={14} weight="regular" />
+              <RiArrowLeftSLine size={14} />
             </Button>
             <span className="px-2 tabular-nums text-foreground font-medium">
               {activePage + 1} / {totalPages}
@@ -408,7 +405,7 @@ export function SimpleTable<T>({
               className="h-7 w-7 p-0 bg-muted/35 text-muted-foreground hover:bg-muted/65 hover:text-foreground active:scale-95 transition-all disabled:opacity-35"
               aria-label={resolvedNextLabel}
             >
-              <CaretRightIcon size={14} weight="regular" />
+              <RiArrowRightSLine size={14} />
             </Button>
           </div>
         </div>

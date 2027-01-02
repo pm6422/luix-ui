@@ -1,11 +1,11 @@
 import { useTheme } from "@/components/theme-provider";
 import { Toaster as Sonner } from "sonner";
 import {
-  CheckCircleIcon,
-  CircleNotchIcon,
-  InfoIcon,
-  WarningIcon,
-} from "@phosphor-icons/react";
+  RiAlertFill,
+  RiCheckboxCircleFill,
+  RiInformationFill,
+  RiLoader4Line,
+} from "@remixicon/react";
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
@@ -24,37 +24,32 @@ function Toaster({ ...props }: ToasterProps) {
       mobileOffset={{ top: TOP_OFFSET, left: 16, right: 16 }}
       icons={{
         success: (
-          <CheckCircleIcon
+          <RiCheckboxCircleFill
             size={19}
-            weight="fill"
             className="shrink-0 text-emerald-500 dark:text-emerald-400"
           />
         ),
         error: (
-          <WarningIcon
+          <RiAlertFill
             size={19}
-            weight="fill"
             className="shrink-0 text-rose-500 dark:text-rose-400"
           />
         ),
         info: (
-          <InfoIcon
+          <RiInformationFill
             size={19}
-            weight="fill"
             className="shrink-0 text-blue-500 dark:text-blue-400"
           />
         ),
         warning: (
-          <WarningIcon
+          <RiAlertFill
             size={19}
-            weight="fill"
             className="shrink-0 text-amber-500 dark:text-amber-400"
           />
         ),
         loading: (
-          <CircleNotchIcon
+          <RiLoader4Line
             size={18}
-            weight="regular"
             className="shrink-0 animate-spin text-blue-500 dark:text-blue-400"
           />
         ),

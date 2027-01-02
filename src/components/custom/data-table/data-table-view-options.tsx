@@ -1,4 +1,4 @@
-import { SlidersHorizontalIcon } from "@phosphor-icons/react";
+import { RiEqualizer2Fill } from "@remixicon/react";
 import { type CrudColumn } from "@/lib/table-features";
 import { DropdownMenuCheckboxItem } from "@/components/custom/form-field/controls";
 import { Button } from "@/components/ui/button";
@@ -34,7 +34,7 @@ export function DataTableViewOptions<TData>({
             className,
           )}
         >
-          <SlidersHorizontalIcon size={16} />
+          <RiEqualizer2Fill size={16} />
           {locale.view}
         </Button>
       </DropdownMenuTrigger>

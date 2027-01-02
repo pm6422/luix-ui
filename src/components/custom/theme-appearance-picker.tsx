@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CheckCircleIcon } from "@phosphor-icons/react";
+import { RiCheckboxCircleFill } from "@remixicon/react";
 import {
   choiceCardClass,
   choiceMarkClass,
@@ -180,7 +180,7 @@ export function ThemeAppearancePicker({
                       : "pointer-events-none scale-0 opacity-0",
                   )}
                 >
-                  <CheckCircleIcon size={18} weight="fill" />
+                  <RiCheckboxCircleFill size={18} />
                 </div>
                 {option.renderMockup()}
               </div>

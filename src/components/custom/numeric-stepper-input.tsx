@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { MinusIcon, PlusIcon } from "@phosphor-icons/react";
+import { RiAddLine, RiSubtractLine } from "@remixicon/react";
 import React, { useState, useEffect, useRef } from "react";
 
 export interface NumericStepperInputProps<
@@ -169,7 +169,7 @@ function NumericStepperInputInner<T extends number | string = number | string>(
           )}
           aria-label="Decrease"
         >
-          <MinusIcon size={14} weight="bold" />
+          <RiSubtractLine size={14} />
         </button>
 
         <div className="relative flex h-full flex-1 min-w-0 items-center justify-center px-1">
@@ -214,7 +214,7 @@ function NumericStepperInputInner<T extends number | string = number | string>(
           )}
           aria-label="Increase"
         >
-          <PlusIcon size={14} weight="bold" />
+          <RiAddLine size={14} />
         </button>
       </div>
     );

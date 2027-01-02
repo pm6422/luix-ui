@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/form";
 import { RequiredFormLabel } from "../required-form-label";
 import * as React from "react";
-import { CaretDownIcon, CheckCircleIcon } from "@phosphor-icons/react";
+import { RiArrowDownSLine, RiCheckboxCircleFill } from "@remixicon/react";
 import { Key } from "react";
 import { cn } from "@/lib/utils";
 import { useUILocale } from "@/components/ui-locale-provider";
@@ -93,7 +93,7 @@ const ComboboxFormField = <TFieldValues extends FieldValues>({
                       ? options.find((option) => option.value === field.value)
                           ?.label
                       : placeholder || locale.placeholder}
-                    <CaretDownIcon weight="regular" className="size-4 opacity-50" />
+                    <RiArrowDownSLine className="size-4 opacity-50" />
                   </Button>
                 </PopoverTrigger>
               </FormControl>
@@ -116,8 +116,7 @@ const ComboboxFormField = <TFieldValues extends FieldValues>({
                           }}
                         >
                           {option.label}
-                          <CheckCircleIcon
-                            weight="fill"
+                          <RiCheckboxCircleFill
                             className={cn(
                               "ml-auto size-4 text-blue-500",
                               field.value === option.value

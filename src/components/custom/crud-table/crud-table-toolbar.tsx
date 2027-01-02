@@ -2,7 +2,7 @@ import type * as React from "react";
 import { type CrudTable } from "@/lib/table-features";
 import { Button } from "@/components/ui/button";
 import { SearchInput } from "@/components/custom/search-input";
-import { XCircleIcon } from "@phosphor-icons/react";
+import { RiCloseCircleFill } from "@remixicon/react";
 import { DataTableSortList } from "@/components/custom/data-table/data-table-sort-list";
 import { DataTableViewOptions } from "@/components/custom/data-table/data-table-view-options";
 import { useUILocale } from "@/components/ui-locale-provider";
@@ -60,7 +60,7 @@ export function CrudTableToolbar<TData>({
               className="h-8 px-2 lg:px-3 text-xs gap-1.5 font-medium text-muted-foreground hover:text-foreground transition-colors shrink-0 cursor-pointer"
             >
               {resetLabel ?? locale.resetLabel}
-              <XCircleIcon size={15} />
+              <RiCloseCircleFill size={15} />
             </Button>
           )}
         </div>

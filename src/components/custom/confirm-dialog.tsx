@@ -10,10 +10,10 @@ import React, { useState } from "react";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 import {
-  CheckCircleIcon,
-  InfoIcon,
-  WarningIcon,
-} from "@phosphor-icons/react";
+  RiAlertFill,
+  RiCheckboxCircleFill,
+  RiInformationFill,
+} from "@remixicon/react";
 
 export type ConfirmVariant = "destructive" | "warning" | "info" | "success";
 
@@ -44,7 +44,7 @@ const variantStyles: Record<
   }
 > = {
   destructive: {
-    icon: <WarningIcon size={26} weight="fill" />,
+    icon: <RiAlertFill size={26} />,
     bg: "bg-rose-500/10",
     border: "border-rose-500/20",
     text: "text-rose-500",
@@ -53,7 +53,7 @@ const variantStyles: Record<
     glow: "from-rose-500/10 to-transparent",
   },
   warning: {
-    icon: <WarningIcon size={26} weight="fill" />,
+    icon: <RiAlertFill size={26} />,
     bg: "bg-amber-500/10",
     border: "border-amber-500/20",
     text: "text-amber-500",
@@ -62,7 +62,7 @@ const variantStyles: Record<
     glow: "from-amber-500/10 to-transparent",
   },
   info: {
-    icon: <InfoIcon size={26} weight="fill" />,
+    icon: <RiInformationFill size={26} />,
     bg: "bg-blue-500/10",
     border: "border-blue-500/20",
     text: "text-blue-500",
@@ -71,7 +71,7 @@ const variantStyles: Record<
     glow: "from-blue-500/10 to-transparent",
   },
   success: {
-    icon: <CheckCircleIcon size={26} weight="fill" />,
+    icon: <RiCheckboxCircleFill size={26} />,
     bg: "bg-emerald-500/10",
     border: "border-emerald-500/20",
     text: "text-emerald-500",

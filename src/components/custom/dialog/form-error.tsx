@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { WarningIcon } from "@phosphor-icons/react";
+import { RiAlertFill } from "@remixicon/react";
 import { cn } from "@/lib/utils";
 
 /** The red box of `FormError` and `FormErrors`; its border matches the one of invalid fields. */
@@ -18,7 +18,7 @@ export function FormErrorBox({
         className,
       )}
     >
-      <WarningIcon size={18} weight="fill" className="shrink-0 text-destructive" />
+      <RiAlertFill size={18} className="shrink-0 text-destructive" />
       <div className="min-w-0 flex-1 space-y-1">{children}</div>
     </div>
   );

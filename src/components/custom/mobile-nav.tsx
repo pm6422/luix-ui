@@ -1,16 +1,12 @@
 import type { ComponentType } from "react";
-import type { IconWeight } from "@phosphor-icons/react";
 import { badgeText, isNavActive, type NavItem, type NavLink } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 interface MobileNavEntry extends Omit<NavItem, "href"> {
   icon: ComponentType<{
-    size?: number;
-    weight?: IconWeight;
+    size?: number | string;
     className?: string;
   }>;
-  /** For icons that are only lines, such as a list: `fill` would put them into a solid square. */
-  iconWeight?: IconWeight;
 }
 
 /** An entry that opens a page. */
@@ -80,7 +76,7 @@ export function MobileNav({
           />
         )}
         {items.map((item, index) => {
-          const { title, icon: Icon, iconWeight = "fill", badge = 0 } = item;
+          const { title, icon: Icon, badge = 0 } = item;
           const entryClassName = cn(
             "group relative flex min-w-0 flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 rounded-full transition-colors duration-200 [-webkit-tap-highlight-color:transparent]",
             index === activeIndex ? "text-blue-500" : "text-foreground/75",
@@ -88,7 +84,7 @@ export function MobileNav({
           const content = (
             <>
               <span className="relative transition-transform duration-200 group-active:scale-90">
-                <Icon size={24} weight={iconWeight} />
+                <Icon size={24} />
                 {badge > 0 && (
                   <span
                     className={cn(

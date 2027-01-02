@@ -1,5 +1,5 @@
 import * as React from "react";
-import { XIcon } from "@phosphor-icons/react";
+import { RiCloseLine } from "@remixicon/react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import {
   DialogClose,
@@ -115,7 +115,7 @@ export const BaseDialog = React.forwardRef<HTMLDivElement, BaseDialogProps>(
             </div>
             {showCloseButton && (
               <DialogClose className="absolute right-3.5 md:right-4 top-1/2 -translate-y-1/2 z-50 text-muted-foreground hover:text-foreground opacity-70 hover:opacity-100 transition-all hover:scale-105 cursor-pointer">
-                <XIcon size={18} weight="bold" />
+                <RiCloseLine size={18} />
                 <span className="sr-only">{closeLabel ?? locale.close}</span>
               </DialogClose>
             )}

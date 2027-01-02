@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import {
-  ArrowUpRightIcon,
-  ShieldCheckIcon,
-  SignOutIcon,
-  UsersIcon,
-} from "@phosphor-icons/react";
+  RiArrowRightUpLine,
+  RiGroupFill,
+  RiLogoutBoxRFill,
+  RiShieldCheckFill,
+} from "@remixicon/react";
 import { accountCenterOpener } from "@/lib/sign-out";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -172,14 +172,13 @@ export function AccountMenu({
             onSelect={handleManageAccount}
             className="cursor-pointer font-medium text-xs"
           >
-            <ShieldCheckIcon
+            <RiShieldCheckFill
               size={16}
               className="mr-2 text-primary"
             />
             <span className="truncate">{locale.manageAccountLabel}</span>
-            <ArrowUpRightIcon
+            <RiArrowRightUpLine
               size={14}
-              weight="regular"
               className="ml-auto shrink-0 text-muted-foreground"
             />
           </DropdownMenuItem>
@@ -189,7 +188,7 @@ export function AccountMenu({
             onSelect={onSwitchAccount}
             className="cursor-pointer font-medium text-xs"
           >
-            <UsersIcon
+            <RiGroupFill
               size={16}
               className="mr-2 text-primary"
             />
@@ -208,7 +207,7 @@ export function AccountMenu({
             className="cursor-pointer font-medium text-xs text-rose-500 hover:text-rose-500 focus:text-rose-500"
             onSelect={(e) => e.preventDefault()}
           >
-            <SignOutIcon size={16} className="mr-2 text-rose-500" />
+            <RiLogoutBoxRFill size={16} className="mr-2 text-rose-500" />
             {resolvedSignOutLabel}
           </DropdownMenuItem>
         </ConfirmDialog>

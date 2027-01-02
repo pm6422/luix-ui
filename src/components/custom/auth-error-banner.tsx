@@ -1,4 +1,4 @@
-import { WarningIcon } from "@phosphor-icons/react";
+import { RiAlertFill } from "@remixicon/react";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
@@ -37,9 +37,8 @@ export function AuthErrorBanner({
         className,
       )}
     >
-      <WarningIcon
+      <RiAlertFill
         size={15}
-        weight="fill"
         className="shrink-0 text-rose-500"
       />
       <span>{message}</span>

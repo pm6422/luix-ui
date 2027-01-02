@@ -1,8 +1,8 @@
 import {
-  CaretDownIcon,
-  CaretUpIcon,
-  EyeSlashIcon,
-} from "@phosphor-icons/react";
+  RiArrowDownSLine,
+  RiArrowUpSLine,
+  RiEyeOffFill,
+} from "@remixicon/react";
 import { type CrudColumn } from "@/lib/table-features";
 import { Button } from "@/components/ui/button";
 import {
@@ -45,27 +45,27 @@ export function DataTableColumnHeader<TData, TValue>({
           >
             <span>{title}</span>
             {column.getIsSorted() === "desc" ? (
-              <CaretDownIcon size={13} weight="regular" className="ml-1.5" />
+              <RiArrowDownSLine size={13} className="ml-1.5" />
             ) : column.getIsSorted() === "asc" ? (
-              <CaretUpIcon size={13} weight="regular" className="ml-1.5" />
+              <RiArrowUpSLine size={13} className="ml-1.5" />
             ) : (
-              <CaretDownIcon size={13} weight="regular" className="ml-1.5 opacity-30" />
+              <RiArrowDownSLine size={13} className="ml-1.5 opacity-30" />
             )}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start">
           <DropdownMenuItem onClick={() => column.toggleSorting(false)} className="text-xs font-semibold">
-            <CaretUpIcon size={14} weight="regular" className="mr-2 text-primary" />
+            <RiArrowUpSLine size={14} className="mr-2 text-primary" />
             {locale.asc}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => column.toggleSorting(true)} className="text-xs font-semibold">
-            <CaretDownIcon size={14} weight="regular" className="mr-2 text-primary" />
+            <RiArrowDownSLine size={14} className="mr-2 text-primary" />
             {locale.desc}
           </DropdownMenuItem>
           {column.getCanHide() && <DropdownMenuSeparator />}
           {column.getCanHide() && (
             <DropdownMenuItem onClick={() => column.toggleVisibility(false)} className="text-xs font-semibold">
-              <EyeSlashIcon size={14} className="mr-2 text-muted-foreground" />
+              <RiEyeOffFill size={14} className="mr-2 text-muted-foreground" />
               {locale.hide}
             </DropdownMenuItem>
           )}

@@ -21,12 +21,12 @@ import { DataTable } from "@/components/custom/data-table/data-table";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { CrudTableToolbar } from "./crud-table-toolbar";
 import {
-  ArrowsClockwiseIcon,
-  CheckCircleIcon,
-  DotsThreeIcon,
-  TrashIcon,
-  XCircleIcon,
-} from "@phosphor-icons/react";
+  RiCheckboxCircleFill,
+  RiCloseCircleFill,
+  RiDeleteBin6Fill,
+  RiMoreLine,
+  RiRefreshLine,
+} from "@remixicon/react";
 
 export interface CrudPageLayoutProps<TData> {
   title: string;
@@ -215,7 +215,7 @@ export function CrudPageLayout<TData>({
                     </strong>{" "}
                     selected
                   </span>
-                  <XCircleIcon size={15} />
+                  <RiCloseCircleFill size={15} />
                 </Button>
 
                 {onBatchUpdateStatus && (
@@ -230,7 +230,7 @@ export function CrudPageLayout<TData>({
                             disabled={isBatchUpdatingStatus}
                             className="h-8 w-8 bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer"
                           >
-                            <CheckCircleIcon
+                            <RiCheckboxCircleFill
                               size={16}
                               className="text-primary"
                             />
@@ -271,7 +271,7 @@ export function CrudPageLayout<TData>({
                         onClick={handleOpenDeleteConfirm}
                         className="h-8 px-2.5 text-xs font-semibold gap-1.5 cursor-pointer"
                       >
-                        <TrashIcon size={15} />
+                        <RiDeleteBin6Fill size={15} />
                         <span className="tabular-nums">
                           {locale.deleteCount(selectedIds.length)}
                         </span>
@@ -300,9 +300,8 @@ export function CrudPageLayout<TData>({
               onClick={onRefresh}
               className="group h-8 px-2.5 gap-1.5 text-xs font-medium bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer"
             >
-              <ArrowsClockwiseIcon
+              <RiRefreshLine
                 size={14}
-                weight="regular"
                 className={cn(
                   "shrink-0",
                   loading
@@ -325,7 +324,7 @@ export function CrudPageLayout<TData>({
                   size="sm"
                   className="h-8 px-2.5 gap-1.5 text-xs font-medium bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground active:scale-95 transition-all cursor-pointer"
                 >
-                  <DotsThreeIcon size={15} weight="bold" />
+                  <RiMoreLine size={15} />
                   {resolvedMoreLabel}
                 </Button>
               </DropdownMenuTrigger>

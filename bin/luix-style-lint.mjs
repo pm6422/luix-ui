@@ -55,26 +55,16 @@ const CORNER_RE =
 
 const ICON_LIBRARY_RULE = {
   id: "icon-library",
-  message: "Use the icons of @phosphor-icons/react.",
+  message: "Use the icons of @remixicon/react.",
 };
 const ICON_LIBRARY_RE =
-  /\bfrom\s*["'](?:@solar-icons\/react|solar-icon-set|lucide-react)(?:\/[^"']*)?["']/g;
+  /\bfrom\s*["'](?:@phosphor-icons\/react|@solar-icons\/react|solar-icon-set|lucide-react)(?:\/[^"']*)?["']/g;
 
 const ADD_ICON_RULE = {
   id: "add-icon",
-  message: 'Use <PlusIcon weight="regular" /> for adding and creating.',
+  message: "Use <RiAddLine /> for adding and creating.",
 };
-const ADD_ICON_RE = /\bPlus(?:Circle|Square)Icon\b/g;
-
-const ICON_WEIGHT_RULE = {
-  id: "icon-weight",
-  message:
-    'Icons made of lines need weight="regular" (or "bold" for tiny marks), as the default "fill" turns many of them into solid shapes.',
-};
-const PHOSPHOR_IMPORT_RE =
-  /import\s*\{([^}]*)\}\s*from\s*["']@phosphor-icons\/react["']/g;
-const LINE_ICON_RE =
-  /^(?:Plus|Minus|X|Checks?|List|ListChecks|ListBullets|Link|LinkSimple|CircleNotch|Waveform|Fingerprint|ChartLine(?:Up|Down)?|DotsThree(?:Vertical)?|DotsSix(?:Vertical)?|MagnifyingGlass(?:Plus|Minus)?|Sort(?:Ascending|Descending)|Trend(?:Up|Down)|Caret(?:Double)?(?:Up|Down|Left|Right)|CaretUpDown|Arrows?(?!.*(?:Circle|Fat))[A-Z]\w*)Icon$/;
+const ADD_ICON_RE = /\bRiAdd(?:Circle|Box)(?:Line|Fill)\b/g;
 
 /** The index after the string, comment or bracket that starts at i, or i + 1 for other characters. */
 function skip(text, i) {
@@ -114,33 +104,20 @@ function findAttribute(text, i, name) {
   return null;
 }
 
-/** Icons of another library, add buttons with another icon than the plus, and line icons without a weight. */
+const REMIX_IMPORT_RE = /import\s*\{[^}]*\}\s*from\s*["']@remixicon\/react["']/g;
+
+/** Icons of another library, and add buttons with another icon than the plus. */
 function findIconProblems(content) {
   const problems = [];
-  const add = (rule, index, match) => problems.push({ rule, index, match });
-
   for (const found of content.matchAll(ICON_LIBRARY_RE)) {
-    add(ICON_LIBRARY_RULE, found.index, found[0]);
+    problems.push({ rule: ICON_LIBRARY_RULE, index: found.index, match: found[0] });
   }
-
-  const names = new Set();
   // Blanks of the same length keep the positions, so that imports are not reported.
-  const code = content.replace(PHOSPHOR_IMPORT_RE, (statement, list) => {
-    for (const name of list.split(",")) names.add(name.trim());
-    return statement.replace(/[^\n]/g, " ");
-  });
-
+  const code = content.replace(REMIX_IMPORT_RE, (statement) =>
+    statement.replace(/[^\n]/g, " "),
+  );
   for (const found of code.matchAll(ADD_ICON_RE)) {
-    if (names.has(found[0])) add(ADD_ICON_RULE, found.index, found[0]);
-  }
-  for (const found of code.matchAll(/<(\w+Icon)(?=[\s/>])/g)) {
-    if (
-      names.has(found[1]) &&
-      LINE_ICON_RE.test(found[1]) &&
-      !findAttribute(code, found.index + found[0].length, "weight")
-    ) {
-      add(ICON_WEIGHT_RULE, found.index, found[1]);
-    }
+    problems.push({ rule: ADD_ICON_RULE, index: found.index, match: found[0] });
   }
   return problems;
 }

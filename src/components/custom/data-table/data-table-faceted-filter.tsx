@@ -1,9 +1,9 @@
 import { type CrudColumn } from "@/lib/table-features";
 import {
-  CheckIcon,
-  PlusCircleIcon,
-  XCircleIcon,
-} from "@phosphor-icons/react";
+  RiAddCircleFill,
+  RiCheckLine,
+  RiCloseCircleFill,
+} from "@remixicon/react";
 import * as React from "react";
 
 import { Badge } from "@/components/ui/badge";
@@ -106,10 +106,10 @@ export function DataTableFacetedFilter<TData, TValue>({
               className="rounded-sm opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               onClick={onReset}
             >
-              <XCircleIcon size={16} className="text-foreground/75" />
+              <RiCloseCircleFill size={16} className="text-foreground/75" />
             </div>
           ) : (
-            <PlusCircleIcon size={16} className="text-muted-foreground" />
+            <RiAddCircleFill size={16} className="text-muted-foreground" />
           )}
           <span>{title}</span>
           {selectedValues?.size > 0 && (
@@ -174,7 +174,7 @@ export function DataTableFacetedFilter<TData, TValue>({
                           : "border-input dark:bg-input/30",
                       )}
                     >
-                      {isSelected && <CheckIcon weight="bold" className="size-3.5 text-white" />}
+                      {isSelected && <RiCheckLine className="size-3.5 text-white" />}
                     </div>
                     {option.icon && (
                       <option.icon className="mr-1 h-3.5 w-3.5 text-muted-foreground" />

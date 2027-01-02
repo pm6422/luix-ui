@@ -1,4 +1,4 @@
-import { CircleNotchIcon } from "@phosphor-icons/react";
+import { RiLoader4Line } from "@remixicon/react";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 
@@ -35,9 +35,8 @@ export function InlineLoading({
         className,
       )}
     >
-      <CircleNotchIcon
+      <RiLoader4Line
         size={iconSize}
-        weight="regular"
         className={cn("animate-spin text-primary shrink-0", spinnerClassName)}
       />
       {resolvedText && (

@@ -1,12 +1,10 @@
 import type { ComponentType, ReactNode } from "react";
-import type { IconWeight } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
 export interface EmptyStateProps {
   /** For an empty page or section; short lists inside a card or dialog have only the text. */
   icon?: ComponentType<{
-    size?: number;
-    weight?: IconWeight;
+    size?: number | string;
     className?: string;
   }>;
   /** What is missing, for example "No sessions yet." */
@@ -32,7 +30,7 @@ export function EmptyState({
       )}
     >
       {Icon && (
-        <Icon size={36} weight="duotone" className="shrink-0 opacity-50" />
+        <Icon size={36} className="shrink-0 opacity-50" />
       )}
       <div className="max-w-md break-words">{children}</div>
       {action}

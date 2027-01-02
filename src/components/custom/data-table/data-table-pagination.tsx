@@ -1,9 +1,9 @@
 import {
-  CaretDoubleLeftIcon,
-  CaretDoubleRightIcon,
-  CaretLeftIcon,
-  CaretRightIcon,
-} from "@phosphor-icons/react";
+  RiArrowLeftDoubleLine,
+  RiArrowLeftSLine,
+  RiArrowRightDoubleLine,
+  RiArrowRightSLine,
+} from "@remixicon/react";
 import { type CrudTable } from "@/lib/table-features";
 
 import { SelectItem, SelectTrigger } from "@/components/custom/form-field/controls";
@@ -88,7 +88,7 @@ export function DataTablePagination<TData>({
             onClick={() => table.setPageIndex(0)}
             disabled={!table.getCanPreviousPage()}
           >
-            <CaretDoubleLeftIcon size={15} weight="regular" />
+            <RiArrowLeftDoubleLine size={15} />
           </Button>
           <Button
             aria-label={locale.previousPage}
@@ -98,7 +98,7 @@ export function DataTablePagination<TData>({
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            <CaretLeftIcon size={15} weight="regular" />
+            <RiArrowLeftSLine size={15} />
           </Button>
           <Button
             aria-label={locale.nextPage}
@@ -108,7 +108,7 @@ export function DataTablePagination<TData>({
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
-            <CaretRightIcon size={15} weight="regular" />
+            <RiArrowRightSLine size={15} />
           </Button>
           <Button
             aria-label={locale.lastPage}
@@ -118,7 +118,7 @@ export function DataTablePagination<TData>({
             onClick={() => table.setPageIndex(table.getPageCount() - 1)}
             disabled={!table.getCanNextPage()}
           >
-            <CaretDoubleRightIcon size={15} weight="regular" />
+            <RiArrowRightDoubleLine size={15} />
           </Button>
         </div>
       </div>

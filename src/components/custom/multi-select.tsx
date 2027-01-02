@@ -1,12 +1,12 @@
 import { useState, useEffect, useRef, forwardRef, useCallback } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import {
-  CaretUpDownIcon,
-  CheckIcon,
-  PlusIcon,
-  XCircleIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+  RiAddLine,
+  RiCheckLine,
+  RiCloseCircleFill,
+  RiCloseLine,
+  RiExpandUpDownLine,
+} from "@remixicon/react";
 import { useUILocale } from "@/components/ui-locale-provider";
 import { cn } from "@/lib/utils";
 import { formControlClassName } from "@/components/custom/form-field/control-styles";
@@ -217,7 +217,7 @@ const MultiSelect: React.ForwardRefRenderFunction<
                           ? option.label
                           : value
                         : option?.label}
-                      <XCircleIcon
+                      <RiCloseCircleFill
                         className="ml-1 size-4"
                         onClick={(event) => {
                           event.stopPropagation();
@@ -230,8 +230,7 @@ const MultiSelect: React.ForwardRefRenderFunction<
               </div>
               <div className="flex items-center justify-between">
                 {showClearButton ? (
-                  <XIcon
-                    weight="regular"
+                  <RiCloseLine
                     className="size-4 mr-3 text-muted-foreground"
                     onClick={(event) => {
                       event.stopPropagation();
@@ -240,8 +239,7 @@ const MultiSelect: React.ForwardRefRenderFunction<
                     onMouseLeave={() => setShowClearButton(false)}
                   />
                 ) : (
-                  <CaretUpDownIcon
-                    weight="regular"
+                  <RiExpandUpDownLine
                     className="size-4 mr-3 text-muted-foreground"
                     onMouseEnter={() => setShowClearButton(true)}
                   />
@@ -253,7 +251,7 @@ const MultiSelect: React.ForwardRefRenderFunction<
               <span className="text-sm text-muted-foreground px-2">
                 {resolvedPlaceholder}
               </span>
-              <CaretUpDownIcon weight="regular" className="size-4 mr-3 text-muted-foreground" />
+              <RiExpandUpDownLine className="size-4 mr-3 text-muted-foreground" />
             </div>
           )}
         </Button>
@@ -282,7 +280,7 @@ const MultiSelect: React.ForwardRefRenderFunction<
                 className="flex items-center justify-center gap-1 my-1"
               >
                 <Button variant="ghost" className="flex-1 justify-center gap-2">
-                  <PlusIcon weight="regular" size={16} />
+                  <RiAddLine size={16} />
                   {query}
                 </Button>
               </CommandEmpty>
@@ -309,8 +307,7 @@ const MultiSelect: React.ForwardRefRenderFunction<
                           : "border-input dark:bg-input/30",
                       )}
                     >
-                      <CheckIcon
-                        weight="bold"
+                      <RiCheckLine
                         className={cn(
                           "size-3.5",
                           isSelected ? "text-white" : "text-transparent",
